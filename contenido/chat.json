@@ -1,7 +1,7 @@
 {
   "activo": true,
   "titulo": "Consulta onírica",
-  "saludo": "La luna está atenta. Elige tu pregunta y te cuento.\n\nSoy un asistente automático de Bitácora Onírica, con respuestas ya escritas. Aquí no interpretamos sueños.",
+  "saludo": "Elige tu pregunta y te cuento. Aquí no interpretamos sueños.\n\nSoy un asistente automático con respuestas ya escritas.",
   "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud.",
   "boton_whatsapp": "Hablar con Pía por WhatsApp",
   "preguntas": [
@@ -40,12 +40,6 @@
       "respuesta": "Puedes partir con hábitos simples, sin consumir nada:\n\n• Deja una libreta y un lápiz junto a la cama.\n• Al despertar, quédate un momento quieta o quieto y repasa lo que soñaste.\n• Anota lo que aparezca, aunque sea una imagen o una emoción.\n• Intenta dormir suficiente y con horarios parecidos.",
       "texto_enlace": "Explorar los temas",
       "enlace": "/#temas"
-    },
-    {
-      "pregunta": "Tengo pesadillas o duermo mal",
-      "respuesta": "Lamento que lo estés pasando mal. Si se repite, te angustia o afecta tu día, conversa con un médico o psicólogo: hay formas de tratarlo.\n\nSi sientes que estás en peligro o piensas en hacerte daño, pide ayuda ahora. En Chile puedes llamar gratis al *4141, o al 131 si es una emergencia.",
-      "texto_enlace": "",
-      "enlace": ""
     }
   ]
 }
