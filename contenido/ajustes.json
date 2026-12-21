@@ -9,8 +9,12 @@
   "colores": {
     "noche": "#4B4E63",
     "tinta": "#1B201E",
-    "beige": "#E8E2D4",
-    "amarillo": "#FFDE59",
-    "fondo": "#FFFFFF"
+    "beige": "#FFFFFF",
+    "amarillo": "#D08268",
+    "fondo": "#F6EEF9",
+    "mar": "#D08268",
+    "cielo": "#E8D8EF",
+    "espuma": "#FEFCFF",
+    "perla": "#FFFFFF"
   }
 }
