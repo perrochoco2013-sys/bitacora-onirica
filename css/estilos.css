@@ -2,7 +2,9 @@
    Con la licencia: copiar los .woff2 en /fuentes y declarar aquí un @font-face con cada nombre.
    Mientras tanto se usan Playfair Display y Lexend, libres y parecidas. */
 :root {
-  --noche: #4B4E63; --tinta: #1B201E; --beige: #E8E2D4; --amarillo: #FFDE59; --fondo: #FFFFFF;
+  --noche: #4B4E63; --tinta: #1B201E; --beige: #FFFFFF; --amarillo: #D08268; --fondo: #F6EEF9;
+  --mar: #D08268; --cielo: #E8D8EF; --espuma: #FEFCFF; --perla: #FFFFFF;
+  --agua: linear-gradient(120deg, var(--perla), var(--espuma) 45%, var(--cielo));
   --titulos: "The Seasons", "Playfair Display", Georgia, serif;
   --textos: "Garet", "Lexend", "Segoe UI", sans-serif;
   --margen: clamp(20px, 5vw, 72px);
@@ -111,7 +113,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .carrusel { position: relative; }
 .pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .pista::-webkit-scrollbar { display: none; }
-.lamina { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 2fr 3fr; height: var(--alto); background: url(/imagenes/textura.jpg) center / cover; }
+.lamina { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 2fr 3fr; height: var(--alto); background: var(--agua); }
 .lamina:nth-child(even) { grid-template-columns: 11fr 9fr; }
 .lamina:nth-child(even) img { order: 2; }
 .lamina img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
@@ -140,7 +142,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .valor li { max-width: 10em; text-align: center; margin-bottom: 1.3em; }
 .valor li:nth-child(even) { margin-left: auto; }
 
-.creadora { display: grid; grid-template-columns: 3fr 5fr; background: url(/imagenes/textura.jpg) center / cover; color: var(--noche); }
+.creadora { display: grid; grid-template-columns: 3fr 5fr; background: var(--agua); color: var(--noche); }
 .creadora > img { width: 100%; height: 100%; object-fit: cover; }
 .creadora > div { align-self: center; text-align: center; padding: 64px clamp(24px, 6vw, 100px); font-size: clamp(1rem, 1.35vw, 1.2rem); }
 .creadora h3 { font: 700 1.35rem var(--textos); letter-spacing: 0; text-transform: uppercase; margin: 1.2em 0 .8em; }
@@ -149,7 +151,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .redes a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--noche); color: #fff; }
 .redes svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
-.tienda { padding: clamp(64px, 8vw, 110px) var(--margen); background: var(--beige); }
+.tienda { padding: clamp(64px, 8vw, 110px) var(--margen); background: var(--espuma); }
 .tienda > * { max-width: 1080px; margin-inline: auto; }
 .intro { margin-block: 18px 28px; }
 .intro p { max-width: 38em; }
@@ -159,7 +161,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .estante h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 20px; }
 .estante ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: clamp(20px, 3vw, 36px); }
 .producto { max-width: 522px; display: flex; flex-direction: column; align-items: flex-start; }
-.muestra { width: 100%; aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; margin-bottom: 18px; background: url(/imagenes/textura.jpg) center / cover; color: var(--noche); }
+.muestra { width: 100%; aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; margin-bottom: 18px; background: var(--agua); color: var(--noche); }
 .muestra img { width: 100%; height: 100%; object-fit: cover; }
 .muestra svg { height: 58%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: flotar 8s ease-in-out infinite; }
 .producto:nth-child(even) svg { animation-delay: -4s; }
@@ -169,7 +171,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .producto .precio, .agotado { font-weight: 700; color: var(--noche); }
 .producto .boton { margin-top: auto; }
 
-.cabecera { display: grid; grid-template-columns: 2fr 3fr; background: url(/imagenes/textura.jpg) center / cover; color: var(--noche); }
+.cabecera { display: grid; grid-template-columns: 2fr 3fr; background: var(--agua); color: var(--noche); }
 .cabecera img { width: 100%; height: min(34vw, 340px); object-fit: cover; }
 .cabecera > div { align-self: center; padding: 40px clamp(24px, 7vw, 110px); font-size: 1.15rem; }
 .cabecera h1 { font-size: clamp(2.3rem, 5vw, 4rem); margin-bottom: .4em; }
@@ -186,6 +188,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .ficha dd ul { margin: 0; padding-left: 1.1em; }
 .ficha dd li + li { margin-top: 6px; }
 .ficha dl > .precauciones { margin-top: 8px; padding: 18px 20px; border: 0; background: var(--amarillo); color: #1B201E; font-weight: 400; }
+.ficha .precauciones dt { color: inherit; }
 .nota { margin: 22px 0 0; font-size: .92rem; }
 .pronto { margin-top: 8px !important; font-weight: 700; color: var(--noche); }
 .foto .muestra { height: 100%; aspect-ratio: auto; margin: 0; }
@@ -212,6 +215,10 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .panel dd { margin: 0; }
 .panel .cuidado { background: var(--beige); }
 @media print { .panel main { margin: 0; } .panel section { break-inside: avoid; } }
+.producto .boton { background: var(--mar); color: #1B201E; }
+.tienda .muestra { background: var(--cielo); }
+/* La bienvenida y la portada con nubes conservan sus colores de siempre */
+.entrada, .portada { --noche: #4B4E63; --tinta: #1B201E; }
 .pie { background: var(--noche); color: #fff; padding: 40px var(--margen); display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
 .pie p { margin: 0; }
 .pie nav { display: flex; flex-wrap: wrap; gap: 20px; }
