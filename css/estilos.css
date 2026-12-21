@@ -252,18 +252,18 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .flotantes a, .flotantes a:nth-child(2n) { margin: 0; font-size: .8rem; }
   .pausa { font-size: .72rem; }
   .fila { gap: 8px; } .menu summary { padding: 0 14px; } .fila .boton { padding: .65em 1em; }
-  .carrusel { display: flex; flex-direction: column; gap: 12px; }
+  .carrusel { display: flex; flex-direction: column; gap: 8px; }
   .mandos { position: static; gap: 8px; }
   .mandos > * { background: var(--beige); }
   .mandos p { margin: 0 auto 0 0; background: none; font-weight: 400; }
   .mandos span { padding: 6px 4px; background: none; }
   .pista { gap: 10px; }
-  .lamina { flex-basis: 91%; display: block; height: auto; }
-  .lamina img { height: clamp(140px, 100svh - 512px, 300px); } /* no usar height: 100%, Safari la estira y tapa el texto */
-  .lamina > div { padding: 18px 20px; line-height: 1.5; }
+  .lamina { flex-basis: 94%; display: block; height: auto; }
+  .lamina img { height: auto; aspect-ratio: 10 / 9; } /* no usar height: 100%, Safari la estira y tapa el texto */
+  .lamina > div { padding: 14px 16px 12px; font-size: .94rem; line-height: 1.42; }
   .lamina p { margin-bottom: .6em; }
   .lamina p:last-child { margin: 0; }
-  .lamina h2 { margin-bottom: .5em; font-size: 1.75rem; }
+  .lamina h2 { margin-bottom: .35em; font-size: 1.6rem; }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .tarjeta h3 { font-size: 1rem; }
   .tarjeta p { font-size: .9rem; }
@@ -275,7 +275,7 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .enlaces, .logo span { display: none; }
   .solo-movil { display: block; }
   .menu { margin-left: auto; }
-  html { scroll-padding-top: 78px; }
+  html { scroll-padding-top: 70px; }
   .solo-pc, .categorias { display: none; }
   .escena { translate: 2% 0; height: clamp(610px, 100svh - 66px, 680px); }
   .marca { top: 11%; font-size: .95rem; }
