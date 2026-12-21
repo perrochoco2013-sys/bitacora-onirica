@@ -253,14 +253,17 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .pausa { font-size: .72rem; }
   .fila { gap: 8px; } .menu summary { padding: 0 14px; } .fila .boton { padding: .65em 1em; }
   .carrusel { display: flex; flex-direction: column; gap: 12px; }
-  .mandos { order: -1; position: static; gap: 8px; }
+  .mandos { position: static; gap: 8px; }
   .mandos > * { background: var(--beige); }
   .mandos p { margin: 0 auto 0 0; background: none; font-weight: 400; }
   .mandos span { padding: 6px 4px; background: none; }
   .pista { gap: 10px; }
   .lamina { flex-basis: 91%; display: block; height: auto; }
-  .lamina img { height: auto; aspect-ratio: 6 / 5; } /* no usar height: 100%, Safari la estira y tapa el texto */
-  .lamina > div { padding: 28px 22px; }
+  .lamina img { height: clamp(140px, 100svh - 512px, 300px); } /* no usar height: 100%, Safari la estira y tapa el texto */
+  .lamina > div { padding: 18px 20px; line-height: 1.5; }
+  .lamina p { margin-bottom: .6em; }
+  .lamina p:last-child { margin: 0; }
+  .lamina h2 { margin-bottom: .5em; font-size: 1.75rem; }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .tarjeta h3 { font-size: 1rem; }
   .tarjeta p { font-size: .9rem; }
