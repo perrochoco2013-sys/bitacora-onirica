@@ -237,14 +237,14 @@ function chat(a, c) {
   if (!c.activo || !preguntas.length) return;
   const numero = String(a.whatsapp || '').replace(/\D/g, ''), caja = document.createElement('aside');
   caja.className = 'chat';
-  caja.setAttribute('aria-label', 'Oráculo de preguntas frecuentes');
+  caja.setAttribute('aria-label', 'Preguntas frecuentes');
   caja.innerHTML = `<section class="chat-panel" id="chat-panel" role="dialog" aria-label="${esc(c.titulo)}" hidden>
       <header><i class="nube" aria-hidden="true"></i><span class="luna" aria-hidden="true"></span><h2>${esc(c.titulo)}</h2><button type="button" aria-label="Cerrar">✕</button></header>
       <div class="chat-hilo" role="log" tabindex="0"><div class="chat-globo">${parrafos(c.saludo)}</div></div>
       <div class="chat-preguntas" role="group" aria-label="Elige una pregunta">${preguntas.map((p, n) => `<button type="button" data-n="${n}">${esc(p.pregunta)}</button>`).join('')}</div>
       <button class="chat-otra" type="button" hidden>Hacer otra pregunta</button>
       <footer>${numero ? `<a class="boton" target="_blank" rel="noopener">${esc(c.boton_whatsapp || 'Hablar por WhatsApp')}</a>` : ''}${c.aviso ? `<p>${esc(c.aviso)}</p>` : ''}</footer></section>
-    <button class="chat-abrir" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Consulta al oráculo"><span class="luna" aria-hidden="true"></span><span>Consulta al oráculo</span></button>`;
+    <button class="chat-abrir" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="${esc(c.titulo)}"><span class="luna" aria-hidden="true"></span><span>${esc(c.titulo)}</span></button>`;
   document.body.append(caja);
   const panel = $('.chat-panel', caja), abrir = $('.chat-abrir', caja), hilo = $('.chat-hilo', caja), wa = $('footer a', caja);
   const escribir = duda => { if (wa) wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(duda ? `Hola, te escribo desde ${a.nombre}. Tengo una consulta sobre: ${duda}` : `Hola, te escribo desde ${a.nombre}. Tengo una consulta.`)}`; };
