@@ -1,0 +1,171 @@
+media:
+  input: imagenes
+  output: /imagenes
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: tienda
+    label: Tienda (extractos y guías)
+    type: file
+    path: contenido/tienda.json
+    format: json
+    fields:
+      - { name: activa, label: Mostrar la tienda en la web, type: boolean }
+      - { name: datos_de_ejemplo, label: Mostrar aviso de productos de ejemplo, type: boolean, description: Apágalo cuando los productos ya sean los reales. }
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: texto, label: Texto de introducción, type: text }
+      - name: categorias
+        label: Categorías
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {nombre}' } }
+        fields:
+          - { name: nombre, label: Nombre de la categoría, type: string, required: true }
+          - { name: descripcion, label: Descripción (opcional), type: text }
+          - name: dibujo
+            label: Dibujo para los productos sin foto
+            type: select
+            options:
+              values:
+                - { value: frasco, label: Frasco }
+                - { value: libro, label: Libro }
+          - name: productos
+            label: Productos
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{index}. {nombre}' } }
+            fields:
+              - { name: nombre, label: Nombre, type: string, required: true }
+              - { name: descripcion, label: Descripción, type: text }
+              - { name: precio, label: Precio, type: string, description: Se muestra tal como lo escribas. }
+              - { name: imagen, label: Foto, type: image }
+              - { name: disponible, label: Disponible (apagado = agotado), type: boolean }
+
+  - name: temas
+    label: Temas y escritos
+    type: file
+    path: contenido/temas.json
+    format: json
+    fields:
+      - name: temas
+        label: Temas
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+        fields:
+          - { name: titulo, label: Título del tema, type: string, required: true }
+          - { name: direccion, label: Dirección web, type: string, required: true, description: 'Solo minúsculas, números y guiones. Mejor no cambiarla después de publicada.', pattern: '^[a-z0-9-]+$' }
+          - { name: descripcion, label: Descripción corta, type: text }
+          - { name: imagen, label: Foto, type: image }
+          - { name: en_barra, label: Mostrar como pestaña en la barra, type: boolean }
+          - { name: fichas_de_plantas, label: Mostrar aquí las fichas de plantas, type: boolean }
+          - name: escritos
+            label: Escritos de este tema
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+            fields:
+              - { name: titulo, label: Título, type: string, required: true }
+              - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
+              - { name: fecha, label: Fecha, type: date }
+              - { name: imagen, label: Foto (opcional), type: image }
+              - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+
+  - name: plantas
+    label: Fichas de plantas
+    type: file
+    path: contenido/plantas.json
+    format: json
+    fields:
+      - { name: nota, label: Nota al pie de cada ficha, type: text }
+      - name: plantas
+        label: Plantas
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {nombre}' } }
+        fields:
+          - { name: nombre, label: Nombre, type: string, required: true }
+          - { name: nombre_cientifico, label: Nombre científico, type: string }
+          - { name: publicado, label: Publicada (apagado = borrador), type: boolean }
+          - { name: en_preparacion, label: Mostrar aviso de ficha en preparación, type: boolean }
+          - { name: fotos, label: Fotos (la primera es la principal), type: image, list: true }
+          - { name: origen, label: Origen, type: text }
+          - { name: otros_nombres, label: Otros nombres, type: text }
+          - { name: otros_datos, label: Otros datos, type: text, description: 'En todos los campos, cada línea nueva se muestra como un punto. Los campos vacíos no aparecen.' }
+          - { name: parte_empleada, label: Parte empleada, type: text }
+          - { name: polaridad, label: Polaridad, type: text }
+          - { name: propiedades, label: Propiedades, type: text }
+          - { name: formatos, label: Formatos, type: text }
+          - { name: uso_onirico, label: Uso onírico, type: text }
+          - { name: precauciones, label: Precauciones, type: text }
+
+  - name: inicio
+    label: Textos y fotos de la portada
+    type: file
+    path: contenido/inicio.json
+    format: json
+    fields:
+      - name: entrada
+        label: Bienvenida entre nubes
+        type: object
+        fields:
+          - { name: activa, label: Mostrar la bienvenida, type: boolean }
+          - { name: titulo, label: Frase, type: string }
+          - { name: boton, label: Texto del botón, type: string }
+      - name: portada
+        label: Portada
+        type: object
+        fields:
+          - { name: titulo, label: Título grande, type: string }
+          - { name: imagen, label: Foto de fondo, type: image }
+          - { name: boton, label: Texto del botón, type: string }
+      - name: carrusel
+        label: Carrusel
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: imagen, label: Foto, type: image }
+      - { name: titulo_temas, label: Título de la sección de temas, type: string }
+      - name: valor
+        label: El valor de conocer tus sueños
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: imagen, label: Foto de fondo, type: image }
+          - { name: frases, label: Frases, type: string, list: true }
+      - name: creadora
+        label: La creadora
+        type: object
+        fields:
+          - { name: menu, label: Nombre en la barra del menú, type: string }
+          - { name: titulo, label: Título, type: string }
+          - { name: nombre, label: Nombre, type: string }
+          - { name: imagen, label: Foto, type: image }
+          - { name: texto, label: Presentación, type: text }
+
+  - name: ajustes
+    label: WhatsApp, redes, música y colores
+    type: file
+    path: contenido/ajustes.json
+    format: json
+    fields:
+      - { name: whatsapp, label: Número de WhatsApp, type: string, description: 'Con código de país, por ejemplo 56 9 1234 5678' }
+      - { name: instagram, label: Enlace de Instagram, type: string }
+      - { name: youtube, label: Enlace de YouTube, type: string }
+      - { name: nombre, label: Nombre de la página, type: string }
+      - { name: subtitulo, label: Subtítulo, type: string }
+      - { name: logo, label: Logo, type: image }
+      - name: musica
+        label: Música
+        type: object
+        fields:
+          - { name: activa, label: Ofrecer música en la web, type: boolean }
+          - { name: volumen, label: Volumen (0 a 100), type: number }
+      - name: colores
+        label: Colores
+        type: object
+        description: 'Códigos como los de Canva, por ejemplo #FFDE59'
+        fields:
+          - { name: noche, label: Azul noche (títulos y botones), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: tinta, label: Color de los textos, type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: beige, label: Beige (tarjetas), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: amarillo, label: Amarillo (barra superior), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: fondo, label: Fondo de la página, type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
