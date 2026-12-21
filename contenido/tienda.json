@@ -5,19 +5,21 @@
   "texto": "Elige lo que te gustaría llevar y escríbeme por WhatsApp. Por ahí coordinamos el pago y la entrega.",
   "categorias": [
     {
-      "nombre": "Extractos de plantas",
+      "nombre": "Extractos de plantas onirógenas",
+      "descripcion": "Si deseas potenciar, desarrollar o activar tus sueños, aquí puedes encontrar distintos extractos de las plantas mencionadas en el blog.",
       "dibujo": "frasco",
       "productos": [
         {
-          "nombre": "Extracto de ejemplo 1",
-          "descripcion": "Aquí va qué planta es, cuánto trae el frasco y cómo se usa.",
+          "nombre": "Tintura madre de hipérico",
           "precio": "Precio por definir",
+          "imagen": "/imagenes/captura-de-pantalla-2026-12-18-200107.png",
           "disponible": true
         },
         {
-          "nombre": "Extracto de ejemplo 2",
-          "descripcion": "Aquí va qué planta es, cuánto trae el frasco y cómo se usa.",
+          "nombre": "TM de Artemisa",
+          "descripcion": "Artemisia vulgaris / 30 ml.\n",
           "precio": "Precio por definir",
+          "imagen": "/imagenes/bjhjhk.png",
           "disponible": true
         }
       ]
