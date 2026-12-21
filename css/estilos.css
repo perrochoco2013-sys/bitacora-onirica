@@ -243,7 +243,10 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .valor ul { margin-top: 40px; }
 }
 @media (max-width: 760px) {
-  .centro { top: 45%; }
+  .cielo { top: -6%; }
+  .centro { top: 45.5%; animation-name: flotar-leve; }
+  .centro .boton { margin-top: .9em; }
+  @keyframes flotar-leve { 50% { translate: 0 -4px; } }
   .centro h1 { width: min(88vw, 7.2em); font-size: clamp(2.3rem, 11vw, 3.4rem); }
   .flotantes { bottom: 2%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 6px; padding: 0 10px; }
   .flotantes a, .flotantes a:nth-child(2n) { margin: 0; font-size: .8rem; }
@@ -271,7 +274,7 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .menu { margin-left: auto; }
   html { scroll-padding-top: 78px; }
   .solo-pc, .categorias { display: none; }
-  .escena { translate: 2% 0; height: clamp(560px, 100svh - 66px, 680px); }
+  .escena { translate: 2% 0; height: clamp(610px, 100svh - 66px, 680px); }
   .marca { top: 11%; font-size: .95rem; }
   .pausa { top: 8px; right: 8px; padding: 7px 12px; }
   .tienda { padding-block: 44px; }
