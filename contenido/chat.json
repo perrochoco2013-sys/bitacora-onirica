@@ -1,0 +1,51 @@
+{
+  "activo": true,
+  "titulo": "El oráculo de los sueños",
+  "saludo": "La luna está atenta. Elige tu pregunta y deja que el oráculo te guíe.\n\nSoy un asistente automático de Bitácora Onírica, con respuestas ya escritas.",
+  "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud.",
+  "boton_whatsapp": "Hablar con Pía por WhatsApp",
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo puedo comprar?",
+      "respuesta": "Elige un producto en la tienda y aprieta «Pedir por WhatsApp». Se abre un chat con Pía con tu pedido ya escrito.\n\nEl pago y la entrega se coordinan ahí mismo. La página no cobra ni te pide datos de tarjetas.",
+      "texto_enlace": "Ir a la tienda",
+      "enlace": "/#tienda"
+    },
+    {
+      "pregunta": "¿Hacen envíos?",
+      "respuesta": "Los envíos, plazos y costos dependen de dónde estés. Cuéntale a Pía tu comuna o ciudad por WhatsApp y te confirma antes de que pagues.",
+      "texto_enlace": "",
+      "enlace": ""
+    },
+    {
+      "pregunta": "¿Qué son las plantas onirógenas?",
+      "respuesta": "Son plantas que distintas culturas han relacionado con los sueños. En la web hay fichas con su origen, su historia y sus precauciones.\n\nSe trata de usos tradicionales: el efecto puede variar mucho entre personas y no está garantizado.",
+      "texto_enlace": "Ver las fichas de plantas",
+      "enlace": "/tema?t=plantas-onirogenas"
+    },
+    {
+      "pregunta": "¿Son seguras para mí?",
+      "respuesta": "Eso no te lo puedo asegurar por aquí. Que algo sea natural no significa que sea seguro para todas las personas.\n\nNo las consumas sin consultar antes con un profesional de la salud si estás embarazada o amamantando, tomas algún medicamento (también anticonceptivos o antidepresivos), tienes alergias o una enfermedad. No son para niños, niñas ni adolescentes.\n\nTampoco dejes ni cambies un tratamiento por usar una planta.",
+      "texto_enlace": "",
+      "enlace": ""
+    },
+    {
+      "pregunta": "Me sentí mal después de consumir una planta",
+      "respuesta": "Deja de consumirla y busca atención médica ahora. En Chile puedes llamar al 131 (SAMU) o ir al servicio de urgencia más cercano. Si estás en otro país, llama a su número de emergencias.\n\nLleva el envase o el nombre de la planta. No esperes una respuesta por WhatsApp.",
+      "texto_enlace": "",
+      "enlace": ""
+    },
+    {
+      "pregunta": "¿Cómo recuerdo mejor mis sueños?",
+      "respuesta": "Puedes partir con hábitos simples, sin consumir nada:\n\n• Deja una libreta y un lápiz junto a la cama.\n• Al despertar, quédate un momento quieta o quieto y repasa lo que soñaste.\n• Anota lo que aparezca, aunque sea una imagen o una emoción.\n• Intenta dormir suficiente y con horarios parecidos.",
+      "texto_enlace": "Explorar los temas",
+      "enlace": "/#temas"
+    },
+    {
+      "pregunta": "Tengo pesadillas o duermo mal",
+      "respuesta": "Lamento que lo estés pasando mal. Si se repite, te angustia o afecta tu día, conversa con un médico o psicólogo: hay formas de tratarlo.\n\nSi sientes que estás en peligro o piensas en hacerte daño, pide ayuda ahora. En Chile puedes llamar gratis al *4141, o al 131 si es una emergencia.",
+      "texto_enlace": "",
+      "enlace": ""
+    }
+  ]
+}
