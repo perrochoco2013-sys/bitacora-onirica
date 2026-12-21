@@ -142,7 +142,7 @@ content:
           - { name: texto, label: Presentación, type: text }
 
   - name: chat
-    label: Oráculo (chat de preguntas)
+    label: Consulta onírica (chat de preguntas)
     type: file
     path: contenido/chat.json
     format: json
