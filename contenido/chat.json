@@ -1,7 +1,7 @@
 {
   "activo": true,
-  "titulo": "El oráculo de los sueños",
-  "saludo": "La luna está atenta. Elige tu pregunta y deja que el oráculo te guíe.\n\nSoy un asistente automático de Bitácora Onírica, con respuestas ya escritas.",
+  "titulo": "Consulta onírica",
+  "saludo": "La luna está atenta. Elige tu pregunta y te cuento.\n\nSoy un asistente automático de Bitácora Onírica, con respuestas ya escritas. Aquí no interpretamos sueños.",
   "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud.",
   "boton_whatsapp": "Hablar con Pía por WhatsApp",
   "preguntas": [
