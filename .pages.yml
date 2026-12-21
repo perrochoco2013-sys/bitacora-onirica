@@ -141,6 +141,27 @@ content:
           - { name: imagen, label: Foto, type: image }
           - { name: texto, label: Presentación, type: text }
 
+  - name: chat
+    label: Oráculo (chat de preguntas)
+    type: file
+    path: contenido/chat.json
+    format: json
+    fields:
+      - { name: activo, label: Mostrar el chat en la web, type: boolean }
+      - { name: titulo, label: Título, type: string }
+      - { name: saludo, label: Saludo, type: text }
+      - name: preguntas
+        label: Preguntas
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {pregunta}' } }
+        fields:
+          - { name: pregunta, label: Pregunta, type: string, required: true }
+          - { name: respuesta, label: Respuesta, type: text, required: true, description: 'No des dosis ni prometas efectos de salud. Deja una línea vacía para separar párrafos.' }
+          - { name: texto_enlace, label: Texto del enlace (opcional), type: string }
+          - { name: enlace, label: Enlace (opcional), type: string, description: 'Por ejemplo /#tienda o una dirección que empiece con https' }
+      - { name: boton_whatsapp, label: Texto del botón de WhatsApp, type: string }
+      - { name: aviso, label: Aviso de salud al pie del chat, type: text }
+
   - name: ajustes
     label: WhatsApp, redes, música y colores
     type: file
