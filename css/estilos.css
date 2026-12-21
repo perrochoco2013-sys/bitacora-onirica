@@ -8,7 +8,7 @@
   --margen: clamp(20px, 5vw, 72px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 106px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(106px + var(--marco)); }
 body { margin: 0; background: var(--fondo); color: var(--tinta); font: 300 1rem/1.65 var(--textos); }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: var(--titulos); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; color: var(--noche); margin: 0; text-wrap: balance; }
@@ -25,7 +25,7 @@ a { color: inherit; }
 /* Menú: fila principal con botón de temas, y fila de temas debajo */
 .barra { position: sticky; top: 0; z-index: 10; background: var(--fondo); font-weight: 400; font-size: .95rem; }
 .barra a { text-decoration: none; }
-.fila { position: relative; display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); min-height: 60px; padding: 8px clamp(14px, 3vw, 32px); background: var(--amarillo); }
+.fila { position: relative; z-index: 1; display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); min-height: 60px; padding: 8px clamp(14px, 3vw, 32px); background: var(--amarillo); }
 .logo { display: flex; align-items: center; gap: 12px; font-family: var(--titulos); font-size: 1.35rem; letter-spacing: -.02em; white-space: nowrap; }
 .logo img { width: 42px; height: 42px; object-fit: cover; }
 .enlaces { display: flex; gap: clamp(14px, 2vw, 28px); margin-left: auto; }
@@ -200,16 +200,39 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .lista h2 { margin: 0; }
 .lista p { margin: 6px 0 0; }
 .lista a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.panel main { max-width: 620px; margin: 10vh auto; padding: 0 20px; }
-.panel h1 { font-size: 2.8rem; margin-bottom: .4em; }
-
+.panel main { max-width: 800px; margin: 5vh auto; padding: 0 20px; }
+.panel h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin-bottom: .4em; }
+.panel section { margin: 24px 0; padding: clamp(18px, 4vw, 32px); border: var(--borde); }
+.panel h2 { margin-bottom: .6em; font-size: 1.7rem; }
+.panel :is(ol, ul) { margin: 0; padding-left: 1.3em; }
+.panel li + li { margin-top: 8px; }
+.panel dl { margin: 0; }
+.panel dl > div { display: grid; grid-template-columns: 2fr 3fr; gap: 4px 20px; padding: 12px 0; border-top: 1px solid #4b4e6347; }
+.panel dt { font-weight: 700; color: var(--noche); }
+.panel dd { margin: 0; }
+.panel .cuidado { background: var(--beige); }
+@media print { .panel main { margin: 0; } .panel section { break-inside: avoid; } }
 .pie { background: var(--noche); color: #fff; padding: 40px var(--margen); display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
 .pie p { margin: 0; }
 .pie nav { display: flex; flex-wrap: wrap; gap: 20px; }
 .pie :focus-visible { outline-color: #fff; }
 
+/* Bordes: un marco fino por sección y el mismo borde en tarjetas, productos y fichas.
+   Para cambiarlos todos a la vez: --borde (grosor y color) y --marco (espacio alrededor). */
+:root { --borde: 1px solid var(--noche); --marco: clamp(10px, 1.7vw, 24px); }
+main > :is(.portada, .carrusel, .temas, .tienda, .valor, .creadora, .cabecera) { margin: var(--marco); border: var(--borde); }
+.pie { margin-top: var(--marco); }
+.tarjeta, .producto, .indice { border: var(--borde); }
+.tarjeta .foto { border-bottom: var(--borde); }
+.producto { background: var(--fondo); }
+.producto > :not(.muestra) { margin-inline: 22px; }
+.producto .muestra { border-bottom: var(--borde); }
+.producto .boton { margin-bottom: 24px; }
+.ficha { width: calc(100% - 2 * var(--marco)); padding: clamp(16px, 3vw, 40px); border: var(--borde); }
+.fotos img, .fotos > .muestra { border: var(--borde); }
+.ficha dl > div { border-top-color: #4b4e6347; }
+.lectura:not(.volver) { width: calc(100% - 2 * var(--marco)); max-width: 800px; margin-block: var(--marco); padding: clamp(28px, 5vw, 64px) clamp(18px, 5vw, 64px); border: var(--borde); }
 @media (max-width: 760px) {
-  .marca { top: 9%; }
   .centro { top: 47.5%; }
   .centro h1 { width: min(88vw, 7.2em); font-size: clamp(2.3rem, 11vw, 3.4rem); }
   .flotantes { bottom: 2%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 6px; padding: 0 10px; }
@@ -223,18 +246,32 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
   .tarjeta h3 { font-size: 1rem; }
   .tarjeta p { font-size: .9rem; }
   .tarjeta div:last-child { padding: 16px 10px 20px; }
-  .valor { min-height: 600px; background-position: 30% center; }
+  .valor { background-position: 30% center; }
   .valor ul { width: 100%; }
-  .ficha dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .ficha dl > div, .panel dl > div { grid-template-columns: 1fr; gap: 4px; }
   .creadora, .cabecera, .ficha { grid-template-columns: minmax(0, 1fr); }
-  .creadora > img { max-height: 460px; object-position: center 70%; }
-  .cabecera img { height: 260px; }
   .enlaces, .logo span { display: none; }
   .solo-movil { display: block; }
   .menu { margin-left: auto; }
-  .desplegable ul { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .desplegable li a { grid-template-columns: 48px 1fr; padding: 6px; }
+  html { scroll-padding-top: calc(62px + var(--marco)); }
+  .solo-pc, .categorias { display: none; }
+  .escena { translate: 2% 0; }
+  .marca { top: 11%; font-size: .95rem; }
+  .pausa { top: 8px; right: 8px; padding: 7px 12px; }
+  .temas, .tienda { padding-block: 44px; }
+  .valor { min-height: 0; padding-block: 44px 64px; }
+  .valor ul { margin-top: 48px; font-size: 1.3rem; }
+  .valor li { margin-bottom: 1.8em; }
+  .creadora > div { padding-block: 40px; }
+  .fotos > img, .fotos > .muestra { aspect-ratio: 1; }
+  .cabecera > div { padding-block: 28px; }
+  .cabecera img { height: 220px; }
+  .creadora > img { max-height: 340px; object-position: center 60%; }
+  .desplegable { max-height: calc(100dvh - 60px); padding-block: 14px 18px; }
+  .desplegable ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+  .desplegable li a { grid-template-columns: 46px 1fr; gap: 10px; padding: 6px; line-height: 1.25; }
+  .desplegable .solo-movil { grid-column: 1 / -1; border-top: 1px solid var(--beige); }
   .desplegable .solo-movil a { display: block; padding: 12px 6px; }
-  .desplegable img { width: 48px; height: 48px; }
+  .desplegable img { width: 46px; height: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before { animation: none !important; transition: none !important; } }
