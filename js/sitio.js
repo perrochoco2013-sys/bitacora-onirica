@@ -73,7 +73,7 @@ function inicio(a, i, t, g) {
   <button class="pausa" type="button">Pausar movimiento</button></section>
   ${laminas.length ? `<section class="carrusel" id="mundo-onirico" aria-label="Presentación">
     <div class="pista" tabindex="0">${laminas.map(l => `<article class="lamina"><img src="${enlace(l.imagen)}" alt=""><div><h2>${esc(l.titulo)}</h2>${parrafos(l.texto)}</div></article>`).join('')}</div>
-    <div class="mandos"><button type="button" aria-label="Anterior">←</button><span aria-live="polite">1 / ${laminas.length}</span><button type="button" aria-label="Siguiente">→</button></div>
+    <div class="mandos"><p class="solo-movil">Desliza para ver más</p><button type="button" aria-label="Anterior">←</button><span aria-live="polite">1 / ${laminas.length}</span><button type="button" aria-label="Siguiente">→</button></div>
   </section>` : ''}
   <section class="temas" id="temas"><h2>${esc(i.titulo_temas)}</h2><div class="rejilla">
     ${temas.map(x => `<a class="tarjeta" href="/tema?t=${encodeURIComponent(x.direccion)}"><div class="foto"><img src="${enlace(x.imagen)}" alt=""></div><div><h3>${esc(x.titulo)}</h3><p>${esc(x.descripcion)}</p></div></a>`).join('')}
@@ -157,9 +157,10 @@ function entrada(a, n) {
 }
 
 function carrusel(total) {
-  const pista = $('.pista'), [antes, despues] = document.querySelectorAll('.mandos button'), cuenta = $('.mandos span');
-  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
-  const ir = n => pista.scrollTo({ left: ((n + total) % total) * pista.clientWidth, behavior: quieto() ? 'auto' : 'smooth' });
+  const pista = $('.pista'), [antes, despues] = document.querySelectorAll('.mandos button'), cuenta = $('.mandos span'), [una, otra] = pista.children;
+  const paso = () => otra ? otra.offsetLeft - una.offsetLeft : pista.clientWidth;
+  const actual = () => Math.round(pista.scrollLeft / paso());
+  const ir = n => pista.scrollTo({ left: ((n + total) % total) * paso(), behavior: quieto() ? 'auto' : 'smooth' });
   antes.onclick = () => ir(actual() - 1);
   despues.onclick = () => ir(actual() + 1);
   pista.addEventListener('scroll', () => { const n = `${actual() + 1} / ${total}`; if (cuenta.textContent !== n) cuenta.textContent = n; }, { passive: true });
