@@ -11,14 +11,14 @@
       "productos": [
         {
           "nombre": "Tintura madre de hipérico",
-          "precio": "Precio por definir",
+          "precio": "8.000 CLP",
           "imagen": "/imagenes/captura-de-pantalla-2026-12-18-200107.png",
           "disponible": true
         },
         {
           "nombre": "TM de Artemisa",
           "descripcion": "Artemisia vulgaris / 30 ml.\n",
-          "precio": "Precio por definir",
+          "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk.png",
           "disponible": true
         }
