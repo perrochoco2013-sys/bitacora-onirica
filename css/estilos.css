@@ -312,4 +312,46 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .desplegable .solo-movil a { display: block; padding: 12px 6px; }
   .desplegable img { width: 46px; height: 46px; }
 }
+/* Oráculo: chat de preguntas frecuentes */
+.chat { --cielo-oraculo: linear-gradient(#30345a, #5d5e8b 38%, #a893bd 76%, #ecc9bd); position: fixed; right: 18px; bottom: 18px; z-index: 9; }
+.luna { flex: none; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 34% 32%, #fffdf4, #f5e8cf 52%, #d9c3bd); box-shadow: 0 0 14px 3px #fff1cfa6; animation: latir 5s ease-in-out infinite alternate; }
+@keyframes latir { to { box-shadow: 0 0 24px 8px #fff1cfd9; } }
+.chat-abrir { display: flex; align-items: center; gap: 12px; margin-left: auto; padding: 9px 20px 9px 10px; border: 1px solid #ffffffb3; border-radius: 99px; background: linear-gradient(120deg, #30345a, #5d5e8b); color: #fff; font: 400 1.05rem/1.2 var(--titulos); box-shadow: 0 6px 24px #30345a73; cursor: pointer; }
+.chat-abrir:hover { filter: brightness(1.12); }
+.chat.abierto .chat-abrir { display: none; }
+.chat-panel { display: flex; flex-direction: column; width: min(400px, 100vw - 24px); height: min(660px, 100dvh - 140px); overflow: hidden; border: 1px solid #ffffff80; border-radius: 28px; background: var(--cielo-oraculo); color: var(--tinta); box-shadow: 0 18px 60px #30345a8c; }
+.chat-panel[hidden] { display: none; }
+.chat-panel header { position: relative; flex: none; display: grid; justify-items: center; gap: 12px; padding: 24px 52px 16px; overflow: hidden; text-align: center;
+  background: radial-gradient(circle at 12% 30%, #fff 1.2px, #0000 2px), radial-gradient(circle at 24% 72%, #fffc 1px, #0000 1.8px), radial-gradient(circle at 33% 18%, #fffb 1px, #0000 1.8px), radial-gradient(circle at 68% 26%, #fff 1.2px, #0000 2px), radial-gradient(circle at 80% 66%, #fffc 1px, #0000 1.8px), radial-gradient(circle at 91% 82%, #fff 1.2px, #0000 2px); }
+.chat-panel header .luna { position: relative; width: 58px; height: 58px; }
+.chat-panel header .nube { bottom: -34%; height: 100%; background-image: url(/imagenes/niebla-1.png); opacity: .4; }
+.chat-panel h2 { position: relative; font-size: 1.55rem; color: #fff; text-shadow: 0 1px 12px #30345a; }
+.chat-panel header button { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.chat-panel :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.chat-hilo { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 6px 16px 16px; font-size: .95rem; line-height: 1.5; scrollbar-width: thin; scrollbar-color: #ffffff80 #0000; }
+.chat-globo { align-self: stretch; padding: 14px 18px; border-radius: 20px; background: #fffffff0; animation: aparecer .7s ease-out; }
+.chat-globo.mio { align-self: center; padding: 4px 8px; background: none; color: #fff; font: 400 1.12rem/1.3 var(--titulos); text-align: center; text-shadow: 0 1px 10px #30345a, 0 0 3px #30345a; }
+.chat-globo.mio p::before { content: "☾ "; } .chat-globo.mio p::after { content: " ☽"; }
+@keyframes aparecer { from { opacity: 0; translate: 0 10px; } }
+.chat-globo p { margin: 0 0 .7em; } .chat-globo p:last-child { margin: 0; }
+.chat-globo a { font-weight: 400; color: var(--noche); text-underline-offset: 4px; }
+.chat-preguntas { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-height: 45%; overflow-y: auto; padding: 14px; border-top: 1px solid #ffffff59; scrollbar-width: thin; scrollbar-color: #ffffffb3 #0000; }
+.chat-preguntas button { min-height: 38px; padding: 7px 14px; border: 1px solid #fff; border-radius: 19px; background: #30345ad9; color: #fff; font: 400 .87rem/1.25 var(--textos); cursor: pointer; }
+.chat-preguntas button::before { content: "✦ "; color: #f5e8cf; }
+.chat-preguntas button:hover { background: #30345a; }
+.chat-preguntas[hidden], .chat-otra[hidden] { display: none; }
+.chat-otra { flex: none; align-self: center; margin: 10px 0; min-height: 44px; padding: 8px 20px; border: 1px solid #fff; border-radius: 22px; background: #30345ad9; color: #fff; font: 400 .95rem/1.2 var(--textos); cursor: pointer; }
+.chat-panel footer { flex: none; padding: 10px 16px 12px; background: #fffffff0; text-align: center; }
+.chat-panel footer .boton { display: block; padding: .7em 1em; background: var(--mar); color: #1B201E; }
+.chat-panel footer .boton:focus-visible, .chat-globo a:focus-visible { outline-color: var(--noche); outline-offset: 2px; }
+.chat-panel footer p { margin: 8px 0 0; font-size: .74rem; line-height: 1.35; }
+body:has(.portada:not(.fuera)) .chat-abrir { padding: 9px; } body:has(.portada:not(.fuera)) .chat-abrir span + span { display: none; } /* en la portada queda solo la luna */
+body:has(.chat) .pie { padding-bottom: 92px; }
+.quieto .chat * { animation: none; }
+@media (max-width: 760px) {
+  .chat { right: 12px; bottom: 12px; }
+  .chat-panel { height: min(660px, 100dvh - 90px); }
+  .chat-panel header { padding-block: 16px 12px; gap: 9px; } .chat-panel header .luna { width: 46px; height: 46px; }
+  body:has(.portada:not(.fuera)) .chat:not(.abierto) { display: none; } /* en el celular aparece al bajar, para no tapar la portada */
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before { animation: none !important; transition: none !important; } }
