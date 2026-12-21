@@ -226,6 +226,14 @@ main > .temas { padding-block: clamp(12px, 3vw, 40px); }
 main > .migas { margin-block: 0; }
 main > .cabecera { margin-top: 0; }
 main > :is(.ficha, .volver) { margin-block: 0; }
+/* Esquinas redondeadas: --radio para secciones, --radio-chico para tarjetas y fotos */
+:root { --radio: clamp(20px, 2.4vw, 32px); --radio-chico: clamp(14px, 1.5vw, 20px); }
+:is(.pista, .tienda, .valor, .creadora, .cabecera, .panel section) { border-radius: var(--radio); }
+:is(.tarjeta, .muestra, .fotos img, .lectura img, .indice, .aviso, .ficha dl > .precauciones) { border-radius: var(--radio-chico); }
+:is(.creadora, .cabecera, .tarjeta) { overflow: hidden; }
+.foto .muestra { border-radius: 0; }
+.desplegable img, .logo img { border-radius: 10px; }
+.desplegable li a { border-radius: 12px; }
 /* Alto: cada bloque cabe entero en la pantalla (--alto descuenta la barra de arriba) */
 :root { --alto: clamp(420px, 100svh - 146px, 540px); }
 .escena { aspect-ratio: auto; height: clamp(480px, 100svh - 106px, 56vw); }
@@ -257,8 +265,8 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .mandos > * { background: var(--beige); }
   .mandos p { margin: 0 auto 0 0; background: none; font-weight: 400; }
   .mandos span { padding: 6px 4px; background: none; }
-  .pista { gap: 10px; }
-  .lamina { flex-basis: 94%; display: block; height: auto; }
+  .pista { gap: 10px; border-radius: 0; }
+  .lamina { border-radius: var(--radio); overflow: hidden; flex-basis: 94%; display: block; height: auto; }
   .lamina img { height: auto; aspect-ratio: 10 / 9; } /* no usar height: 100%, Safari la estira y tapa el texto */
   .lamina > div { padding: 14px 16px 12px; font-size: .94rem; line-height: 1.42; }
   .lamina p { margin-bottom: .6em; }
@@ -292,6 +300,7 @@ main > :is(.ficha, .volver) { margin-block: 0; }
   .desplegable { max-height: calc(100dvh - 60px); padding-block: 14px 18px; }
   .desplegable ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
   .desplegable li a { grid-template-columns: 46px 1fr; gap: 10px; padding: 6px; line-height: 1.25; }
+  .desplegable .solo-movil a { border-radius: 0; }
   .desplegable .solo-movil { grid-column: 1 / -1; border-top: 1px solid var(--beige); }
   .desplegable .solo-movil a { display: block; padding: 12px 6px; }
   .desplegable img { width: 46px; height: 46px; }
