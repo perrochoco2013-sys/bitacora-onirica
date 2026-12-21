@@ -1,0 +1,26 @@
+{
+  "activa": true,
+  "datos_de_ejemplo": true,
+  "titulo": "Tienda onírica",
+  "texto": "Elige lo que te gustaría llevar y escríbeme por WhatsApp. Ahí coordinamos el pago y la entrega.",
+  "categorias": [
+    {
+      "nombre": "Extractos de plantas",
+      "descripcion": "",
+      "dibujo": "frasco",
+      "productos": [
+        { "nombre": "Extracto de ejemplo 1", "descripcion": "Aquí va qué planta es, cuánto trae el frasco y cómo se usa.", "precio": "Precio por definir", "imagen": "", "disponible": true },
+        { "nombre": "Extracto de ejemplo 2", "descripcion": "Aquí va qué planta es, cuánto trae el frasco y cómo se usa.", "precio": "Precio por definir", "imagen": "", "disponible": true }
+      ]
+    },
+    {
+      "nombre": "Guías de sueños",
+      "descripcion": "",
+      "dibujo": "libro",
+      "productos": [
+        { "nombre": "Guía de ejemplo 1", "descripcion": "Aquí va de qué trata la guía, cuántas páginas tiene y si es digital o impresa.", "precio": "Precio por definir", "imagen": "", "disponible": true },
+        { "nombre": "Guía de ejemplo 2", "descripcion": "Aquí va de qué trata la guía, cuántas páginas tiene y si es digital o impresa.", "precio": "Precio por definir", "imagen": "", "disponible": true }
+      ]
+    }
+  ]
+}

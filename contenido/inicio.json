@@ -1,0 +1,42 @@
+{
+  "entrada": {
+    "activa": true,
+    "titulo": "Cierra los ojos un instante",
+    "boton": "Entrar al sueño"
+  },
+  "portada": {
+    "titulo": "El mundo de los sueños",
+    "imagen": "/imagenes/portada.jpg",
+    "boton": "Ver la tienda"
+  },
+  "carrusel": [
+    {
+      "titulo": "Relacionarnos con el mundo onírico",
+      "texto": "Este espacio fue creado para ayudar a desarrollar la relación que entablamos con nuestro propio mundo onírico.\n\nLos sueños están en la vida de todos, tanto de humanos como de animales, y pueden llegar a ser una herramienta por demás útil si nos proponemos trabajar en ella.",
+      "imagen": "/imagenes/habitacion.jpg"
+    },
+    {
+      "titulo": "Abre la puerta",
+      "texto": "El mundo onírico es una visita que espera cada noche a que dejemos nuestra puerta abierta o, al menos, entreabierta, para colarse en nuestra mente y mostrarnos la realidad inmaterial que nos envuelve.",
+      "imagen": "/imagenes/puerta.jpg"
+    },
+    {
+      "titulo": "Escribir un diario de sueños",
+      "texto": "Llevar un diario de nuestros sueños es uno de los primeros pasos a seguir para comenzar a profundizar en ellos.\n\n¿Por qué? El hecho de dedicar un cuaderno exclusivo para anotar nuestros sueños los pone inmediatamente en un lugar prioritario y gracias al cual no serán olvidados.",
+      "imagen": "/imagenes/diario.jpg"
+    }
+  ],
+  "titulo_temas": "Sumérgete en nuestro contenido",
+  "valor": {
+    "titulo": "El valor de conocer tus sueños",
+    "imagen": "/imagenes/nubes.jpg",
+    "frases": ["Identificar eventos importantes", "Saber recibir mensajes", "Desarrollar tu mundo interior"]
+  },
+  "creadora": {
+    "titulo": "La creadora del blog",
+    "menu": "Sobre mí",
+    "nombre": "Pía Cumsille",
+    "imagen": "/imagenes/pia.jpg",
+    "texto": "Soy chilena, traductora de profesión, pagana hermética, aficionada a las plantas, los aromas y la escritura. Desde pequeña tengo un mundo onírico muy activo, pero fue sólo a los veintitantos que comencé a tomarlos realmente en serio, a escribirlos, observarlos, analizarlos y a extraer información de mis propios sueños y de los ajenos.\n\nLos invito a aprender y compartir en este espacio dedicado al Mundo de los Sueños."
+  }
+}

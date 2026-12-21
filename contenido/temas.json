@@ -1,0 +1,10 @@
+{
+  "temas": [
+    { "titulo": "Mis sueños", "direccion": "mis-suenos", "descripcion": "Mensajes personales, premoniciones, otras vidas, enseñanzas...", "imagen": "/imagenes/mis-suenos.jpg", "escritos": [] },
+    { "titulo": "Sueños ajenos", "direccion": "suenos-ajenos", "descripcion": "Premoniciones, otras vidas, espacios liminales, extraterrestres...", "imagen": "/imagenes/suenos-ajenos.jpg", "escritos": [] },
+    { "titulo": "Pon atención", "direccion": "pon-atencion", "descripcion": "Detalles repetitivos a los que conviene poner atención.", "imagen": "/imagenes/pon-atencion.jpg", "escritos": [] },
+    { "titulo": "Sueños en Abya Yala", "direccion": "suenos-en-abya-yala", "descripcion": "Cómo viven el mundo onírico distintas etnias de Abya Yala / América.", "imagen": "/imagenes/abya-yala.jpg", "escritos": [] },
+    { "titulo": "Sueños y chamanismo", "direccion": "suenos-y-chamanismo", "descripcion": "Cómo viven el mundo onírico chamanes de distintas etnias del mundo.", "imagen": "/imagenes/chamanismo.jpg", "escritos": [] },
+    { "titulo": "Plantas onirógenas", "direccion": "plantas-onirogenas", "descripcion": "Especies botánicas nativas y exóticas para despertar y potenciar tus sueños.", "imagen": "/imagenes/plantas.jpg", "en_barra": false, "fichas_de_plantas": true, "escritos": [] }
+  ]
+}
