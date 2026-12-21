@@ -1,0 +1,246 @@
+// El contenido vive en /contenido/*.json y se edita desde el panel. No hace falta tocar este archivo.
+const $ = (s, d = document) => d.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const enlace = u => /^(https?:\/\/|\/)/i.test(u || '') ? esc(u) : '#';
+const parrafos = t => String(t ?? '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+const fondo = u => `style="background-image:url(&quot;${enlace(u)}&quot;)"`;
+const slug = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cargar = n => fetch(`/contenido/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(n); return r.json(); });
+const lista = x => Array.isArray(x) ? x : [];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const fechaLarga = f => { const d = new Date(f + 'T00:00:00Z'); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
+const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+const quieto = () => sinMovimiento.matches || document.documentElement.classList.contains('quieto');
+
+const ICONOS = {
+  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".8" fill="currentColor"/></svg>'
+};
+const DIBUJOS = {
+  frasco: '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M51 14c0-8 18-8 18 0v16H51zM45 30h30v14H45zM50 44v12c-14 5-22 14-22 28v44c0 8 5 12 12 12h40c7 0 12-4 12-12V84c0-14-8-23-22-28V44"/><path d="M28 92c11-6 21 6 32 0s21-6 32 0"/><path d="M60 128v-26M60 116c-10 0-14-6-14-13 9 0 14 5 14 13zM60 110c10 0 14-6 14-13-9 0-14 5-14 13z"/></svg>',
+  libro: '<svg viewBox="0 0 150 150" aria-hidden="true"><path d="M75 62c-14-11-34-14-57-12v66c23-2 43 1 57 12 14-11 34-14 57-12V50c-23-2-43 1-57 12zM75 62v66"/><path d="M84 14a17 17 0 1 0 12 27 14 14 0 0 1-12-27z"/><path d="M32 68c11 0 20 2 29 6M32 84c11 0 20 2 29 6M118 68c-11 0-20 2-29 6M118 84c-11 0-20 2-29 6"/></svg>'
+};
+
+function marco(a, i, temas, g) {
+  const actual = new URLSearchParams(location.search).get('t'), conMusica = a.musica?.activa, conTienda = g.activa;
+  // La barra sigue el orden de la portada y usa los mismos títulos que se editan en el panel
+  const pestanas = temas.filter(x => x.en_barra);
+  const secciones = [['/#mundo-onirico', lista(i.carrusel)[0]?.titulo], ['/#temas', i.titulo_temas, actual && !pestanas.some(x => x.direccion === actual)], ...pestanas.map(x => [`/tema?t=${encodeURIComponent(x.direccion)}`, x.titulo, x.direccion === actual]), ['/#tienda', conTienda && g.titulo], ['/#valor', i.valor.titulo], ['/#contacto', i.creadora.menu || 'Sobre mí']].filter(s => s[1]);
+  const numero = String(a.whatsapp || '').replace(/\D/g, '');
+  const contacto = numero ? `<a href="https://wa.me/${numero}?text=${encodeURIComponent(`Hola, te escribo desde ${a.nombre}.`)}" target="_blank" rel="noopener" aria-label="Contacto por WhatsApp">Contacto</a>` : '<a href="/#contacto">Contacto</a>';
+  const ir = (x, dentro) => `<a href="/tema?t=${encodeURIComponent(x.direccion)}" ${x.direccion === actual ? 'aria-current="page"' : ''}>${dentro}</a>`;
+  for (const [k, v] of Object.entries(a.colores || {})) if (/^#[0-9a-f]{6}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v);
+  $('#barra').innerHTML = `<div class="fila">
+    <a class="logo" href="/" aria-label="${esc(a.nombre)}, inicio"><img src="${enlace(a.logo)}" alt=""><span>${esc(a.nombre)}</span></a>
+    <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Temas</summary>
+      <nav class="desplegable" aria-label="Temas"><ul>${temas.map(x => `<li>${ir(x, `<img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span>`)}</li>`).join('')}<li class="solo-movil"><a href="/">Inicio</a></li><li class="solo-movil">${contacto}</li></ul></nav></details>
+    <nav class="enlaces" aria-label="Principal"><a href="/">Inicio</a>${contacto}</nav>
+    ${conMusica ? '<button class="sonido" type="button" aria-pressed="false" aria-label="Música"><i></i><i></i><i></i><i></i></button>' : ''}
+    ${conTienda ? '<a class="boton" href="/#tienda">Tienda</a>' : ''}</div>
+    <nav class="categorias" aria-label="Secciones de la página">${secciones.map(([url, titulo, activa]) => `<a href="${url}" ${activa ? 'aria-current="true"' : ''}>${esc(titulo)}</a>`).join('')}</nav>`;
+  const menu = $('.menu');
+  const marcada = $('.categorias [aria-current]');
+  if (marcada) marcada.parentNode.scrollLeft = marcada.offsetLeft - (marcada.parentNode.clientWidth - marcada.offsetWidth) / 2;
+  document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.desplegable a')) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="Redes">${a.instagram ? `<a href="${enlace(a.instagram)}">Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">YouTube</a>` : ''}<a href="/panel">Panel</a></nav>`;
+
+  if (conMusica) {
+    const boton = $('.sonido');
+    Sonido.volumen(a.musica.volumen ?? 50);
+    boton.onclick = Sonido.alternar;
+    boton.title = 'Encender la música';
+    document.addEventListener('sonido', e => { boton.setAttribute('aria-pressed', e.detail); boton.title = e.detail ? 'Apagar la música' : 'Encender la música'; });
+    Sonido.retomar();
+    // Cada acceso del menú tiene su propia nota
+    document.querySelectorAll('.categorias a, .desplegable a, .enlaces a, .fila .boton').forEach((x, n) => x.addEventListener('pointerenter', () => Sonido.tocar(n)));
+    menu.addEventListener('toggle', () => { if (menu.open) [0, 2, 4].forEach((n, k) => setTimeout(Sonido.tocar, k * 110, n)); });
+  }
+}
+
+function inicio(a, i, t, g) {
+  const redes = ['youtube', 'instagram'].filter(r => a[r]).map(r => `<a href="${enlace(a[r])}" aria-label="${r === 'youtube' ? 'YouTube' : 'Instagram'}">${ICONOS[r]}</a>`).join('');
+  const laminas = lista(i.carrusel), temas = lista(t.temas);
+  $('#contenido').innerHTML = `
+  <section class="portada"><div class="escena">
+    <div class="cielo" ${fondo(i.portada.imagen)}></div><canvas class="estrellas" aria-hidden="true"></canvas>
+    <div class="brillo"></div><div class="nube lejos"></div><div class="nube cerca"></div>
+    <p class="marca">${esc(a.nombre)}<span>${esc(a.subtitulo)}</span></p>
+    <div class="centro"><h1>${esc(i.portada.titulo)}</h1>${g.activa ? `<a class="boton" href="#tienda">${esc(i.portada.boton)}</a>` : ''}</div>
+  </div>
+  <nav class="flotantes" aria-label="Explorar los sueños">${temas.map(x => `<a href="/tema?t=${encodeURIComponent(x.direccion)}"><img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span></a>`).join('')}</nav>
+  <button class="pausa" type="button">Pausar movimiento</button></section>
+  ${laminas.length ? `<section class="carrusel" id="mundo-onirico" aria-label="Presentación">
+    <div class="pista" tabindex="0">${laminas.map(l => `<article class="lamina"><img src="${enlace(l.imagen)}" alt=""><div><h2>${esc(l.titulo)}</h2>${parrafos(l.texto)}</div></article>`).join('')}</div>
+    <div class="mandos"><button type="button" aria-label="Anterior">←</button><span aria-live="polite">1 / ${laminas.length}</span><button type="button" aria-label="Siguiente">→</button></div>
+  </section>` : ''}
+  <section class="temas" id="temas"><h2>${esc(i.titulo_temas)}</h2><div class="rejilla">
+    ${temas.map(x => `<a class="tarjeta" href="/tema?t=${encodeURIComponent(x.direccion)}"><div class="foto"><img src="${enlace(x.imagen)}" alt=""></div><div><h3>${esc(x.titulo)}</h3><p>${esc(x.descripcion)}</p></div></a>`).join('')}
+  </div></section>
+  ${g.activa ? tienda(a, g) : ''}
+  <section class="valor" id="valor" ${fondo(i.valor.imagen)}><h2>${esc(i.valor.titulo)}</h2><ul>${lista(i.valor.frases).map(f => `<li>${esc(f)}</li>`).join('')}</ul></section>
+  <section class="creadora" id="contacto"><img src="${enlace(i.creadora.imagen)}" alt="${esc(i.creadora.nombre)}"><div><h2>${esc(i.creadora.titulo)}</h2><h3>${esc(i.creadora.nombre)}</h3>${parrafos(i.creadora.texto)}<div class="redes">${redes}</div></div></section>`;
+  if (laminas.length) carrusel(laminas.length);
+  portada();
+  seguirSecciones();
+  if (i.entrada?.activa && !location.hash) entrada(a, i.entrada);
+}
+
+// Marca en la barra la sección que se está viendo
+function seguirSecciones() {
+  const barra = $('.categorias'), enlaces = [...barra.children], visibles = new Set();
+  const ojo = new IntersectionObserver(cambios => {
+    cambios.forEach(c => c.isIntersecting ? visibles.add(c.target.id) : visibles.delete(c.target.id));
+    enlaces.forEach(x => {
+      if (!visibles.has(x.hash.slice(1))) x.removeAttribute('aria-current');
+      else if (!x.hasAttribute('aria-current')) { x.setAttribute('aria-current', 'true'); barra.scrollTo({ left: x.offsetLeft - (barra.clientWidth - x.offsetWidth) / 2, behavior: quieto() ? 'auto' : 'smooth' }); }
+    });
+  }, { rootMargin: '-35% 0px -64% 0px' });
+  enlaces.forEach(x => { const s = document.getElementById(x.hash.slice(1)); if (s) ojo.observe(s); });
+}
+
+// ---------- Portada en movimiento ----------
+function portada() {
+  const escena = $('.escena'), lienzo = $('.estrellas'), c = lienzo.getContext('2d'), pausa = $('.pausa');
+  const estrellas = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() ** 1.3, r: .5 + Math.random() * 1.3, v: .4 + Math.random() * 1.2, f: Math.random() * 6.3 }));
+  let visible = true, cuadro = 0, fugaz = 4;
+  function pintar(ms) {
+    cuadro = 0;
+    const s = ms / 1000, w = lienzo.width, h = lienzo.height, k = devicePixelRatio || 1;
+    c.clearRect(0, 0, w, h); c.fillStyle = '#fff';
+    for (const e of estrellas) { c.globalAlpha = (.25 + .75 * Math.sin(s * e.v + e.f) ** 2) * (1 - e.y * .8); c.beginPath(); c.arc(e.x * w, e.y * h, e.r * k, 0, 6.3); c.fill(); }
+    // Estrella fugaz cada tanto
+    const p = (s - fugaz) / 1.3;
+    if (p > 1) { fugaz = s + 7 + Math.random() * 9; estrellas.x0 = .15 + Math.random() * .5; }
+    else if (p > 0) {
+      const x = ((estrellas.x0 ?? .2) + p * .25) * w, y = (.08 + p * .3) * h, g = c.createLinearGradient(x, y, x - .09 * w, y - .11 * h);
+      g.addColorStop(0, '#fff'); g.addColorStop(1, '#fff0'); c.globalAlpha = Math.sin(p * Math.PI); c.strokeStyle = g; c.lineWidth = 1.6 * k;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - .09 * w, y - .11 * h); c.stroke();
+    }
+    seguir();
+  }
+  function seguir() { if (!cuadro && visible && !quieto()) cuadro = requestAnimationFrame(pintar); }
+  new ResizeObserver(() => { const k = devicePixelRatio || 1; lienzo.width = lienzo.clientWidth * k; lienzo.height = lienzo.clientHeight * k; requestAnimationFrame(pintar); }).observe(lienzo);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; $('.portada').classList.toggle('fuera', !visible); seguir(); }).observe(escena);
+  // Las capas siguen suavemente al puntero
+  $('.portada').addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || quieto()) return;
+    escena.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); escena.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+  });
+  document.querySelectorAll('.flotantes a').forEach((x, n) => ['pointerenter', 'focus'].forEach(ev => x.addEventListener(ev, () => Sonido.tocar(n))));
+  pausa.hidden = sinMovimiento.matches;
+  pausa.onclick = () => { const q = document.documentElement.classList.toggle('quieto'); pausa.textContent = q ? 'Reanudar movimiento' : 'Pausar movimiento'; seguir(); };
+}
+
+// ---------- Entrada entre nubes: da la bienvenida y pide el clic que el navegador exige para poder sonar ----------
+function entrada(a, n) {
+  try { if (sessionStorage.getItem('entro')) return; } catch { /* sin almacenamiento */ }
+  const conMusica = a.musica?.activa, d = document.createElement('dialog');
+  d.className = 'entrada';
+  d.setAttribute('aria-labelledby', 'entrada-titulo');
+  d.innerHTML = `<div class="nube lejos"></div><div class="nube cerca"></div><div class="nube alta"></div>
+    <div class="saludo"><p>${esc(a.nombre)}</p><h2 id="entrada-titulo">${esc(n.titulo)}</h2>
+    <button class="boton" type="button" data-musica="1">${esc(n.boton)}</button>${conMusica ? '<button class="discreto" type="button">Entrar sin música</button>' : ''}</div>`;
+  document.body.append(d);
+  let saliendo = false;
+  const salir = () => {
+    if (saliendo) return;
+    saliendo = true;
+    try { sessionStorage.setItem('entro', '1'); } catch { /* sin almacenamiento */ }
+    d.classList.add('abriendo');
+    setTimeout(() => { d.close(); d.remove(); }, quieto() ? 0 : 2200);
+  };
+  d.addEventListener('cancel', e => { e.preventDefault(); salir(); });
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (conMusica && b.dataset.musica) Sonido.encender(); salir(); });
+  d.showModal();
+}
+
+function carrusel(total) {
+  const pista = $('.pista'), [antes, despues] = document.querySelectorAll('.mandos button'), cuenta = $('.mandos span');
+  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+  const ir = n => pista.scrollTo({ left: ((n + total) % total) * pista.clientWidth, behavior: quieto() ? 'auto' : 'smooth' });
+  antes.onclick = () => ir(actual() - 1);
+  despues.onclick = () => ir(actual() + 1);
+  pista.addEventListener('scroll', () => { const n = `${actual() + 1} / ${total}`; if (cuenta.textContent !== n) cuenta.textContent = n; }, { passive: true });
+}
+
+// ---------- Tienda: sin pago en la web, cada producto abre WhatsApp con el pedido escrito ----------
+function tienda(a, g) {
+  const numero = String(a.whatsapp || '').replace(/\D/g, ''), avisos = [];
+  if (g.datos_de_ejemplo) avisos.push('Los productos son de ejemplo.');
+  if (!numero) avisos.push('Falta agregar el número de WhatsApp en el panel.');
+  const pedido = p => `https://wa.me/${numero}?text=${encodeURIComponent(`Hola, vi "${p.nombre}" en ${a.nombre} y me gustaría pedirlo.\n\n¿Está disponible? ¿Cómo puedo pagar?`)}`;
+  const ficha = (p, c) => `<li class="producto"><div class="muestra">${p.imagen ? `<img src="${enlace(p.imagen)}" alt="">` : DIBUJOS[c.dibujo] || DIBUJOS.frasco}</div>
+    <h4>${esc(p.nombre)}</h4><p>${esc(p.descripcion)}</p>${p.precio ? `<p class="precio">${esc(p.precio)}</p>` : ''}
+    ${!p.disponible ? '<p class="agotado">Agotado por ahora</p>' : numero ? `<a class="boton" href="${esc(pedido(p))}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nombre)} por WhatsApp">Pedir por WhatsApp</a>` : ''}</li>`;
+  return `<section class="tienda" id="tienda"><h2>${esc(g.titulo)}</h2><div class="intro">${parrafos(g.texto)}</div>
+  ${avisos.length ? `<p class="aviso">Prototipo: ${avisos.join(' ')}</p>` : ''}
+  <div class="estantes">${lista(g.categorias).filter(c => lista(c.productos).length).map(c => `<div class="estante"><h3>${esc(c.nombre)}</h3>${parrafos(c.descripcion)}<ul>${c.productos.map(p => ficha(p, c)).join('')}</ul></div>`).join('')}</div></section>`;
+}
+
+// ---------- Fichas de plantas ----------
+const FILAS = [['origen', 'Origen'], ['otros_nombres', 'Otros nombres'], ['otros_datos', 'Otros datos'], ['parte_empleada', 'Parte empleada'], ['polaridad', 'Polaridad'], ['propiedades', 'Propiedades'], ['formatos', 'Formatos'], ['uso_onirico', 'Uso onírico'], ['precauciones', 'Precauciones']];
+const HOJA = '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 140V52M60 52c-18-10-18-30 0-42 18 12 18 32 0 42zM60 86c-10-20-26-24-42-20 4 18 20 28 42 20zM60 86c10-20 26-24 42-20-4 18-20 28-42 20zM60 118c-8-14-20-18-32-16 4 14 16 22 32 16zM60 118c8-14 20-18 32-16-4 14-16 22-32 16z"/></svg>';
+const fotoPlanta = p => { const f = lista(p.fotos).filter(Boolean); return f.length ? `<img src="${enlace(f[0])}" alt="">` : `<div class="muestra">${HOJA}</div>`; };
+function rejillaPlantas(plantas, base) {
+  return `<section class="temas" aria-label="Fichas de plantas"><div class="rejilla">${plantas.map(p => `<a class="tarjeta" href="${base}&p=${slug(p.nombre)}"><div class="foto">${fotoPlanta(p)}</div><div><h3>${esc(p.nombre)}</h3><p><i>${esc(p.nombre_cientifico)}</i></p>${p.en_preparacion ? '<p class="pronto">En preparación</p>' : ''}</div></a>`).join('')}</div></section>`;
+}
+function fichaPlanta(p, nota) {
+  const lineas = t => String(t ?? '').split('\n').map(x => x.trim()).filter(Boolean);
+  const valor = t => { const l = lineas(t); return l.length > 1 ? `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(l[0]); };
+  const extra = lista(p.fotos).filter(Boolean).slice(1);
+  return `<article class="ficha"><div class="fotos">${fotoPlanta(p)}${extra.length ? `<div class="mas">${extra.map(f => `<img src="${enlace(f)}" alt="">`).join('')}</div>` : ''}</div>
+    <div><h1>${esc(p.nombre)}</h1><p class="cientifico">${esc(p.nombre_cientifico)}</p>${p.en_preparacion ? '<p class="aviso">Esta ficha está en preparación.</p>' : ''}
+    <dl>${FILAS.filter(([k]) => lineas(p[k]).length).map(([k, t]) => `<div class="${k}"><dt>${t}</dt><dd>${valor(p[k])}</dd></div>`).join('')}</dl>${nota ? `<p class="nota">${esc(nota)}</p>` : ''}</div></article>`;
+}
+
+// ---------- Páginas de temas y escritos ----------
+function limpio(html) {
+  const d = new DOMParser().parseFromString(String(html ?? ''), 'text/html');
+  d.querySelectorAll('script,style,iframe,object,embed,form,link,meta,base,svg').forEach(n => n.remove());
+  d.querySelectorAll('*').forEach(n => [...n.attributes].forEach(x => { if (/^on|^style$/i.test(x.name) || (/^(href|src)$/i.test(x.name) && !/^(https?:|mailto:|\/|#)/i.test(x.value.trim()))) n.removeAttribute(x.name); }));
+  return d.body.innerHTML;
+}
+function tema(a, t, f) {
+  const q = new URLSearchParams(location.search), x = lista(t.temas).find(k => k.direccion === q.get('t')), caja = $('#contenido');
+  if (!x) { caja.innerHTML = '<div class="lectura"><h1>No encontramos esta página</h1><p><a href="/#temas">Ver todos los temas</a></p></div>'; return; }
+  const escritos = lista(x.escritos).filter(e => e.publicado), base = `/tema?t=${encodeURIComponent(x.direccion)}`;
+  const e = q.has('e') && escritos.find(k => slug(k.titulo) === q.get('e'));
+  const plantas = x.fichas_de_plantas ? lista(f.plantas).filter(p => p.publicado) : [], planta = q.has('p') && plantas.find(p => slug(p.nombre) === q.get('p'));
+  const hoja = e ? e.titulo : planta ? planta.nombre : '';
+  document.title = `${hoja || x.titulo} · ${a.nombre}`;
+  const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} de ${String(f).slice(0, 4)}</p>` : '';
+  const migas = `<nav class="migas" aria-label="Estás en"><ol><li><a href="/">Inicio</a></li><li><a href="/#temas">Temas</a></li>${hoja ? `<li><a href="${base}">${esc(x.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
+  if (e) {
+    caja.innerHTML = `${migas}<article class="lectura"><h1>${esc(e.titulo)}</h1>${dia(e.fecha)}${e.imagen ? `<img src="${enlace(e.imagen)}" alt="">` : ''}<div class="indice" hidden></div><div class="cuerpo">${limpio(e.texto)}</div></article>`;
+    // Índice automático cuando el escrito tiene varios subtítulos
+    const partes = [...caja.querySelectorAll('.cuerpo h2')];
+    if (partes.length > 2) {
+      partes.forEach((h, n) => { h.id = `parte-${n + 1}`; });
+      const indice = $('.indice', caja);
+      indice.innerHTML = `<b>En este escrito</b><ol>${partes.map(h => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol>`;
+      indice.hidden = false;
+    }
+    return;
+  }
+  if (planta) { caja.innerHTML = `${migas}${fichaPlanta(planta, f.nota)}<div class="lectura volver"><p><a href="${base}">← Ver todas las plantas</a></p></div>`; return; }
+  escritos.sort((m, n) => String(n.fecha || '').localeCompare(String(m.fecha || '')));
+  caja.innerHTML = `${migas}<section class="cabecera"><img src="${enlace(x.imagen)}" alt=""><div><h1>${esc(x.titulo)}</h1><p>${esc(x.descripcion)}</p></div></section>
+  ${plantas.length ? rejillaPlantas(plantas, base) : ''}<div class="lectura ${plantas.length ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${slug(k.titulo)}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : plantas.length ? '' : '<h2>Próximamente</h2><p>Muy pronto habrá escritos sobre este tema.</p>'}<p><a href="/#temas">← Ver todos los temas</a></p></div>`;
+}
+
+(async () => {
+  try {
+    const [a, i, t, g, f] = await Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
+    marco(a, i, lista(t.temas), g);
+    if (document.body.dataset.pagina === 'tema') tema(a, t, f); else inicio(a, i, t, g);
+    if (location.hash.length > 1) {
+      await Promise.allSettled([...document.images].map(f => f.decode()));
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  } catch (error) {
+    console.error(error);
+    $('#contenido').innerHTML = '<div class="lectura"><h1>No pudimos cargar la página</h1><p>Vuelve a intentarlo en un momento.</p></div>';
+  }
+})();
