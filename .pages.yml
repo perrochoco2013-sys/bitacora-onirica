@@ -162,10 +162,14 @@ content:
       - name: colores
         label: Colores
         type: object
-        description: 'Códigos como los de Canva, por ejemplo #FFDE59'
+        description: 'Códigos como los de Canva, por ejemplo #D08268'
         fields:
-          - { name: noche, label: Azul noche (títulos y botones), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: noche, label: Azul noche (títulos y pie de página), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
           - { name: tinta, label: Color de los textos, type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
-          - { name: beige, label: Beige (tarjetas), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
-          - { name: amarillo, label: Amarillo (barra superior), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
-          - { name: fondo, label: Fondo de la página, type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: beige, label: Blanco (tarjetas de temas), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: amarillo, label: Rosado (barra superior y avisos), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: fondo, label: Lila clarito (fondo de la página), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: mar, label: Rosado (botones de la tienda), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: cielo, label: Lila (productos y degradado), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: espuma, label: Blanco lila (fondo de la tienda), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+          - { name: perla, label: Blanco (degradado), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
