@@ -33,8 +33,8 @@ function marco(a, i, temas, g) {
   for (const [k, v] of Object.entries(a.colores || {})) if (/^#[0-9a-f]{6}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v);
   $('#barra').innerHTML = `<div class="fila">
     <a class="logo" href="/" aria-label="${esc(a.nombre)}, inicio"><img src="${enlace(a.logo)}" alt=""><span>${esc(a.nombre)}</span></a>
-    <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Temas</summary>
-      <nav class="desplegable" aria-label="Temas"><ul>${temas.map(x => `<li>${ir(x, `<img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span>`)}</li>`).join('')}<li class="solo-movil"><a href="/">Inicio</a></li><li class="solo-movil">${contacto}</li></ul></nav></details>
+    <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="solo-pc">Temas</span><span class="solo-movil">Menú</span></summary>
+      <nav class="desplegable" aria-label="Menú"><ul>${temas.map(x => `<li>${ir(x, `<img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span>`)}</li>`).join('')}<li class="solo-movil"><a href="/">Inicio</a></li>${secciones.filter(([url]) => url.startsWith('/#') && url !== '/#temas').map(([url, titulo]) => `<li class="solo-movil"><a href="${url}">${esc(titulo)}</a></li>`).join('')}<li class="solo-movil">${contacto}</li></ul></nav></details>
     <nav class="enlaces" aria-label="Principal"><a href="/">Inicio</a>${contacto}</nav>
     ${conMusica ? '<button class="sonido" type="button" aria-pressed="false" aria-label="Música"><i></i><i></i><i></i><i></i></button>' : ''}
     ${conTienda ? '<a class="boton" href="/#tienda">Tienda</a>' : ''}</div>
