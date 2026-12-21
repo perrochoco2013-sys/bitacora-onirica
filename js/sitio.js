@@ -231,11 +231,50 @@ function tema(a, t, f) {
   ${plantas.length ? rejillaPlantas(plantas, base) : ''}<div class="lectura ${plantas.length ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${slug(k.titulo)}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : plantas.length ? '' : '<h2>Próximamente</h2><p>Muy pronto habrá escritos sobre este tema.</p>'}<p><a href="/#temas">← Ver todos los temas</a></p></div>`;
 }
 
+// ---------- Chat de preguntas frecuentes: las respuestas se escriben en el panel, no usa inteligencia artificial ----------
+function chat(a, c) {
+  const preguntas = lista(c.preguntas).filter(p => p.pregunta && p.respuesta);
+  if (!c.activo || !preguntas.length) return;
+  const numero = String(a.whatsapp || '').replace(/\D/g, ''), caja = document.createElement('aside');
+  caja.className = 'chat';
+  caja.setAttribute('aria-label', 'Oráculo de preguntas frecuentes');
+  caja.innerHTML = `<section class="chat-panel" id="chat-panel" role="dialog" aria-label="${esc(c.titulo)}" hidden>
+      <header><i class="nube" aria-hidden="true"></i><span class="luna" aria-hidden="true"></span><h2>${esc(c.titulo)}</h2><button type="button" aria-label="Cerrar">✕</button></header>
+      <div class="chat-hilo" role="log" tabindex="0"><div class="chat-globo">${parrafos(c.saludo)}</div></div>
+      <div class="chat-preguntas" role="group" aria-label="Elige una pregunta">${preguntas.map((p, n) => `<button type="button" data-n="${n}">${esc(p.pregunta)}</button>`).join('')}</div>
+      <button class="chat-otra" type="button" hidden>Hacer otra pregunta</button>
+      <footer>${numero ? `<a class="boton" target="_blank" rel="noopener">${esc(c.boton_whatsapp || 'Hablar por WhatsApp')}</a>` : ''}${c.aviso ? `<p>${esc(c.aviso)}</p>` : ''}</footer></section>
+    <button class="chat-abrir" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Consulta al oráculo"><span class="luna" aria-hidden="true"></span><span>Consulta al oráculo</span></button>`;
+  document.body.append(caja);
+  const panel = $('.chat-panel', caja), abrir = $('.chat-abrir', caja), hilo = $('.chat-hilo', caja), wa = $('footer a', caja);
+  const escribir = duda => { if (wa) wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(duda ? `Hola, te escribo desde ${a.nombre}. Tengo una consulta sobre: ${duda}` : `Hola, te escribo desde ${a.nombre}. Tengo una consulta.`)}`; };
+  const mostrar = si => { panel.hidden = !si; caja.classList.toggle('abierto', si); abrir.setAttribute('aria-expanded', si); (si ? $('header button', caja) : abrir).focus(); };
+  escribir();
+  abrir.onclick = () => mostrar(panel.hidden);
+  $('header button', caja).onclick = () => mostrar(false);
+  caja.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) mostrar(false); });
+  hilo.addEventListener('click', e => { if (e.target.closest('a')) mostrar(false); });
+  // Al responder se guardan las preguntas, para que la respuesta se lea completa
+  const opciones = $('.chat-preguntas', caja), otra = $('.chat-otra', caja);
+  otra.onclick = () => { otra.hidden = true; opciones.hidden = false; hilo.scrollTop = hilo.scrollHeight; $('button', opciones).focus(); };
+  opciones.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const p = preguntas[b.dataset.n];
+    hilo.insertAdjacentHTML('beforeend', `<div class="chat-globo mio"><p>${esc(p.pregunta)}</p></div><div class="chat-globo">${parrafos(p.respuesta)}${p.enlace && p.texto_enlace ? `<p><a href="${enlace(p.enlace)}">${esc(p.texto_enlace)} →</a></p>` : ''}</div>`);
+    opciones.hidden = true; otra.hidden = false; hilo.focus({ preventScroll: true });
+    const mio = hilo.lastElementChild.previousElementSibling;
+    hilo.scrollTo({ top: mio.offsetTop - 12, behavior: quieto() ? 'auto' : 'smooth' });
+    escribir(p.pregunta);
+  };
+}
+
 (async () => {
   try {
     const [a, i, t, g, f] = await Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
     marco(a, i, lista(t.temas), g);
     if (document.body.dataset.pagina === 'tema') tema(a, t, f); else inicio(a, i, t, g);
+    cargar('chat').then(c => chat(a, c)).catch(() => {}); // si falta el archivo, la página sigue igual
     if (location.hash.length > 1) {
       await Promise.allSettled([...document.images].map(f => f.decode()));
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
