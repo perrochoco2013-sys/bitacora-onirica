@@ -1,12 +1,17 @@
 {
-  "nota": "Estas fichas reúnen usos tradicionales y experiencias oníricas. No reemplazan la orientación de un profesional de la salud.",
+  "nota": "Estas fichas reúnen usos tradicionales y experiencias oníricas. No reemplazan la orientación de un profesional de la salud. (Prueba)",
   "plantas": [
     {
       "nombre": "Milenrama",
       "nombre_cientifico": "Achillea millefolium",
       "publicado": true,
       "en_preparacion": false,
-      "fotos": ["/imagenes/milenrama-1.jpg", "/imagenes/milenrama-2.jpg", "/imagenes/milenrama-3.jpg", "/imagenes/milenrama-4.jpg"],
+      "fotos": [
+        "/imagenes/milenrama-1.jpg",
+        "/imagenes/milenrama-2.jpg",
+        "/imagenes/milenrama-3.jpg",
+        "/imagenes/milenrama-4.jpg"
+      ],
       "origen": "Europa, Asia occidental, Norteamérica.",
       "otros_nombres": "Yarrow, milhojas, cientoenrama, aquilea, hierba de Aquiles, hierba del soldado, hierba del carpintero.",
       "otros_datos": "Su contraparte, Achillea lanulosa, es tan similar, que sólo pueden distinguirse analizando sus cromosomas.\nPara el Yìjīng o I Ching, se usaban cincuenta varas de milenrama deshidratada, como la herramienta tradicional de adivinación, para formar los dibujos de los hexagramas.",
@@ -22,31 +27,30 @@
       "nombre_cientifico": "Artemisia vulgaris",
       "publicado": true,
       "en_preparacion": true,
-      "fotos": ["/imagenes/artemisa-1.jpg", "/imagenes/artemisa-2.jpg", "/imagenes/artemisa-3.jpg"],
-      "origen": "",
+      "fotos": [
+        "/imagenes/artemisa-1.jpg",
+        "/imagenes/artemisa-2.jpg",
+        "/imagenes/artemisa-3.jpg"
+      ],
       "otros_nombres": "Mugwort, artemisia, altamisa.",
-      "otros_datos": "",
       "parte_empleada": "Hojas y flores.",
       "polaridad": "Femenina.",
-      "propiedades": "",
-      "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas.",
-      "uso_onirico": "",
-      "precauciones": ""
+      "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas."
     },
     {
       "nombre": "Hipérico",
       "nombre_cientifico": "Hypericum perforatum",
       "publicado": true,
       "en_preparacion": true,
-      "fotos": ["/imagenes/hiperico-1.jpg", "/imagenes/hiperico-2.jpg", "/imagenes/hiperico-3.jpg"],
-      "origen": "",
+      "fotos": [
+        "/imagenes/hiperico-1.jpg",
+        "/imagenes/hiperico-2.jpg",
+        "/imagenes/hiperico-3.jpg"
+      ],
       "otros_nombres": "St. John’s wort, hierba de San Juan, hierba loca.",
-      "otros_datos": "",
       "parte_empleada": "Flores en etapa de posantesis. Si se recolecta durante la antesis, en vez de relajación, provocará excitación nerviosa; de ahí que también le llamen “hierba loca”, por la excitación que causa en los animales que la consumen en plena floración.",
       "polaridad": "Masculina y femenina.",
-      "propiedades": "",
       "formatos": "Infusión, decocción.\nTintura madre.\nOleato.\nSaquito o almohada completa.\nRamo de sus varas.",
-      "uso_onirico": "",
       "precauciones": "Fototóxica si se usa en exceso."
     },
     {
@@ -54,7 +58,12 @@
       "nombre_cientifico": "Nicotiana rustica",
       "publicado": true,
       "en_preparacion": false,
-      "fotos": ["/imagenes/mapacho-1.jpg", "/imagenes/mapacho-2.jpg", "/imagenes/mapacho-3.jpg", "/imagenes/mapacho-4.jpg"],
+      "fotos": [
+        "/imagenes/mapacho-1.jpg",
+        "/imagenes/mapacho-2.jpg",
+        "/imagenes/mapacho-3.jpg",
+        "/imagenes/mapacho-4.jpg"
+      ],
       "origen": "Sudamérica.",
       "otros_nombres": "Picietl (náhuatl), yetl o quauhyetl (náhuatl), k'uts (maya), uskut o a'xcu't (totonaco). Tabaco silvestre.",
       "otros_datos": "Es considerada la planta chamánica número uno, entre las etnias sudamericanas.\nSe evita su uso recreativo o impulsivo.\nSe aborda con respeto ceremonial, intención, mesura.\nUsada en dietas amazónicas, curanderismo profundo, purga y contacto espiritual directo.",
@@ -70,7 +79,11 @@
       "nombre_cientifico": "Nicotiana x tabacum",
       "publicado": true,
       "en_preparacion": false,
-      "fotos": ["/imagenes/tabaco-1.jpg", "/imagenes/tabaco-2.jpg", "/imagenes/tabaco-3.jpg"],
+      "fotos": [
+        "/imagenes/tabaco-1.jpg",
+        "/imagenes/tabaco-2.jpg",
+        "/imagenes/tabaco-3.jpg"
+      ],
       "origen": "Sudamérica (Bolivia, norte de Argentina, sur de Perú), híbrida de N. sylvestris y una especie cercana a N. tomentosiformis.",
       "otros_nombres": "Tobacco, sayri (quechua), petÿ (guaraní), petum o petume (tupí), yetl o quauhyetl (náhuatl), k'uts (maya), uskut o a'xcu't (totonaco). Tabaco cultivado.",
       "otros_datos": "Es considerada la planta chamánica número uno, entre las etnias sudamericanas.\nSe evita su uso recreativo o impulsivo.\nSe aborda con respeto ceremonial, intención, mesura.\nUsada en ofrendas, rezos, limpieza energética suave, sahumos y acompañamiento cotidiano.",
@@ -86,15 +99,12 @@
       "nombre_cientifico": "Calea zacatechichi",
       "publicado": true,
       "en_preparacion": true,
-      "fotos": ["/imagenes/zacatechichi-1.jpg", "/imagenes/zacatechichi-2.jpg"],
+      "fotos": [
+        "/imagenes/zacatechichi-1.jpg",
+        "/imagenes/zacatechichi-2.jpg"
+      ],
       "origen": "México, Costa Rica.",
       "otros_nombres": "Hierba de los sueños.",
-      "otros_datos": "",
-      "parte_empleada": "",
-      "polaridad": "",
-      "propiedades": "",
-      "formatos": "",
-      "uso_onirico": "",
       "precauciones": "Posible nefrotoxicidad."
     }
   ]
