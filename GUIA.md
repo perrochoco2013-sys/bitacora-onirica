@@ -14,7 +14,7 @@ Para que otra persona edite, en el panel ir a *Collaborators* e invitarla con su
 
 ## Parte 2. Usar la página (para Pía)
 
-Entra desde el enlace **Panel**, al pie de la web. Los menús y campos de la página están en español; los botones propios de la herramienta están en inglés (*Save* es guardar). Los cambios tardan un par de minutos en verse.
+La guía breve para Pía está en la propia web, en el enlace **Panel** del pie (archivo `panel.html`). Este es el resumen. El panel está casi todo en español; *Save* es guardar. Los cambios tardan un par de minutos en verse.
 
 | Quiero… | Voy a… |
 |---|---|
