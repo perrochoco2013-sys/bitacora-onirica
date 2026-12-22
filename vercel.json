@@ -1,7 +1,8 @@
 {
   "cleanUrls": true,
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/contenido/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "bitacora-onirica-gamma.vercel.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/panel", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/contenido/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
   ]
 }
