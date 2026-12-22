@@ -513,3 +513,13 @@ main > .lectura.volver { max-width: none; padding-inline: 0; }
   .valor li { margin: 0; }
   .valor li:nth-child(even) { margin: 0 0 0 auto; }
 }
+
+/* Idioma en la bienvenida: el mismo botón de la barra, pequeño y abajo a la derecha */
+.entrada .idioma { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+.entrada .idioma summary { gap: 6px; height: 36px; padding: 0 10px; background: #ffffffd9; font-size: .82rem; }
+.entrada .idioma summary::after { content: ""; position: absolute; inset: -4px; }
+.entrada .idioma summary .bandera { width: 21px; height: 14px; }
+.entrada .idioma .flecha { width: 9px; transform: rotate(180deg); }
+.entrada .idioma[open] .flecha { transform: none; }
+.entrada .idioma div { top: auto; bottom: calc(100% + 6px); }
+.abriendo .idioma { opacity: 0; transition: opacity .6s; }
