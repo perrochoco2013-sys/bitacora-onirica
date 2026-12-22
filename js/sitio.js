@@ -28,6 +28,7 @@ const INTERFAZ = {
   'Próximamente': 'Coming soon', 'Muy pronto habrá escritos sobre este tema.': 'Articles on this topic are coming soon.',
   'Preguntas frecuentes': 'Frequently asked questions', 'Cerrar': 'Close', 'Elige una pregunta': 'Pick a question', 'Hacer otra pregunta': 'Ask another question', 'Hablar por WhatsApp': 'Chat on WhatsApp', 'Fuentes:': 'Sources:',
   'Dejar mi reseña en Google': 'Leave a review on Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'No reviews yet. Yours could be the first!', 'Reseña de Google': 'Google review', 'Ver todas las reseñas en Google': 'See all reviews on Google', 'de 5 estrellas': 'out of 5 stars',
+  'origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.': 'origin, traditional uses and precautions of this dream-related plant.',
   'Saltar al contenido': 'Skip to content', 'No pudimos cargar la página': 'We could not load the page', 'Vuelve a intentarlo en un momento.': 'Please try again in a moment.'
 };
 let dic = null;
@@ -265,14 +266,28 @@ function limpio(html) {
   d.querySelectorAll('*').forEach(n => [...n.attributes].forEach(x => { if (/^on|^style$/i.test(x.name) || (/^(href|src)$/i.test(x.name) && !/^(https?:|mailto:|\/|#)/i.test(x.value.trim()))) n.removeAttribute(x.name); }));
   return d.body.innerHTML;
 }
+// ---------- Datos para los buscadores: dirección oficial, descripción y ocultar las páginas que aún no tienen contenido ----------
+const cabeza = (etiqueta, datos) => document.head.append(Object.assign(document.createElement(etiqueta), datos));
+function paraBuscadores(ruta, descripcion) {
+  if (!ruta) return cabeza('meta', { name: 'robots', content: 'noindex' });
+  cabeza('link', { rel: 'canonical', href: `https://www.bitacoraonirica.com${ruta}` });
+  const d = String(descripcion || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (d) $('meta[name=description]').content = d.length > 155 ? `${d.slice(0, 154).replace(/\s\S*$/, '')}…` : d;
+}
+
 function tema(a, t, f) {
   const q = new URLSearchParams(location.search), x = lista(t.temas).find(k => k.direccion === q.get('t')), caja = $('#contenido');
-  if (!x) { caja.innerHTML = `<div class="lectura"><h1>${tr('No encontramos esta página')}</h1><p><a href="/#temas">${tr('Ver todos los temas')}</a></p></div>`; return; }
+  if (!x) { paraBuscadores(); caja.innerHTML = `<div class="lectura"><h1>${tr('No encontramos esta página')}</h1><p><a href="/#temas">${tr('Ver todos los temas')}</a></p></div>`; return; }
   const escritos = lista(x.escritos).filter(e => e.publicado), base = `/tema?t=${encodeURIComponent(x.direccion)}`;
   const e = q.has('e') && escritos.find(k => k.ruta === q.get('e'));
   const plantas = x.fichas_de_plantas ? lista(f.plantas).filter(p => p.publicado) : [], planta = q.has('p') && plantas.find(p => p.ruta === q.get('p'));
   const hoja = e ? e.titulo : planta ? planta.nombre : '';
   document.title = `${hoja || x.titulo} · ${a.nombre}`;
+  const perdida = (q.has('e') && !e) || (q.has('p') && !planta);
+  if (perdida || (!escritos.length && !plantas.length)) paraBuscadores();
+  else if (e) paraBuscadores(`${base}&e=${e.ruta}`, e.texto);
+  else if (planta) paraBuscadores(`${base}&p=${planta.ruta}`, `${planta.nombre}${planta.nombre_cientifico ? ` (${planta.nombre_cientifico})` : ''}: ${tr('origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.')}`);
+  else paraBuscadores(base, x.descripcion);
   const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} ${dic ? '' : 'de '}${String(f).slice(0, 4)}</p>` : '';
   const migas = `<nav class="migas" aria-label="${tr('Estás en')}"><ol><li><a href="/">${tr('Inicio')}</a></li><li><a href="/#temas">${tr('Temas')}</a></li>${hoja ? `<li><a href="${base}">${esc(x.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
   if (e) {
