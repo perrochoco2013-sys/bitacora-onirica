@@ -23,6 +23,20 @@
       "precauciones": "Contraindicada principalmente en personas con alergia a las plantas de la familia de las asteráceas/compuestas (como manzanilla, caléndula o árnica) y en el embarazo o la lactancia, por falta de seguridad y posible efecto uterino."
     },
     {
+      "nombre": "Artemisia copa",
+      "nombre_cientifico": "Copa",
+      "publicado": false,
+      "en_preparacion": true,
+      "fotos": [
+        "/imagenes/artecopa.jpeg",
+        "/imagenes/cop.jpg",
+        "/imagenes/artemisia-copa-tudosobreplantas-1.jpg",
+        "/imagenes/copaa.jpg"
+      ],
+      "origen": "Altiplano de Chile (entre Arica y Parinacota, Tarapacá, Antofagasta y Atacama, con menciones puntuales en Valparaíso), zonas andinas del noroeste de Argentina. Crece entre los 3.000 y 4.700 m. s. n. m.",
+      "otros_nombres": "Copa-copa, kopa, copa tola."
+    },
+    {
       "nombre": "Artemisa",
       "nombre_cientifico": "Artemisia vulgaris",
       "publicado": true,
