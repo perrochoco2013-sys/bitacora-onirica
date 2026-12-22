@@ -155,7 +155,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .tienda > * { max-width: 1080px; margin-inline: auto; }
 .intro { margin-block: 18px 28px; }
 .intro p { max-width: 38em; }
-.aviso { background: var(--amarillo); color: #1B201E; padding: 12px 18px; margin: 0 0 28px; font-weight: 400; }
+.aviso { background: var(--amarillo); color: #fff; padding: 12px 18px; margin: 0 0 28px; font-weight: 600; }
 .tienda .aviso { margin: 0 auto 8px; }
 .estante { padding-top: 44px; }
 .estante h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 20px; }
@@ -187,7 +187,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .ficha dd { margin: 0; }
 .ficha dd ul { margin: 0; padding-left: 1.1em; }
 .ficha dd li + li { margin-top: 6px; }
-.ficha dl > .precauciones { margin-top: 8px; padding: 18px 20px; border: 0; background: var(--amarillo); color: #1B201E; font-weight: 400; }
+.ficha dl > .precauciones { margin-top: 8px; padding: 18px 20px; border: 0; background: var(--amarillo); color: #fff; font-weight: 600; }
 .ficha .precauciones dt { color: inherit; }
 .nota { margin: 22px 0 0; font-size: .92rem; }
 .pronto { margin-top: 8px !important; font-weight: 700; color: var(--noche); }
@@ -576,3 +576,9 @@ main > .ficha { padding-top: 0; }
 .tarjeta h3 { overflow-wrap: break-word; }
 .tarjeta .larga { letter-spacing: -.02em; }
 @media (max-width: 760px) { .tarjeta h3 { margin-inline: -5px; } .tarjeta .larga { font-size: .7rem; line-height: 1.45; } }
+
+/* Íconos al pie y en el botón de WhatsApp del chat */
+.pie nav a { display: inline-flex; align-items: center; gap: 8px; }
+.pie nav svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.chat-panel footer .boton { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.chat-panel footer .boton svg { flex: none; width: 21px; height: 21px; fill: currentColor; }
