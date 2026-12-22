@@ -1,0 +1,204 @@
+{
+  "texto_propios": "Aquí comparto mis propios sueños, desde aquellos que tuve de niña hasta los que tengo en la actualidad.\nEn la mayoría de ellos se mezclan diversos factores.",
+  "texto_ajenos": "",
+  "divisiones": [
+    {
+      "nombre": "De naturaleza",
+      "titulo": "Sueños de naturaleza",
+      "descripcion": "Plantas, espacios naturales, ecología...",
+      "imagen": "/imagenes/sueno-de-naturaleza.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De animales",
+      "titulo": "Sueños de animales",
+      "descripcion": "Animales, tótems, ecología, ideas codificadas",
+      "imagen": "/imagenes/sueno-de-animales.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De elementales",
+      "titulo": "Sueños de elementales",
+      "descripcion": "Ghobs, niksas, paraldas, djinnes, devas, elementos",
+      "imagen": "/imagenes/sueno-de-elementales.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De restauración",
+      "titulo": "Sueños de restauración",
+      "descripcion": "Espacios de descanso, recuperación, nutrición",
+      "imagen": "/imagenes/sueno-de-restauracion.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Sueños azules",
+      "titulo": "Sueños azules",
+      "descripcion": "Sueños cósmicos, divinos, de iluminación",
+      "imagen": "/imagenes/sueno-azules.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Sueños grises",
+      "titulo": "Sueños grises",
+      "descripcion": "Sueños de dimensiones inferiores",
+      "imagen": "/imagenes/sueno-grises.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De seres superiores",
+      "titulo": "Sueños de seres superiores",
+      "descripcion": "Encuentros con seres luminosos, sabios, guías o bodhisattvas",
+      "imagen": "/imagenes/sueno-de-seres-superiores.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De entidades oscuras",
+      "titulo": "Sueños de entidades oscuras",
+      "descripcion": "Sombras, demonios, encapuchados, defectos...",
+      "imagen": "/imagenes/sueno-de-entidades-oscuras.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De extraterrestres",
+      "titulo": "Sueños de extraterrestres",
+      "descripcion": "OVNIs, extraterrestres, vida en otros planetas...",
+      "imagen": "/imagenes/sueno-de-extraterrestres.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Metafóricos",
+      "titulo": "Sueños metafóricos",
+      "descripcion": "Mensajes codificados en imágenes o en números, alegorías",
+      "imagen": "/imagenes/sueno-metaforicos.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Mensajes personales",
+      "titulo": "Sueños con mensajes personales",
+      "descripcion": "Avisos importantes para la vida personal",
+      "imagen": "/imagenes/sueno-mensajes-personales.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Mensajes para otros",
+      "titulo": "Sueños con mensajes para otros",
+      "descripcion": "Avisos para personas cercanas o conocidos",
+      "imagen": "/imagenes/sueno-mensajes-para-otros.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De seres mitológicos",
+      "titulo": "Sueños de seres mitológicos",
+      "descripcion": "Deidades étnicas, personajes del folclor",
+      "imagen": "/imagenes/sueno-de-seres-mitologicos.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Artísticos",
+      "titulo": "Sueños artísticos",
+      "descripcion": "Danza, escultura, escritura, pintura, dibujo, canto, manualidades",
+      "imagen": "/imagenes/sueno-artisticos.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Lúcidos",
+      "titulo": "Sueños lúcidos",
+      "descripcion": "Sueños donde somos conscientes, en distintos niveles, de que estamos soñando",
+      "imagen": "/imagenes/sueno-lucidos.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Precognitivos",
+      "titulo": "Sueños precognitivos",
+      "descripcion": "Muestran situaciones que no han sucedido y que posteriormente se confirman",
+      "imagen": "/imagenes/sueno-precognitivos.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Mediúmnicos",
+      "titulo": "Sueños mediúmnicos",
+      "descripcion": "Contacto con personas o animales desencarnados",
+      "imagen": "/imagenes/sueno-mediumnicos.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "En espacios liminales",
+      "titulo": "Sueños en espacios liminales",
+      "descripcion": "Espacios neutrales, que están entre dos espacios definidos",
+      "imagen": "/imagenes/sueno-en-espacios-liminales.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De otras vidas",
+      "titulo": "Sueños de otras vidas",
+      "descripcion": "Vidas pasadas, paralelas, cercanas, futuras, posibilidades",
+      "imagen": "/imagenes/sueno-de-otras-vidas.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De medicina",
+      "titulo": "Sueños de medicina",
+      "descripcion": "Medicina natural o alópata, fórmulas medicinales, explicaciones de enfermedades",
+      "imagen": "/imagenes/sueno-de-medicina.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "De rituales",
+      "titulo": "Sueños de rituales",
+      "descripcion": "Rituales o ceremonias, individuales o grupales, uso de objetos o instrumentos",
+      "imagen": "/imagenes/sueno-de-rituales.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    },
+    {
+      "nombre": "Con triadas",
+      "titulo": "Sueños con triadas",
+      "descripcion": "Sueños con el número tres, triadas de objetos, personas, periodos, etc.",
+      "imagen": "/imagenes/sueno-con-triadas.jpg",
+      "publicada": true,
+      "propios": [],
+      "ajenos": []
+    }
+  ]
+}
