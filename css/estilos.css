@@ -504,3 +504,12 @@ main > section:not(.portada) .boton { padding: .75em 1.4em; font-size: .92rem; }
 }
 main > .lectura.volver { max-width: none; padding-inline: 0; }
 @media (max-width: 480px) { main > section.resenas .con-google { white-space: normal; line-height: 1.25; text-align: left; } }
+/* Celular: "El valor de conocer tus sueños" en horizontal, con la misma composición que en el computador */
+@media (max-width: 760px) {
+  .valor { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; aspect-ratio: 3 / 2; min-height: auto; padding: 18px 14px 16px; background-position: center; }
+  .valor::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(100deg, #16353d00 35%, #16353d73 70%); }
+  main > section.valor h2 { font-size: clamp(1.2rem, 5vw, 1.7rem); }
+  .valor ul { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; width: 58%; margin: 0 0 0 auto; font-size: clamp(.8rem, 3.3vw, 1.05rem); font-weight: 400; line-height: 1.25; }
+  .valor li { margin: 0; }
+  .valor li:nth-child(even) { margin: 0 0 0 auto; }
+}
