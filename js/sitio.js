@@ -9,9 +9,51 @@ const cargar = n => fetch(`/contenido/${n}.json`, { cache: 'no-cache' }).then(r 
 const lista = x => Array.isArray(x) ? x : [];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const fechaLarga = f => { const d = new Date(f + 'T00:00:00Z'); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
+const fechaLarga = f => { const d = new Date(f + 'T00:00:00Z'); if (dic) return d.toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 const quieto = () => sinMovimiento.matches || document.documentElement.classList.contains('quieto');
+
+// ---------- Idioma: la base es español. El inglés sale de contenido/ingles.json (textos editables) y de INTERFAZ (botones y avisos) ----------
+// Lo que no tenga traducción se muestra en español. Un enlace con ?lang=en abre la página en inglés.
+const INTERFAZ = {
+  'Temas': 'Topics', 'Menú': 'Menu', 'Inicio': 'Home', 'Contacto': 'Contact', 'Tienda': 'Shop', 'Música': 'Music', 'Principal': 'Main', 'Panel': 'Editor', 'Redes': 'Social media',
+  'Contacto por WhatsApp': 'Contact on WhatsApp', 'inicio': 'home', 'Secciones de la página': 'Page sections', 'Encender la música': 'Turn music on', 'Apagar la música': 'Turn music off',
+  'Hola, te escribo desde': 'Hi, I am writing from', 'Tengo una consulta.': 'I have a question.', 'Tengo una consulta sobre:': 'I have a question about:',
+  'Explorar los sueños': 'Explore dreams', 'Pausar movimiento': 'Pause motion', 'Reanudar movimiento': 'Resume motion', 'Presentación': 'Introduction', 'Desliza para ver más': 'Swipe to see more', 'Anterior': 'Previous', 'Siguiente': 'Next',
+  'Entrar sin música': 'Enter without music', 'Los productos son de ejemplo.': 'Products shown are samples.', 'Falta agregar el número de WhatsApp en el panel.': 'The WhatsApp number is missing.', 'Prototipo:': 'Prototype:',
+  'Agotado por ahora': 'Sold out for now', 'Pedir por WhatsApp': 'Order on WhatsApp',
+  'Origen': 'Origin', 'Otros nombres': 'Other names', 'Otros datos': 'Other facts', 'Parte empleada': 'Part used', 'Polaridad': 'Polarity', 'Propiedades': 'Properties', 'Formatos': 'Formats', 'Uso onírico': 'Dream use', 'Precauciones': 'Precautions',
+  'Fichas de plantas': 'Plant profiles', 'En preparación': 'In progress', 'Esta ficha está en preparación.': 'This profile is in progress.', '← Ver todas las plantas': '← See all plants',
+  'No encontramos esta página': 'We could not find this page', 'Ver todos los temas': 'See all topics', '← Ver todos los temas': '← See all topics', 'Estás en': 'You are here', 'En este escrito': 'In this article',
+  'Próximamente': 'Coming soon', 'Muy pronto habrá escritos sobre este tema.': 'Articles on this topic are coming soon.',
+  'Preguntas frecuentes': 'Frequently asked questions', 'Cerrar': 'Close', 'Elige una pregunta': 'Pick a question', 'Hacer otra pregunta': 'Ask another question', 'Hablar por WhatsApp': 'Chat on WhatsApp', 'Fuentes:': 'Sources:',
+  'Dejar mi reseña en Google': 'Leave a review on Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'No reviews yet. Yours could be the first!', 'Reseña de Google': 'Google review', 'Ver todas las reseñas en Google': 'See all reviews on Google', 'de 5 estrellas': 'out of 5 stars',
+  'Saltar al contenido': 'Skip to content', 'No pudimos cargar la página': 'We could not load the page', 'Vuelve a intentarlo en un momento.': 'Please try again in a moment.'
+};
+let dic = null;
+const clave = t => t.replace(/\r/g, '').trim();
+const tr = t => dic && typeof t === 'string' ? dic.get(clave(t)) ?? t : t;
+const traducir = x => typeof x === 'string' ? tr(x) : Array.isArray(x) ? x.map(traducir) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ['ruta', 'direccion', 'enlace'].includes(k) ? v : traducir(v)])) : x;
+const quiereIngles = () => {
+  const q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem('idioma', q === 'en' ? 'en' : 'es'); return (q || localStorage.getItem('idioma')) === 'en'; } catch { return q === 'en'; }
+};
+const BANDERAS = {
+  es: '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/><path fill="#aa151b" d="M7.5 7.5h4v3a2 2 0 0 1-4 0z"/><path fill="#c8b1ab" d="M5.700 7.500h1v5h-1zM12.300 7.500h1v5h-1z"/><path fill="#aa151b" d="M8 6h3v1H8z"/></svg>',
+  en: '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.540" d="M0 .77h30M0 3.850h30M0 6.920h30M0 10h30M0 13.080h30M0 16.150h30M0 19.230h30"/><path fill="#3c3b6e" d="M0 0h13v10.770H0z"/><path stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.600" d="M1.300 1.700h11M2.600 3.550h9M1.300 5.400h11M2.600 7.250h9M1.300 9.100h11"/></svg>'
+};
+const selectorIdioma = () => {
+  const actual = dic ? 'en' : 'es', nombres = { es: 'Español', en: 'English' };
+  return `<details class="idioma"><summary aria-label="${dic ? 'Language: English' : 'Idioma: español'}">${BANDERAS[actual]}<b>${actual.toUpperCase()}</b><svg class="flecha" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.500 1.500 4.500 4.500 4.500-4.500"/></svg></summary>
+    <div>${['es', 'en'].map(k => `<button type="button" lang="${k}" ${k === actual ? 'aria-current="true"' : ''}>${BANDERAS[k]}${nombres[k]}</button>`).join('')}</div></details>`;
+};
+function cambiarIdioma(nuevo) {
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  try { localStorage.setItem('idioma', nuevo); } catch { url.searchParams.set('lang', nuevo); }
+  if (url.href === location.href) location.reload(); else { history.replaceState(null, '', url); location.reload(); }
+}
+const precio = v => dic ? String(v).replace(/(\d)\.(?=\d{3}\b)/g, '$1,') : v;
 
 const ICONOS = {
   youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>',
@@ -22,36 +64,43 @@ const DIBUJOS = {
   libro: '<svg viewBox="0 0 150 150" aria-hidden="true"><path d="M75 62c-14-11-34-14-57-12v66c23-2 43 1 57 12 14-11 34-14 57-12V50c-23-2-43 1-57 12zM75 62v66"/><path d="M84 14a17 17 0 1 0 12 27 14 14 0 0 1-12-27z"/><path d="M32 68c11 0 20 2 29 6M32 84c11 0 20 2 29 6M118 68c-11 0-20 2-29 6M118 84c-11 0-20 2-29 6"/></svg>'
 };
 
-function marco(a, i, temas, g) {
+function marco(a, i, temas, g, r, conIngles) {
   const actual = new URLSearchParams(location.search).get('t'), conMusica = a.musica?.activa, conTienda = g.activa;
   // La barra sigue el orden de la portada y usa los mismos títulos que se editan en el panel
   const pestanas = temas.filter(x => x.en_barra);
-  const secciones = [['/#mundo-onirico', lista(i.carrusel)[0]?.titulo], ['/#temas', i.titulo_temas, actual && !pestanas.some(x => x.direccion === actual)], ...pestanas.map(x => [`/tema?t=${encodeURIComponent(x.direccion)}`, x.titulo, x.direccion === actual]), ['/#tienda', conTienda && g.titulo], ['/#valor', i.valor.titulo], ['/#contacto', i.creadora.menu || 'Sobre mí']].filter(s => s[1]);
+  const secciones = [['/#mundo-onirico', lista(i.carrusel)[0]?.titulo], ['/#temas', i.titulo_temas, actual && !pestanas.some(x => x.direccion === actual)], ...pestanas.map(x => [`/tema?t=${encodeURIComponent(x.direccion)}`, x.titulo, x.direccion === actual]), ['/#tienda', conTienda && g.titulo], ['/#valor', i.valor.titulo], ['/#contacto', i.creadora.menu || tr('Sobre mí')], ['/#resenas', r.activa && r.titulo]].filter(s => s[1]);
   const numero = String(a.whatsapp || '').replace(/\D/g, '');
-  const contacto = numero ? `<a href="https://wa.me/${numero}?text=${encodeURIComponent(`Hola, te escribo desde ${a.nombre}.`)}" target="_blank" rel="noopener" aria-label="Contacto por WhatsApp">Contacto</a>` : '<a href="/#contacto">Contacto</a>';
+  const contacto = numero ? `<a href="https://wa.me/${numero}?text=${encodeURIComponent(`${tr('Hola, te escribo desde')} ${a.nombre}.`)}" target="_blank" rel="noopener" aria-label="${tr('Contacto por WhatsApp')}">${tr('Contacto')}</a>` : `<a href="/#contacto">${tr('Contacto')}</a>`;
   const ir = (x, dentro) => `<a href="/tema?t=${encodeURIComponent(x.direccion)}" ${x.direccion === actual ? 'aria-current="page"' : ''}>${dentro}</a>`;
   for (const [k, v] of Object.entries(a.colores || {})) if (/^#[0-9a-f]{6}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v);
   $('#barra').innerHTML = `<div class="fila">
-    <a class="logo" href="/" aria-label="${esc(a.nombre)}, inicio"><img src="${enlace(a.logo)}" alt=""><span>${esc(a.nombre)}</span></a>
-    <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="solo-pc">Temas</span><span class="solo-movil">Menú</span></summary>
-      <nav class="desplegable" aria-label="Menú"><ul>${temas.map(x => `<li>${ir(x, `<img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span>`)}</li>`).join('')}<li class="solo-movil"><a href="/">Inicio</a></li>${secciones.filter(([url]) => url.startsWith('/#') && url !== '/#temas').map(([url, titulo]) => `<li class="solo-movil"><a href="${url}">${esc(titulo)}</a></li>`).join('')}<li class="solo-movil">${contacto}</li></ul></nav></details>
-    <nav class="enlaces" aria-label="Principal"><a href="/">Inicio</a>${contacto}</nav>
-    ${conMusica ? '<button class="sonido" type="button" aria-pressed="false" aria-label="Música"><i></i><i></i><i></i><i></i></button>' : ''}
-    ${conTienda ? '<a class="boton" href="/#tienda">Tienda</a>' : ''}</div>
-    <nav class="categorias" aria-label="Secciones de la página">${secciones.map(([url, titulo, activa]) => `<a href="${url}" ${activa ? 'aria-current="true"' : ''}>${esc(titulo)}</a>`).join('')}</nav>`;
+    <a class="logo" href="/" aria-label="${esc(a.nombre)}, ${tr('inicio')}"><img src="${enlace(a.logo)}" alt=""><span>${esc(a.nombre)}</span></a>
+    <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="solo-pc">${tr('Temas')}</span><span class="solo-movil">${tr('Menú')}</span></summary>
+      <nav class="desplegable" aria-label="${tr('Menú')}"><ul>${temas.map(x => `<li>${ir(x, `<img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span>`)}</li>`).join('')}<li class="solo-movil"><a href="/">${tr('Inicio')}</a></li>${secciones.filter(([url]) => url.startsWith('/#') && url !== '/#temas').map(([url, titulo]) => `<li class="solo-movil"><a href="${url}">${esc(titulo)}</a></li>`).join('')}<li class="solo-movil">${contacto}</li></ul></nav></details>
+    <nav class="enlaces" aria-label="${tr('Principal')}"><a href="/">${tr('Inicio')}</a>${contacto}</nav>
+    ${conIngles ? selectorIdioma() : ''}
+    ${conMusica ? `<button class="sonido" type="button" aria-pressed="false" aria-label="${tr('Música')}"><i></i><i></i><i></i><i></i></button>` : ''}
+    ${conTienda ? `<a class="boton" href="/#tienda">${tr('Tienda')}</a>` : ''}</div>
+    <nav class="categorias" aria-label="${tr('Secciones de la página')}">${secciones.map(([url, titulo, activa]) => `<a href="${url}" ${activa ? 'aria-current="true"' : ''}>${esc(titulo)}</a>`).join('')}</nav>`;
   const menu = $('.menu');
+  if (conIngles) {
+    const idioma = $('.idioma');
+    idioma.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.lang === (dic ? 'en' : 'es')) idioma.open = false; else cambiarIdioma(b.lang); }; });
+    document.addEventListener('click', e => { if (!idioma.contains(e.target)) idioma.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && idioma.open) { idioma.open = false; $('summary', idioma).focus(); } });
+  }
   const marcada = $('.categorias [aria-current]');
   if (marcada) marcada.parentNode.scrollLeft = marcada.offsetLeft - (marcada.parentNode.clientWidth - marcada.offsetWidth) / 2;
   document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.desplegable a')) menu.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
-  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="Redes">${a.instagram ? `<a href="${enlace(a.instagram)}">Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">YouTube</a>` : ''}<a href="/panel">Panel</a></nav>`;
+  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="${tr('Redes')}">${a.instagram ? `<a href="${enlace(a.instagram)}">Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">YouTube</a>` : ''}<a href="/panel">${tr('Panel')}</a></nav>`;
 
   if (conMusica) {
     const boton = $('.sonido');
     Sonido.volumen(a.musica.volumen ?? 50);
     boton.onclick = Sonido.alternar;
-    boton.title = 'Encender la música';
-    document.addEventListener('sonido', e => { boton.setAttribute('aria-pressed', e.detail); boton.title = e.detail ? 'Apagar la música' : 'Encender la música'; });
+    boton.title = tr('Encender la música');
+    document.addEventListener('sonido', e => { boton.setAttribute('aria-pressed', e.detail); boton.title = tr(e.detail ? 'Apagar la música' : 'Encender la música'); });
     Sonido.retomar();
     // Cada acceso del menú tiene su propia nota
     document.querySelectorAll('.categorias a, .desplegable a, .enlaces a, .fila .boton').forEach((x, n) => x.addEventListener('pointerenter', () => Sonido.tocar(n)));
@@ -59,7 +108,7 @@ function marco(a, i, temas, g) {
   }
 }
 
-function inicio(a, i, t, g) {
+function inicio(a, i, t, g, r) {
   const redes = ['youtube', 'instagram'].filter(r => a[r]).map(r => `<a href="${enlace(a[r])}" aria-label="${r === 'youtube' ? 'YouTube' : 'Instagram'}">${ICONOS[r]}</a>`).join('');
   const laminas = lista(i.carrusel), temas = lista(t.temas);
   $('#contenido').innerHTML = `
@@ -69,18 +118,19 @@ function inicio(a, i, t, g) {
     <p class="marca">${esc(a.nombre)}<span>${esc(a.subtitulo)}</span></p>
     <div class="centro"><h1>${esc(i.portada.titulo)}</h1>${g.activa ? `<a class="boton" href="#tienda">${esc(i.portada.boton)}</a>` : ''}</div>
   </div>
-  <nav class="flotantes" aria-label="Explorar los sueños">${temas.map(x => `<a href="/tema?t=${encodeURIComponent(x.direccion)}"><img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span></a>`).join('')}</nav>
-  <button class="pausa" type="button">Pausar movimiento</button></section>
-  ${laminas.length ? `<section class="carrusel" id="mundo-onirico" aria-label="Presentación">
+  <nav class="flotantes" aria-label="${tr('Explorar los sueños')}">${temas.map(x => `<a href="/tema?t=${encodeURIComponent(x.direccion)}"><img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span></a>`).join('')}</nav>
+  <button class="pausa" type="button">${tr('Pausar movimiento')}</button></section>
+  ${laminas.length ? `<section class="carrusel" id="mundo-onirico" aria-label="${tr('Presentación')}">
     <div class="pista" tabindex="0">${laminas.map(l => `<article class="lamina"><img src="${enlace(l.imagen)}" alt=""><div><h2>${esc(l.titulo)}</h2>${parrafos(l.texto)}</div></article>`).join('')}</div>
-    <div class="mandos"><p class="solo-movil">Desliza para ver más</p><button type="button" aria-label="Anterior">←</button><span aria-live="polite">1 / ${laminas.length}</span><button type="button" aria-label="Siguiente">→</button></div>
+    <div class="mandos"><p class="solo-movil">${tr('Desliza para ver más')}</p><button type="button" aria-label="${tr('Anterior')}">←</button><span aria-live="polite">1 / ${laminas.length}</span><button type="button" aria-label="${tr('Siguiente')}">→</button></div>
   </section>` : ''}
   <section class="temas" id="temas"><h2>${esc(i.titulo_temas)}</h2><div class="rejilla">
     ${temas.map(x => `<a class="tarjeta" href="/tema?t=${encodeURIComponent(x.direccion)}"><div class="foto"><img src="${enlace(x.imagen)}" alt=""></div><div><h3>${esc(x.titulo)}</h3><p>${esc(x.descripcion)}</p></div></a>`).join('')}
   </div></section>
   ${g.activa ? tienda(a, g) : ''}
   <section class="valor" id="valor" ${fondo(i.valor.imagen)}><h2>${esc(i.valor.titulo)}</h2><ul>${lista(i.valor.frases).map(f => `<li>${esc(f)}</li>`).join('')}</ul></section>
-  <section class="creadora" id="contacto"><img src="${enlace(i.creadora.imagen)}" alt="${esc(i.creadora.nombre)}"><div><h2>${esc(i.creadora.titulo)}</h2><h3>${esc(i.creadora.nombre)}</h3>${parrafos(i.creadora.texto)}<div class="redes">${redes}</div></div></section>`;
+  <section class="creadora" id="contacto"><img src="${enlace(i.creadora.imagen)}" alt="${esc(i.creadora.nombre)}"><div><h2>${esc(i.creadora.titulo)}</h2><h3>${esc(i.creadora.nombre)}</h3>${parrafos(i.creadora.texto)}<div class="redes">${redes}</div></div></section>
+  ${r.activa ? resenas(r) : ''}`;
   if (laminas.length) carrusel(laminas.length);
   portada();
   seguirSecciones();
@@ -130,7 +180,7 @@ function portada() {
   });
   document.querySelectorAll('.flotantes a').forEach((x, n) => ['pointerenter', 'focus'].forEach(ev => x.addEventListener(ev, () => Sonido.tocar(n))));
   pausa.hidden = sinMovimiento.matches;
-  pausa.onclick = () => { const q = document.documentElement.classList.toggle('quieto'); pausa.textContent = q ? 'Reanudar movimiento' : 'Pausar movimiento'; seguir(); };
+  pausa.onclick = () => { const q = document.documentElement.classList.toggle('quieto'); pausa.textContent = tr(q ? 'Reanudar movimiento' : 'Pausar movimiento'); seguir(); };
 }
 
 // ---------- Entrada entre nubes: da la bienvenida y pide el clic que el navegador exige para poder sonar ----------
@@ -141,7 +191,7 @@ function entrada(a, n) {
   d.setAttribute('aria-labelledby', 'entrada-titulo');
   d.innerHTML = `<div class="nube lejos"></div><div class="nube cerca"></div><div class="nube alta"></div>
     <div class="saludo"><p>${esc(a.nombre)}</p><h2 id="entrada-titulo">${esc(n.titulo)}</h2>
-    <button class="boton" type="button" data-musica="1">${esc(n.boton)}</button>${conMusica ? '<button class="discreto" type="button">Entrar sin música</button>' : ''}</div>`;
+    <button class="boton" type="button" data-musica="1">${esc(n.boton)}</button>${conMusica ? `<button class="discreto" type="button">${tr('Entrar sin música')}</button>` : ''}</div>`;
   document.body.append(d);
   let saliendo = false;
   const salir = () => {
@@ -169,15 +219,27 @@ function carrusel(total) {
 // ---------- Tienda: sin pago en la web, cada producto abre WhatsApp con el pedido escrito ----------
 function tienda(a, g) {
   const numero = String(a.whatsapp || '').replace(/\D/g, ''), avisos = [];
-  if (g.datos_de_ejemplo) avisos.push('Los productos son de ejemplo.');
-  if (!numero) avisos.push('Falta agregar el número de WhatsApp en el panel.');
-  const pedido = p => `https://wa.me/${numero}?text=${encodeURIComponent(`Hola, vi "${p.nombre}" en ${a.nombre} y me gustaría pedirlo.\n\n¿Está disponible? ¿Cómo puedo pagar?`)}`;
+  if (g.datos_de_ejemplo) avisos.push(tr('Los productos son de ejemplo.'));
+  if (!numero) avisos.push(tr('Falta agregar el número de WhatsApp en el panel.'));
+  const pedido = p => `https://wa.me/${numero}?text=${encodeURIComponent(dic ? `Hi, I saw "${p.nombre}" on ${a.nombre} and I would like to order it.\n\nIs it available?` : `Hola, vi "${p.nombre}" en ${a.nombre} y me gustaría pedirlo.\n\n¿Está disponible?`)}`;
   const ficha = (p, c) => `<li class="producto"><div class="muestra">${p.imagen ? `<img src="${enlace(p.imagen)}" alt="">` : DIBUJOS[c.dibujo] || DIBUJOS.frasco}</div>
-    <h4>${esc(p.nombre)}</h4><p>${esc(p.descripcion)}</p>${p.precio ? `<p class="precio">${esc(p.precio)}</p>` : ''}
-    ${!p.disponible ? '<p class="agotado">Agotado por ahora</p>' : numero ? `<a class="boton" href="${esc(pedido(p))}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nombre)} por WhatsApp">Pedir por WhatsApp</a>` : ''}</li>`;
+    <h4>${esc(p.nombre)}</h4><p>${esc(p.descripcion)}</p>${p.precio ? `<p class="precio">${esc(precio(p.precio))}</p>` : ''}
+    ${!p.disponible ? `<p class="agotado">${tr('Agotado por ahora')}</p>` : numero ? `<a class="boton" href="${esc(pedido(p))}" target="_blank" rel="noopener" aria-label="${tr('Pedir por WhatsApp')}: ${esc(p.nombre)}">${tr('Pedir por WhatsApp')}</a>` : ''}</li>`;
   return `<section class="tienda" id="tienda"><h2>${esc(g.titulo)}</h2><div class="intro">${parrafos(g.texto)}</div>
-  ${avisos.length ? `<p class="aviso">Prototipo: ${avisos.join(' ')}</p>` : ''}
+  ${avisos.length ? `<p class="aviso">${tr('Prototipo:')} ${avisos.join(' ')}</p>` : ''}
   <div class="estantes">${lista(g.categorias).filter(c => lista(c.productos).length).map(c => `<div class="estante"><h3>${esc(c.nombre)}</h3>${parrafos(c.descripcion)}<ul>${c.productos.map(p => ficha(p, c)).join('')}</ul></div>`).join('')}</div></section>`;
+}
+
+// ---------- Reseñas: Pía copia en el panel las que quiere mostrar. Con el enlace de su Perfil de Empresa, el botón lleva a Google ----------
+const LOGO_GOOGLE = '<svg class="logo-google" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+function resenas(r) {
+  const google = /^https:\/\//i.test(r.enlace_google || '');
+  const estrellas = n => { const k = Math.min(5, Math.max(0, Math.round(Number(n) || 0))); return k ? `<p class="estrellas-resena" role="img" aria-label="${k} ${tr('de 5 estrellas')}">${'★'.repeat(k)}<span>${'★'.repeat(5 - k)}</span></p>` : ''; };
+  const todas = lista(r.resenas).filter(x => x.texto && x.publicada !== false);
+  return `<section class="resenas" id="resenas"><h2>${esc(r.titulo)}</h2>${parrafos(r.texto)}
+    ${todas.length ? `<ul>${todas.map(x => `<li>${estrellas(x.estrellas)}<blockquote>${parrafos(x.texto)}</blockquote><p class="autor">${esc(x.nombre)}${x.de_google ? `<span>${LOGO_GOOGLE}${tr('Reseña de Google')}</span>` : ''}</p></li>`).join('')}</ul>` : `<p class="sin-resenas">${tr('Todavía no hay reseñas. ¡La tuya puede ser la primera!')}</p>`}
+    ${/^https:\/\//i.test(r.enlace_perfil || '') && todas.some(x => x.de_google) ? `<p class="ver-google"><a href="${enlace(r.enlace_perfil)}" target="_blank" rel="noopener">${tr('Ver todas las reseñas en Google')}</a></p>` : ''}
+    <p class="acciones">${google ? `<a class="boton con-google" href="${enlace(r.enlace_google)}" target="_blank" rel="noopener">${LOGO_GOOGLE}${tr('Dejar mi reseña en Google')}</a>` : ''}</p></section>`;
 }
 
 // ---------- Fichas de plantas ----------
@@ -185,15 +247,15 @@ const FILAS = [['origen', 'Origen'], ['otros_nombres', 'Otros nombres'], ['otros
 const HOJA = '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 140V52M60 52c-18-10-18-30 0-42 18 12 18 32 0 42zM60 86c-10-20-26-24-42-20 4 18 20 28 42 20zM60 86c10-20 26-24 42-20-4 18-20 28-42 20zM60 118c-8-14-20-18-32-16 4 14 16 22 32 16zM60 118c8-14 20-18 32-16-4 14-16 22-32 16z"/></svg>';
 const fotoPlanta = p => { const f = lista(p.fotos).filter(Boolean); return f.length ? `<img src="${enlace(f[0])}" alt="">` : `<div class="muestra">${HOJA}</div>`; };
 function rejillaPlantas(plantas, base) {
-  return `<section class="temas" aria-label="Fichas de plantas"><div class="rejilla">${plantas.map(p => `<a class="tarjeta" href="${base}&p=${slug(p.nombre)}"><div class="foto">${fotoPlanta(p)}</div><div><h3>${esc(p.nombre)}</h3><p><i>${esc(p.nombre_cientifico)}</i></p>${p.en_preparacion ? '<p class="pronto">En preparación</p>' : ''}</div></a>`).join('')}</div></section>`;
+  return `<section class="temas" aria-label="${tr('Fichas de plantas')}"><div class="rejilla">${plantas.map(p => `<a class="tarjeta" href="${base}&p=${p.ruta}"><div class="foto">${fotoPlanta(p)}</div><div><h3>${esc(p.nombre)}</h3><p><i>${esc(p.nombre_cientifico)}</i></p>${p.en_preparacion ? `<p class="pronto">${tr('En preparación')}</p>` : ''}</div></a>`).join('')}</div></section>`;
 }
 function fichaPlanta(p, nota) {
   const lineas = t => String(t ?? '').split('\n').map(x => x.trim()).filter(Boolean);
   const valor = t => { const l = lineas(t); return l.length > 1 ? `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(l[0]); };
   const extra = lista(p.fotos).filter(Boolean).slice(1);
   return `<article class="ficha"><div class="fotos">${fotoPlanta(p)}${extra.length ? `<div class="mas">${extra.map(f => `<img src="${enlace(f)}" alt="">`).join('')}</div>` : ''}</div>
-    <div><h1>${esc(p.nombre)}</h1><p class="cientifico">${esc(p.nombre_cientifico)}</p>${p.en_preparacion ? '<p class="aviso">Esta ficha está en preparación.</p>' : ''}
-    <dl>${FILAS.filter(([k]) => lineas(p[k]).length).map(([k, t]) => `<div class="${k}"><dt>${t}</dt><dd>${valor(p[k])}</dd></div>`).join('')}</dl>${nota ? `<p class="nota">${esc(nota)}</p>` : ''}</div></article>`;
+    <div><h1>${esc(p.nombre)}</h1><p class="cientifico">${esc(p.nombre_cientifico)}</p>${p.en_preparacion ? `<p class="aviso">${tr('Esta ficha está en preparación.')}</p>` : ''}
+    <dl>${FILAS.filter(([k]) => lineas(p[k]).length).map(([k, t]) => `<div class="${k}"><dt>${tr(t)}</dt><dd>${valor(p[k])}</dd></div>`).join('')}</dl>${nota ? `<p class="nota">${esc(nota)}</p>` : ''}</div></article>`;
 }
 
 // ---------- Páginas de temas y escritos ----------
@@ -205,14 +267,14 @@ function limpio(html) {
 }
 function tema(a, t, f) {
   const q = new URLSearchParams(location.search), x = lista(t.temas).find(k => k.direccion === q.get('t')), caja = $('#contenido');
-  if (!x) { caja.innerHTML = '<div class="lectura"><h1>No encontramos esta página</h1><p><a href="/#temas">Ver todos los temas</a></p></div>'; return; }
+  if (!x) { caja.innerHTML = `<div class="lectura"><h1>${tr('No encontramos esta página')}</h1><p><a href="/#temas">${tr('Ver todos los temas')}</a></p></div>`; return; }
   const escritos = lista(x.escritos).filter(e => e.publicado), base = `/tema?t=${encodeURIComponent(x.direccion)}`;
-  const e = q.has('e') && escritos.find(k => slug(k.titulo) === q.get('e'));
-  const plantas = x.fichas_de_plantas ? lista(f.plantas).filter(p => p.publicado) : [], planta = q.has('p') && plantas.find(p => slug(p.nombre) === q.get('p'));
+  const e = q.has('e') && escritos.find(k => k.ruta === q.get('e'));
+  const plantas = x.fichas_de_plantas ? lista(f.plantas).filter(p => p.publicado) : [], planta = q.has('p') && plantas.find(p => p.ruta === q.get('p'));
   const hoja = e ? e.titulo : planta ? planta.nombre : '';
   document.title = `${hoja || x.titulo} · ${a.nombre}`;
-  const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} de ${String(f).slice(0, 4)}</p>` : '';
-  const migas = `<nav class="migas" aria-label="Estás en"><ol><li><a href="/">Inicio</a></li><li><a href="/#temas">Temas</a></li>${hoja ? `<li><a href="${base}">${esc(x.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
+  const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} ${dic ? '' : 'de '}${String(f).slice(0, 4)}</p>` : '';
+  const migas = `<nav class="migas" aria-label="${tr('Estás en')}"><ol><li><a href="/">${tr('Inicio')}</a></li><li><a href="/#temas">${tr('Temas')}</a></li>${hoja ? `<li><a href="${base}">${esc(x.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
   if (e) {
     caja.innerHTML = `${migas}<article class="lectura"><h1>${esc(e.titulo)}</h1>${dia(e.fecha)}${e.imagen ? `<img src="${enlace(e.imagen)}" alt="">` : ''}<div class="indice" hidden></div><div class="cuerpo">${limpio(e.texto)}</div></article>`;
     // Índice automático cuando el escrito tiene varios subtítulos
@@ -220,15 +282,15 @@ function tema(a, t, f) {
     if (partes.length > 2) {
       partes.forEach((h, n) => { h.id = `parte-${n + 1}`; });
       const indice = $('.indice', caja);
-      indice.innerHTML = `<b>En este escrito</b><ol>${partes.map(h => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol>`;
+      indice.innerHTML = `<b>${tr('En este escrito')}</b><ol>${partes.map(h => `<li><a href="#${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ol>`;
       indice.hidden = false;
     }
     return;
   }
-  if (planta) { caja.innerHTML = `${migas}${fichaPlanta(planta, f.nota)}<div class="lectura volver"><p><a href="${base}">← Ver todas las plantas</a></p></div>`; return; }
+  if (planta) { caja.innerHTML = `${migas}${fichaPlanta(planta, f.nota)}<div class="lectura volver"><p><a href="${base}">${tr('← Ver todas las plantas')}</a></p></div>`; return; }
   escritos.sort((m, n) => String(n.fecha || '').localeCompare(String(m.fecha || '')));
   caja.innerHTML = `${migas}<section class="cabecera"><img src="${enlace(x.imagen)}" alt=""><div><h1>${esc(x.titulo)}</h1><p>${esc(x.descripcion)}</p></div></section>
-  ${plantas.length ? rejillaPlantas(plantas, base) : ''}<div class="lectura ${plantas.length ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${slug(k.titulo)}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : plantas.length ? '' : '<h2>Próximamente</h2><p>Muy pronto habrá escritos sobre este tema.</p>'}<p><a href="/#temas">← Ver todos los temas</a></p></div>`;
+  ${plantas.length ? rejillaPlantas(plantas, base) : ''}<div class="lectura ${plantas.length ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${k.ruta}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : plantas.length ? '' : `<h2>${tr('Próximamente')}</h2><p>${tr('Muy pronto habrá escritos sobre este tema.')}</p>`}<p><a href="/#temas">${tr('← Ver todos los temas')}</a></p></div>`;
 }
 
 // ---------- Chat de preguntas frecuentes: las respuestas se escriben en el panel, no usa inteligencia artificial ----------
@@ -237,17 +299,17 @@ function chat(a, c) {
   if (!c.activo || !preguntas.length) return;
   const numero = String(a.whatsapp || '').replace(/\D/g, ''), caja = document.createElement('aside');
   caja.className = 'chat';
-  caja.setAttribute('aria-label', 'Preguntas frecuentes');
+  caja.setAttribute('aria-label', tr('Preguntas frecuentes'));
   caja.innerHTML = `<section class="chat-panel" id="chat-panel" role="dialog" aria-label="${esc(c.titulo)}" hidden>
-      <header><i class="nube" aria-hidden="true"></i><span class="luna" aria-hidden="true"></span><h2>${esc(c.titulo)}</h2><button type="button" aria-label="Cerrar">✕</button></header>
+      <header><i class="nube" aria-hidden="true"></i><span class="luna" aria-hidden="true"></span><h2>${esc(c.titulo)}</h2><button type="button" aria-label="${tr('Cerrar')}">✕</button></header>
       <div class="chat-hilo" role="log" tabindex="0"><div class="chat-globo">${parrafos(c.saludo)}</div></div>
-      <div class="chat-preguntas" role="group" aria-label="Elige una pregunta">${preguntas.map((p, n) => `<button type="button" data-n="${n}">${esc(p.pregunta)}</button>`).join('')}</div>
-      <button class="chat-otra" type="button" hidden>Hacer otra pregunta</button>
-      <footer>${numero ? `<a class="boton" target="_blank" rel="noopener">${esc(c.boton_whatsapp || 'Hablar por WhatsApp')}</a>` : ''}${c.aviso ? `<p>${esc(c.aviso)}</p>` : ''}</footer></section>
+      <div class="chat-preguntas" role="group" aria-label="${tr('Elige una pregunta')}">${preguntas.map((p, n) => `<button type="button" data-n="${n}">${esc(p.pregunta)}</button>`).join('')}</div>
+      <button class="chat-otra" type="button" hidden>${tr('Hacer otra pregunta')}</button>
+      <footer>${numero ? `<a class="boton" target="_blank" rel="noopener">${esc(c.boton_whatsapp || tr('Hablar por WhatsApp'))}</a>` : ''}${c.aviso ? `<p>${esc(c.aviso)}</p>` : ''}</footer></section>
     <button class="chat-abrir" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="${esc(c.titulo)}"><span class="luna" aria-hidden="true"></span><span>${esc(c.titulo)}</span></button>`;
   document.body.append(caja);
   const panel = $('.chat-panel', caja), abrir = $('.chat-abrir', caja), hilo = $('.chat-hilo', caja), wa = $('footer a', caja);
-  const escribir = duda => { if (wa) wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(duda ? `Hola, te escribo desde ${a.nombre}. Tengo una consulta sobre: ${duda}` : `Hola, te escribo desde ${a.nombre}. Tengo una consulta.`)}`; };
+  const escribir = duda => { if (wa) wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(`${tr('Hola, te escribo desde')} ${a.nombre}. ${duda ? `${tr('Tengo una consulta sobre:')} ${duda}` : tr('Tengo una consulta.')}`)}`; };
   const mostrar = si => { panel.hidden = !si; caja.classList.toggle('abierto', si); abrir.setAttribute('aria-expanded', si); (si ? $('header button', caja) : abrir).focus(); };
   escribir();
   abrir.onclick = () => mostrar(panel.hidden);
@@ -261,7 +323,7 @@ function chat(a, c) {
     const b = e.target.closest('button');
     if (!b) return;
     const p = preguntas[b.dataset.n];
-    hilo.insertAdjacentHTML('beforeend', `<div class="chat-globo mio"><p>${esc(p.pregunta)}</p></div><div class="chat-globo">${parrafos(p.respuesta)}${p.enlace && p.texto_enlace ? `<p><a href="${enlace(p.enlace)}">${esc(p.texto_enlace)} →</a></p>` : ''}</div>`);
+    hilo.insertAdjacentHTML('beforeend', `<div class="chat-globo mio"><p>${esc(p.pregunta)}</p></div><div class="chat-globo">${parrafos(p.respuesta)}${p.enlace && p.texto_enlace ? `<p><a href="${enlace(p.enlace)}">${esc(p.texto_enlace)} →</a></p>` : ''}${lista(p.fuentes).some(f => f.texto && f.enlace) ? `<p class="fuentes"><b>${tr('Fuentes:')}</b>${lista(p.fuentes).filter(f => f.texto && f.enlace).map(f => `<a href="${enlace(f.enlace)}" target="_blank" rel="noopener">${esc(f.texto)}</a>`).join('')}</p>` : ''}</div>`);
     opciones.hidden = true; otra.hidden = false; hilo.focus({ preventScroll: true });
     const mio = hilo.lastElementChild.previousElementSibling;
     hilo.scrollTo({ top: mio.offsetTop - 12, behavior: quieto() ? 'auto' : 'smooth' });
@@ -271,16 +333,28 @@ function chat(a, c) {
 
 (async () => {
   try {
-    const [a, i, t, g, f] = await Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
-    marco(a, i, lista(t.temas), g);
-    if (document.body.dataset.pagina === 'tema') tema(a, t, f); else inicio(a, i, t, g);
-    cargar('chat').then(c => chat(a, c)).catch(() => {}); // si falta el archivo, la página sigue igual
+    const datos = Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
+    const [ingles, r0] = await Promise.all(['ingles', 'resenas'].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
+    // Las direcciones se arman siempre con el título en español, para que un enlace sirva en los dos idiomas
+    lista(crudos[2].temas).forEach(x => lista(x.escritos).forEach(e => { e.ruta = slug(e.titulo); }));
+    lista(crudos[4].plantas).forEach(p => { p.ruta = slug(p.nombre); });
+    if (ingles.activo && quiereIngles()) {
+      dic = new Map(Object.entries(INTERFAZ));
+      lista(ingles.textos).forEach(x => { if (x.es && x.en) dic.set(clave(x.es), x.en); });
+      document.documentElement.lang = 'en';
+      document.title = `${crudos[0].nombre} · ${tr(crudos[1].portada.titulo)}`;
+      $('.saltar').textContent = tr('Saltar al contenido');
+    }
+    const [a, i, t, g, f] = crudos.map(traducir), r = traducir(r0);
+    marco(a, i, lista(t.temas), g, r, ingles.activo);
+    if (document.body.dataset.pagina === 'tema') tema(a, t, f); else inicio(a, i, t, g, r);
+    cargar('chat').then(c => chat(a, traducir(c))).catch(() => {}); // si falta el archivo, la página sigue igual
     if (location.hash.length > 1) {
       await Promise.allSettled([...document.images].map(f => f.decode()));
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
   } catch (error) {
     console.error(error);
-    $('#contenido').innerHTML = '<div class="lectura"><h1>No pudimos cargar la página</h1><p>Vuelve a intentarlo en un momento.</p></div>';
+    $('#contenido').innerHTML = `<div class="lectura"><h1>${tr('No pudimos cargar la página')}</h1><p>${tr('Vuelve a intentarlo en un momento.')}</p></div>`;
   }
 })();
