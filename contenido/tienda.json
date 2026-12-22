@@ -11,7 +11,7 @@
       "productos": [
         {
           "nombre": "Oleato de hipérico",
-          "descripcion": "Hypericum perforatum / 30 ml\nSolvente: aceite vegetal.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: cordillera maulina.",
+          "descripcion": "Hypericum perforatum / 30 ml\nSolvente: aceite vegetal.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: cordillera de la Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/captura-de-pantalla-2026-12-18-200107.png",
           "disponible": true
@@ -32,7 +32,7 @@
         },
         {
           "nombre": "HAG de tabaco",
-          "descripcion": "Nicotiana x tabacum / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: campo en precordillera maulina.",
+          "descripcion": "Nicotiana x tabacum / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: campo en precordillera de la Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-2.png",
           "disponible": false
