@@ -389,3 +389,38 @@ main > .resenas { width: min(100% - 2 * var(--costado), var(--columna)); margin:
 
 /* Notebooks y tablets: que quepan las seis pestañas */
 @media (min-width: 761px) and (max-width: 1180px) { .categorias a { padding-inline: 8px; font-size: clamp(.72rem, 1.4vw, .9rem); } }
+
+/* Tarjetas de temas, plantas y productos: pequeñas y centradas, primero para todos y luego por pantalla */
+.tienda { text-align: center; }
+.intro p, .estante > p { max-width: 38em; margin-inline: auto; }
+.estante ul { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+.producto { align-items: center; }
+.producto .muestra { margin-bottom: 14px; }
+@media (min-width: 761px) {
+  .rejilla { max-width: 756px; gap: 32px 36px; }
+  .temas > h2 { margin-bottom: clamp(28px, 3.6vw, 44px); }
+  .tarjeta div:last-child { padding: 15px 12px 20px; }
+  .tarjeta h3 { font-size: 1rem; margin-bottom: 6px; }
+  .tarjeta p { font-size: .92rem; }
+  .estante ul { gap: 28px 24px; }
+  .producto { flex: 0 1 max(236px, (100% - 48px) / 3); }
+  .producto h4 { font-size: 1.02rem; }
+  .producto .boton { padding: .75em 1.4em; font-size: .95rem; }
+}
+@media (max-width: 760px) {
+  .rejilla { width: max(84%, min(100%, 296px)); max-width: 440px; gap: 14px; }
+  .temas > h2 { margin-bottom: 24px; }
+  .tarjeta .foto { aspect-ratio: 5 / 4; }
+  .tarjeta div:last-child { padding: 10px 8px 13px; }
+  .tarjeta h3 { font-size: .86rem; margin-bottom: 4px; }
+  .tarjeta p { font-size: .8rem; line-height: 1.35; }
+  .estante { padding-top: 32px; }
+  .estante h3 { font-size: 1.5rem; margin-bottom: 12px; }
+  .estante ul { gap: 24px 14px; margin-top: 18px; }
+  .producto { flex: 0 1 calc(50% - 7px); max-width: 220px; }
+  .producto .muestra { aspect-ratio: 5 / 4; margin-bottom: 10px; }
+  .producto h4 { font-size: .92rem; }
+  .producto p { font-size: .85rem; line-height: 1.4; margin-bottom: 8px; }
+  .producto .boton { padding: .7em 1em; font-size: .85rem; }
+}
+@media (max-width: 350px) { .rejilla { width: 100%; gap: 10px; } .tarjeta div:last-child { padding-inline: 5px; } .tarjeta h3 { font-size: .8rem; } .tarjeta p { font-size: .78rem; } .fila { gap: 5px; padding-inline: 8px; } }
