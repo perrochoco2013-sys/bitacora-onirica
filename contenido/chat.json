@@ -6,14 +6,14 @@
   "boton_whatsapp": "Hablar con Pía por WhatsApp",
   "preguntas": [
     {
-      "pregunta": "¿Cómo puedo comprar?",
-      "respuesta": "Elige un producto en la tienda y aprieta «Pedir por WhatsApp». Se abre un chat con Pía con tu pedido ya escrito.\n\nEl pago y la entrega se coordinan ahí mismo. La página no cobra ni te pide datos de tarjetas.",
+      "pregunta": "¿Cómo puedo adquirir un producto?",
+      "respuesta": "Elige un producto en la tienda y aprieta «Pedir por WhatsApp». Se abre un chat con Pía con tu mensaje ya escrito, y ahí mismo coordinan los detalles.\n\nEsta página no cobra ni te pide datos de tarjetas.",
       "texto_enlace": "Ir a la tienda",
       "enlace": "/#tienda"
     },
     {
       "pregunta": "¿Hacen envíos?",
-      "respuesta": "Los envíos, plazos y costos dependen de dónde estés. Cuéntale a Pía tu comuna o ciudad por WhatsApp y te confirma antes de que pagues.",
+      "respuesta": "Los envíos, plazos y costos dependen de dónde estés. Cuéntale a Pía tu comuna o ciudad por WhatsApp y te confirma.",
       "texto_enlace": "",
       "enlace": ""
     },
@@ -24,22 +24,33 @@
       "enlace": "/tema?t=plantas-onirogenas"
     },
     {
-      "pregunta": "¿Son seguras para mí?",
-      "respuesta": "Eso no te lo puedo asegurar por aquí. Que algo sea natural no significa que sea seguro para todas las personas.\n\nNo las consumas sin consultar antes con un profesional de la salud si estás embarazada o amamantando, tomas algún medicamento (también anticonceptivos o antidepresivos), tienes alergias o una enfermedad. No son para niños, niñas ni adolescentes.\n\nTampoco dejes ni cambies un tratamiento por usar una planta.",
+      "pregunta": "¿Hay estudios sobre estas plantas?",
+      "respuesta": "Sí, sobre algunas. El zacatechichi es de las más conocidas: un estudio de 1986 observó que sus extractos aumentaban el sueño ligero y los despertares durante siestas controladas.\n\nDe la artemisa y la milenrama hay revisiones que reúnen su historia, su composición y sus usos tradicionales.\n\nLa investigación en personas todavía es limitada. Que una planta esté estudiada no significa que su efecto esté comprobado ni que sea segura para todos.",
+      "texto_enlace": "",
+      "enlace": "",
+      "fuentes": [
+        { "texto": "Zacatechichi: Journal of Ethnopharmacology, 1986", "enlace": "https://pubmed.ncbi.nlm.nih.gov/3821139/" },
+        { "texto": "Artemisa: revisión en Molecules, 2020", "enlace": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7583039/" },
+        { "texto": "Milenrama y su género: Journal of Ethnopharmacology, 2017", "enlace": "https://pubmed.ncbi.nlm.nih.gov/28179115/" }
+      ]
+    },
+    {
+      "pregunta": "¿Todas las personas soñamos?",
+      "respuesta": "Casi todas, aunque muchas veces no lo recordemos. Los sueños más vívidos suelen aparecer en la fase REM, que se alarga hacia el final de la noche.\n\nPor eso es más fácil recordar lo que soñaste justo antes de despertar.",
       "texto_enlace": "",
       "enlace": ""
     },
     {
-      "pregunta": "Me sentí mal después de consumir una planta",
-      "respuesta": "Deja de consumirla y busca atención médica ahora. En Chile puedes llamar al 131 (SAMU) o ir al servicio de urgencia más cercano. Si estás en otro país, llama a su número de emergencias.\n\nLleva el envase o el nombre de la planta. No esperes una respuesta por WhatsApp.",
-      "texto_enlace": "",
-      "enlace": ""
+      "pregunta": "¿Qué es un sueño lúcido?",
+      "respuesta": "Es un sueño en el que te das cuenta de que estás soñando. Algunas personas incluso logran decidir qué hacer dentro de él.\n\nPuede ocurrir de forma espontánea, y llevar un diario de sueños ayuda a reconocer las señales que se repiten.",
+      "texto_enlace": "Explorar los temas",
+      "enlace": "/#temas"
     },
     {
       "pregunta": "¿Cómo recuerdo mejor mis sueños?",
-      "respuesta": "Puedes partir con hábitos simples, sin consumir nada:\n\n• Deja una libreta y un lápiz junto a la cama.\n• Al despertar, quédate un momento quieta o quieto y repasa lo que soñaste.\n• Anota lo que aparezca, aunque sea una imagen o una emoción.\n• Intenta dormir suficiente y con horarios parecidos.",
-      "texto_enlace": "Explorar los temas",
-      "enlace": "/#temas"
+      "respuesta": "Puedes partir con hábitos simples:\n\n• Deja una libreta y un lápiz junto a la cama.\n• Al despertar, quédate un momento sin moverte y repasa lo que soñaste.\n• Anota lo que aparezca, aunque sea una imagen o una emoción.\n• Intenta dormir suficiente y con horarios parecidos.",
+      "texto_enlace": "",
+      "enlace": ""
     }
   ]
 }
