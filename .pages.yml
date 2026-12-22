@@ -39,6 +39,48 @@ content:
               - { name: precio, label: Precio, type: string, description: Se muestra tal como lo escribas. }
               - { name: imagen, label: Foto, type: image }
               - { name: disponible, label: Disponible (apagado = agotado), type: boolean }
+              - name: ingles
+                label: Traducción al inglés (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: nombre, label: Nombre, type: string }
+                  - { name: descripcion, label: Descripción, type: text }
+              - name: portugues
+                label: Traducción al portugués (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: nombre, label: Nombre, type: string }
+                  - { name: descripcion, label: Descripción, type: text }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre de la categoría, type: string }
+              - { name: descripcion, label: Descripción (opcional), type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre de la categoría, type: string }
+              - { name: descripcion, label: Descripción (opcional), type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto de introducción, type: text }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto de introducción, type: text }
 
   - name: temas
     label: Temas y escritos
@@ -67,6 +109,34 @@ content:
               - { name: fecha, label: Fecha, type: date }
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: ingles
+                label: Traducción al inglés (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: portugues
+                label: Traducción al portugués (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título del tema, type: string }
+              - { name: descripcion, label: Descripción corta, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título del tema, type: string }
+              - { name: descripcion, label: Descripción corta, type: text }
 
   - name: suenos
     label: Sueños (propios y ajenos)
@@ -97,6 +167,20 @@ content:
               - { name: fecha, label: Fecha, type: date }
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: ingles
+                label: Traducción al inglés (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título del sueño, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: portugues
+                label: Traducción al portugués (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título del sueño, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
           - name: ajenos
             label: Sueños ajenos de esta división
             type: object
@@ -107,6 +191,50 @@ content:
               - { name: fecha, label: Fecha, type: date }
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: ingles
+                label: Traducción al inglés (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título del sueño, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: portugues
+                label: Traducción al portugués (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título del sueño, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre corto (en la tarjeta), type: string }
+              - { name: titulo, label: Título de la página, type: string }
+              - { name: descripcion, label: Descripción corta, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre corto (en la tarjeta), type: string }
+              - { name: titulo, label: Título de la página, type: string }
+              - { name: descripcion, label: Descripción corta, type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: texto_propios, label: Texto al inicio de «Mis sueños», type: text }
+          - { name: texto_ajenos, label: Texto al inicio de «Sueños ajenos», type: text }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: texto_propios, label: Texto al inicio de «Mis sueños», type: text }
+          - { name: texto_ajenos, label: Texto al inicio de «Sueños ajenos», type: text }
 
   - name: plantas
     label: Fichas de plantas
@@ -135,6 +263,50 @@ content:
           - { name: formatos, label: Formatos, type: text }
           - { name: uso_onirico, label: Uso onírico, type: text }
           - { name: precauciones, label: Precauciones, type: text }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre, type: string }
+              - { name: biotipo, label: 'Biotipo (hierba, arbusto, árbol...)', type: string }
+              - { name: origen, label: Origen, type: text }
+              - { name: otros_nombres, label: Otros nombres, type: text }
+              - { name: otros_datos, label: Otros datos, type: text }
+              - { name: parte_empleada, label: Parte empleada, type: text }
+              - { name: polaridad, label: Polaridad, type: text }
+              - { name: propiedades, label: Propiedades, type: text }
+              - { name: formatos, label: Formatos, type: text }
+              - { name: uso_onirico, label: Uso onírico, type: text }
+              - { name: precauciones, label: Precauciones, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre, type: string }
+              - { name: biotipo, label: 'Biotipo (hierba, arbusto, árbol...)', type: string }
+              - { name: origen, label: Origen, type: text }
+              - { name: otros_nombres, label: Otros nombres, type: text }
+              - { name: otros_datos, label: Otros datos, type: text }
+              - { name: parte_empleada, label: Parte empleada, type: text }
+              - { name: polaridad, label: Polaridad, type: text }
+              - { name: propiedades, label: Propiedades, type: text }
+              - { name: formatos, label: Formatos, type: text }
+              - { name: uso_onirico, label: Uso onírico, type: text }
+              - { name: precauciones, label: Precauciones, type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: nota, label: Nota al pie de cada ficha, type: text }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: nota, label: Nota al pie de cada ficha, type: text }
 
   - name: inicio
     label: Textos y fotos de la portada
@@ -149,6 +321,20 @@ content:
           - { name: activa, label: Mostrar la bienvenida, type: boolean }
           - { name: titulo, label: Frase, type: string }
           - { name: boton, label: Texto del botón, type: string }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Frase, type: string }
+              - { name: boton, label: Texto del botón, type: string }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Frase, type: string }
+              - { name: boton, label: Texto del botón, type: string }
       - name: portada
         label: Portada
         type: object
@@ -156,6 +342,20 @@ content:
           - { name: titulo, label: Título grande, type: string }
           - { name: imagen, label: Foto de fondo, type: image }
           - { name: boton, label: Texto del botón, type: string }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título grande, type: string }
+              - { name: boton, label: Texto del botón, type: string }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título grande, type: string }
+              - { name: boton, label: Texto del botón, type: string }
       - name: carrusel
         label: Carrusel
         type: object
@@ -164,6 +364,20 @@ content:
           - { name: titulo, label: Título, type: string }
           - { name: texto, label: Texto, type: text }
           - { name: imagen, label: Foto, type: image }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
       - { name: titulo_temas, label: Título de la sección de temas, type: string }
       - name: valor
         label: El valor de conocer tus sueños
@@ -172,6 +386,20 @@ content:
           - { name: titulo, label: Título, type: string }
           - { name: imagen, label: Foto de fondo, type: image }
           - { name: frases, label: Frases, type: string, list: true }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: frases, label: Frases, type: string, list: true }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: frases, label: Frases, type: string, list: true }
       - name: creadora
         label: La creadora
         type: object
@@ -181,6 +409,34 @@ content:
           - { name: nombre, label: Nombre, type: string }
           - { name: imagen, label: Foto, type: image }
           - { name: texto, label: Presentación, type: text }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: menu, label: Nombre en la barra del menú, type: string }
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Presentación, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: menu, label: Nombre en la barra del menú, type: string }
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Presentación, type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo_temas, label: Título de la sección de temas, type: string }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo_temas, label: Título de la sección de temas, type: string }
 
   - name: chat
     label: Consulta onírica (chat de preguntas)
@@ -207,8 +463,42 @@ content:
             fields:
               - { name: texto, label: Nombre del estudio, type: string }
               - { name: enlace, label: Enlace, type: string }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: pregunta, label: Pregunta, type: string }
+              - { name: respuesta, label: Respuesta, type: text }
+              - { name: texto_enlace, label: Texto del enlace (opcional), type: string }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: pregunta, label: Pregunta, type: string }
+              - { name: respuesta, label: Respuesta, type: text }
+              - { name: texto_enlace, label: Texto del enlace (opcional), type: string }
       - { name: boton_whatsapp, label: Texto del botón de WhatsApp, type: string }
       - { name: aviso, label: Aviso de salud al pie del chat, type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: saludo, label: Saludo, type: text }
+          - { name: boton_whatsapp, label: Texto del botón de WhatsApp, type: string }
+          - { name: aviso, label: Aviso de salud al pie del chat, type: text }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: saludo, label: Saludo, type: text }
+          - { name: boton_whatsapp, label: Texto del botón de WhatsApp, type: string }
+          - { name: aviso, label: Aviso de salud al pie del chat, type: text }
 
   - name: resenas
     label: Reseñas
@@ -232,9 +522,35 @@ content:
           - { name: estrellas, label: Estrellas (1 a 5; vacío = no se muestran), type: number }
           - { name: de_google, label: Viene de Google (muestra el logo de Google), type: boolean }
           - { name: publicada, label: Publicada (apagado = escondida), type: boolean, default: true }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: texto, label: Reseña, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: texto, label: Reseña, type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto de invitación, type: text }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto de invitación, type: text }
 
   - name: ingles
-    label: Versión en inglés
+    label: Inglés (encender o apagar, y lista general)
     type: file
     path: contenido/ingles.json
     format: json
@@ -243,14 +559,14 @@ content:
       - name: textos
         label: Traducciones
         type: object
-        description: 'Si cambias un texto en español, cópialo igual aquí y escribe su traducción. Mientras no esté, en inglés se verá el texto en español.'
+        description: 'Normalmente no hace falta usar esta lista: cada texto tiene su traducción al lado, en su propia sección.'
         list: { collapsible: { collapsed: true, summary: '{index}. {es}' } }
         fields:
           - { name: es, label: Texto en español (idéntico al de la página), type: text, required: true }
           - { name: en, label: Texto en inglés, type: text, required: true }
 
   - name: portugues
-    label: Versión en portugués
+    label: Portugués (encender o apagar, y lista general)
     type: file
     path: contenido/portugues.json
     format: json
@@ -259,7 +575,7 @@ content:
       - name: textos
         label: Traducciones
         type: object
-        description: 'Si cambias un texto en español, cópialo igual aquí y escribe su traducción. Mientras no esté, en portugués se verá el texto en español.'
+        description: 'Normalmente no hace falta usar esta lista: cada texto tiene su traducción al lado, en su propia sección.'
         list: { collapsible: { collapsed: true, summary: '{index}. {es}' } }
         fields:
           - { name: es, label: Texto en español (idéntico al de la página), type: text, required: true }
@@ -297,3 +613,15 @@ content:
           - { name: cielo, label: Lila (productos y degradado), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
           - { name: espuma, label: Blanco lila (fondo de la tienda), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
           - { name: perla, label: Blanco (degradado), type: string, pattern: '^#[0-9A-Fa-f]{6}$' }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: subtitulo, label: Subtítulo, type: string }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: subtitulo, label: Subtítulo, type: string }
