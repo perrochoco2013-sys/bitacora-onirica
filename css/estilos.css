@@ -215,7 +215,7 @@ html:has(.entrada:not(.abriendo)) { overflow: hidden; }
 .panel dd { margin: 0; }
 .panel .cuidado { background: var(--beige); }
 @media print { .panel main { margin: 0; } .panel section { break-inside: avoid; } }
-.producto .boton { background: var(--mar); color: #1B201E; }
+.producto .boton { background: var(--mar); color: #fff; font-weight: 600; }
 .tienda .muestra { background: var(--cielo); }
 /* La bienvenida y la portada con nubes conservan sus colores de siempre */
 .entrada, .portada { --noche: #4B4E63; --tinta: #1B201E; }
@@ -342,7 +342,7 @@ main > :is(.ficha, .volver) { margin-block: 0; }
 .chat-preguntas[hidden], .chat-otra[hidden] { display: none; }
 .chat-otra { flex: none; align-self: center; margin: 10px 0; min-height: 44px; padding: 8px 20px; border: 1px solid #fff; border-radius: 22px; background: #30345ad9; color: #fff; font: 400 .95rem/1.2 var(--textos); cursor: pointer; }
 .chat-panel footer { flex: none; padding: 10px 16px 12px; background: #fffffff0; text-align: center; }
-.chat-panel footer .boton { display: block; padding: .7em 1em; background: var(--mar); color: #1B201E; }
+.chat-panel footer .boton { display: block; padding: .7em 1em; background: var(--mar); color: #fff; font-weight: 600; }
 .chat-panel footer .boton:focus-visible, .chat-globo a:focus-visible { outline-color: var(--noche); outline-offset: 2px; }
 .chat-panel footer p { margin: 8px 0 0; font-size: .74rem; line-height: 1.35; }
 body:has(.portada:not(.fuera)) .chat-abrir { padding: 9px; } body:has(.portada:not(.fuera)) .chat-abrir span + span { display: none; } /* en la portada queda solo la luna */
@@ -536,3 +536,43 @@ main > .lectura.volver { max-width: none; padding-inline: 0; }
   .producto p { font-size: .82rem; }
 }
 @media (min-width: 480px) and (max-width: 760px) { .producto h4 { font-size: .95rem; } .producto p { font-size: .88rem; } }
+
+/* Barra de arriba: letras blancas sobre el rosado */
+.fila > .logo, .enlaces a { color: #fff; }
+.enlaces a { font-weight: 600; font-size: 1rem; }
+
+/* Ruta (Inicio, Temas...): más aire entre el menú y la foto */
+.migas { padding-block: 32px 26px; }
+@media (max-width: 760px) { .migas { padding-block: 22px 18px; } }
+
+/* Las fotos acompañan al texto: llenan su espacio y se recortan centradas, sin deformarse */
+.cabecera > img { min-height: 250px; height: 100%; }
+@media (min-width: 761px) {
+  .cabecera { position: relative; min-height: 250px; }
+  .cabecera > img { position: absolute; inset: 0 auto 0 0; width: 40%; }
+  .cabecera > div { grid-column: 2; }
+}
+@media (max-width: 760px) { .cabecera > img { min-height: 0; height: auto; } }
+.muestra { position: relative; flex: none; }
+.muestra img { position: absolute; inset: 0; object-position: center 10%; }
+main > .ficha { padding-top: 0; }
+
+/* Fotos de las fichas: se abren en grande */
+.fotos button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radio-chico); background: none; overflow: hidden; cursor: zoom-in; }
+.fotos button img { display: block; width: 100%; object-fit: cover; transition: scale .4s; }
+.fotos > button img { aspect-ratio: 638 / 760; }
+.fotos button:hover img { scale: 1.04; }
+.fotos button:focus-visible { outline: 3px solid var(--noche); outline-offset: 3px; }
+@media (max-width: 760px) { .fotos > button img { aspect-ratio: 1; } }
+.visor { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; }
+.visor[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; gap: 14px; padding: 64px 16px 22px; }
+.visor::backdrop { background: #23253af0; }
+.visor img { max-width: min(100%, 1100px); max-height: 100%; min-height: 0; border-radius: var(--radio); object-fit: contain; }
+.visor div { display: flex; align-items: center; gap: 14px; color: #fff; }
+.visor button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: var(--noche); font-size: 1.1rem; cursor: pointer; }
+.visor .cerrar { position: absolute; top: 12px; right: 14px; }
+
+/* Títulos con palabras muy largas (EXTRATERRESTRES): letra un poco menor en el celular para que quepan enteras */
+.tarjeta h3 { overflow-wrap: break-word; }
+.tarjeta .larga { letter-spacing: -.02em; }
+@media (max-width: 760px) { .tarjeta h3 { margin-inline: -5px; } .tarjeta .larga { font-size: .7rem; line-height: 1.45; } }
