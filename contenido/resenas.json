@@ -4,5 +4,13 @@
   "texto": "¿Conociste nuestro contenido o nuestros productos? Cuéntanos cómo fue tu experiencia.",
   "enlace_google": "https://g.page/r/CUnKihlH1cbnEBM/review",
   "enlace_perfil": "https://www.google.com/maps?cid=16701270769497983561",
-  "resenas": []
+  "resenas": [
+    {
+      "nombre": "Roberto Alarcón",
+      "texto": "No había visto un espacio que mezclara lo onírico con la botánica de una forma tan clara y bonita. Da gusto leer el contenido",
+      "estrellas": 5,
+      "de_google": true,
+      "publicada": true
+    }
+  ]
 }
