@@ -26,7 +26,7 @@
       "nombre": "Artemisia copa",
       "nombre_cientifico": "Copa",
       "publicado": false,
-      "en_preparacion": true,
+      "en_preparacion": false,
       "fotos": [
         "/imagenes/artecopa.jpeg",
         "/imagenes/cop.jpg",
