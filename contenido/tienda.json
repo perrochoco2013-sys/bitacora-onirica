@@ -11,28 +11,28 @@
       "productos": [
         {
           "nombre": "Oleato de hipérico",
-          "descripcion": "Hypericum perforatum / 30 ml\nExtracto en aceite vegetal.\nCaducidad: 6 meses desde la elaboración.",
+          "descripcion": "Hypericum perforatum / 30 ml\nSolvente: aceite vegetal.\nCaducidad: 6 meses desde la elaboración.\nRecolección: cordillera maulina.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/captura-de-pantalla-2026-12-18-200107.png",
           "disponible": true
         },
         {
           "nombre": "Hidroalcoglicerinado de artemisa",
-          "descripcion": "Artemisia vulgaris / 30 ml\nExtracto en etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.",
+          "descripcion": "Artemisia vulgaris / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nRecolección: huerta doméstica urbana.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk.png",
           "disponible": true
         },
         {
           "nombre": "Hidroalcoglicerinado de milenrama",
-          "descripcion": "Achillea millefolium / 30 ml\nExtracto en etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.",
+          "descripcion": "Achillea millefolium / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nRecolección: huerta doméstica urbana.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-1.png",
           "disponible": false
         },
         {
           "nombre": "Hidroalcoglicerinado de tabaco",
-          "descripcion": "Nicotiana x tabacum / 30 ml\nExtracto en etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.",
+          "descripcion": "Nicotiana x tabacum / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nRecolección: campo en precordillera maulina.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-2.png",
           "disponible": false
