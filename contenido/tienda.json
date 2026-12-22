@@ -18,14 +18,14 @@
         },
         {
           "nombre": "HAG de artemisa",
-          "descripcion": "Artemisia vulgaris / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana.",
+          "descripcion": "Artemisia vulgaris / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk.png",
           "disponible": true
         },
         {
           "nombre": "HAG de milenrama",
-          "descripcion": "Achillea millefolium / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana.",
+          "descripcion": "Achillea millefolium / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-1.png",
           "disponible": false
