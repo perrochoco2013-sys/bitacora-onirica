@@ -47,7 +47,7 @@ const INTERFAZ = { en: {
   'Saltar al contenido': 'Ir para o conteúdo', 'No pudimos cargar la página': 'Não conseguimos carregar a página', 'Vuelve a intentarlo en un momento.': 'Tente novamente em um momento.'
 } };
 const IDIOMAS = { es: ['Español', 'Idioma: español'], en: ['English', 'Language: English'], pt: ['Português', 'Idioma: português'] };
-let dic = null, idioma = 'es';
+let dic = null, idioma = 'es', disponibles = ['es'];
 const clave = t => t.replace(/\r/g, '').trim();
 const tr = t => dic && typeof t === 'string' ? dic.get(clave(t)) ?? t : t;
 const traducir = x => typeof x === 'string' ? tr(x) : Array.isArray(x) ? x.map(traducir) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ['ruta', 'direccion', 'enlace'].includes(k) ? v : traducir(v)])) : x;
@@ -208,7 +208,7 @@ function entrada(a, n) {
   d.setAttribute('aria-labelledby', 'entrada-titulo');
   d.innerHTML = `<div class="nube lejos"></div><div class="nube cerca"></div><div class="nube alta"></div>
     <div class="saludo"><p>${esc(a.nombre)}</p><h2 id="entrada-titulo">${esc(n.titulo)}</h2>
-    <button class="boton" type="button" data-musica="1">${esc(n.boton)}</button>${conMusica ? `<button class="discreto" type="button">${tr('Entrar sin música')}</button>` : ''}</div>`;
+    <button class="boton" type="button" data-musica="1">${esc(n.boton)}</button>${conMusica ? `<button class="discreto" type="button">${tr('Entrar sin música')}</button>` : ''}</div>${disponibles.length > 1 ? selectorIdioma(disponibles) : ''}`;
   document.body.append(d);
   let saliendo = false;
   const salir = () => {
@@ -218,8 +218,8 @@ function entrada(a, n) {
     d.classList.add('abriendo');
     setTimeout(() => { d.close(); d.remove(); }, quieto() ? 0 : 2200);
   };
-  d.addEventListener('cancel', e => { e.preventDefault(); salir(); });
-  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (conMusica && b.dataset.musica) Sonido.encender(); salir(); });
+  d.addEventListener('cancel', e => { e.preventDefault(); const s = $('.idioma[open]', d); if (s) s.open = false; else salir(); });
+  d.addEventListener('click', e => { const s = $('.idioma[open]', d); if (s && !s.contains(e.target)) s.open = false; const b = e.target.closest('button'); if (!b) return; if (b.closest('.idioma')) { if (b.lang === idioma) $('.idioma', d).open = false; else cambiarIdioma(b.lang); return; } if (conMusica && b.dataset.musica) Sonido.encender(); salir(); });
   d.showModal();
 }
 
@@ -370,6 +370,7 @@ function chat(a, c) {
     lista(crudos[2].temas).forEach(x => lista(x.escritos).forEach(e => { e.ruta = slug(e.titulo); }));
     lista(crudos[4].plantas).forEach(p => { p.ruta = slug(p.nombre); });
     const traducciones = { en, pt }, idiomas = ['es', ...Object.keys(traducciones).filter(k => traducciones[k].activo)], elegido = idiomaElegido();
+    disponibles = idiomas;
     if (elegido !== 'es' && idiomas.includes(elegido)) {
       idioma = elegido;
       dic = new Map(Object.entries(INTERFAZ[idioma]));
