@@ -138,18 +138,17 @@ content:
               - { name: titulo, label: Título del tema, type: string }
               - { name: descripcion, label: Descripción corta, type: text }
 
-  - name: suenos
-    label: Sueños (propios y ajenos)
+  - name: mis-suenos
+    label: Mis sueños
     type: file
-    path: contenido/suenos.json
+    path: contenido/mis-suenos.json
     format: json
     fields:
-      - { name: texto_propios, label: Texto al inicio de «Mis sueños», type: text }
-      - { name: texto_ajenos, label: Texto al inicio de «Sueños ajenos», type: text, description: 'Si está vacío, se muestra la descripción corta del tema.' }
+      - { name: texto, label: Texto al inicio de la página, type: text }
       - name: divisiones
         label: Divisiones
         type: object
-        description: 'Las divisiones son las mismas en «Mis sueños» y «Sueños ajenos». Abre una y agrega el sueño en la lista que corresponda.'
+        description: 'Abre una división y agrega el sueño en «Sueños de esta división».'
         list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
         fields:
           - { name: nombre, label: Nombre corto (en la tarjeta), type: string, required: true }
@@ -157,32 +156,8 @@ content:
           - { name: descripcion, label: Descripción corta, type: text }
           - { name: imagen, label: Foto, type: image }
           - { name: publicada, label: Mostrar esta división, type: boolean, default: true }
-          - name: propios
-            label: Mis sueños de esta división
-            type: object
-            list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
-            fields:
-              - { name: titulo, label: Título del sueño, type: string, required: true }
-              - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
-              - { name: fecha, label: Fecha, type: date }
-              - { name: imagen, label: Foto (opcional), type: image }
-              - { name: texto, label: Texto, type: rich-text, options: { format: html } }
-              - name: ingles
-                label: Traducción al inglés (opcional)
-                type: object
-                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
-                fields:
-                  - { name: titulo, label: Título del sueño, type: string }
-                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
-              - name: portugues
-                label: Traducción al portugués (opcional)
-                type: object
-                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
-                fields:
-                  - { name: titulo, label: Título del sueño, type: string }
-                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
-          - name: ajenos
-            label: Sueños ajenos de esta división
+          - name: suenos
+            label: Sueños de esta división
             type: object
             list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
             fields:
@@ -226,15 +201,84 @@ content:
         type: object
         description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
         fields:
-          - { name: texto_propios, label: Texto al inicio de «Mis sueños», type: text }
-          - { name: texto_ajenos, label: Texto al inicio de «Sueños ajenos», type: text }
+          - { name: texto, label: Texto al inicio de la página, type: text }
       - name: portugues
         label: Traducción al portugués (opcional)
         type: object
         description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
         fields:
-          - { name: texto_propios, label: Texto al inicio de «Mis sueños», type: text }
-          - { name: texto_ajenos, label: Texto al inicio de «Sueños ajenos», type: text }
+          - { name: texto, label: Texto al inicio de la página, type: text }
+
+  - name: suenos-ajenos
+    label: Sueños ajenos
+    type: file
+    path: contenido/suenos-ajenos.json
+    format: json
+    fields:
+      - { name: texto, label: Texto al inicio de la página, type: text, description: 'Si está vacío, se muestra la descripción corta del tema.' }
+      - name: divisiones
+        label: Divisiones
+        type: object
+        description: 'Abre una división y agrega el sueño en «Sueños de esta división».'
+        list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+        fields:
+          - { name: nombre, label: Nombre corto (en la tarjeta), type: string, required: true }
+          - { name: titulo, label: Título de la página, type: string, required: true }
+          - { name: descripcion, label: Descripción corta, type: text }
+          - { name: imagen, label: Foto, type: image }
+          - { name: publicada, label: Mostrar esta división, type: boolean, default: true }
+          - name: suenos
+            label: Sueños de esta división
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+            fields:
+              - { name: titulo, label: Título del sueño, type: string, required: true }
+              - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
+              - { name: fecha, label: Fecha, type: date }
+              - { name: imagen, label: Foto (opcional), type: image }
+              - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: ingles
+                label: Traducción al inglés (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título del sueño, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+              - name: portugues
+                label: Traducción al portugués (opcional)
+                type: object
+                description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+                fields:
+                  - { name: titulo, label: Título del sueño, type: string }
+                  - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+          - name: ingles
+            label: Traducción al inglés (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre corto (en la tarjeta), type: string }
+              - { name: titulo, label: Título de la página, type: string }
+              - { name: descripcion, label: Descripción corta, type: text }
+          - name: portugues
+            label: Traducción al portugués (opcional)
+            type: object
+            description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+            fields:
+              - { name: nombre, label: Nombre corto (en la tarjeta), type: string }
+              - { name: titulo, label: Título de la página, type: string }
+              - { name: descripcion, label: Descripción corta, type: text }
+      - name: ingles
+        label: Traducción al inglés (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: texto, label: Texto al inicio de la página, type: text, description: 'Si está vacío, se muestra la descripción corta del tema.' }
+      - name: portugues
+        label: Traducción al portugués (opcional)
+        type: object
+        description: 'Lo que dejes vacío se verá en español. Si cambias el texto en español, cambia también su traducción.'
+        fields:
+          - { name: texto, label: Texto al inicio de la página, type: text, description: 'Si está vacío, se muestra la descripción corta del tema.' }
 
   - name: plantas
     label: Fichas de plantas
