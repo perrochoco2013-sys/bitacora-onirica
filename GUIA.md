@@ -6,7 +6,7 @@ Conviene crear las cuentas a nombre de Pía, con su correo, para que la página 
 
 1. **GitHub** (github.com): crear una cuenta y un repositorio **público** llamado `bitacora-onirica`. Público significa que cualquiera puede ver los archivos del proyecto, incluidos los borradores. No hay que escribir ahí nombres ni datos de clientes.
 2. En el repositorio: *Add file → Upload files*. Arrastrar todo lo que hay en esta carpeta, incluido `.pages.yml` (la carpeta `.claude` no hace falta). Presionar *Commit changes*.
-3. **Cloudflare Pages** (dash.cloudflare.com, cuenta de Pía): el proyecto `bitacora-onirica` está conectado a este repositorio y publica solo cada cambio en www.bitacoraonirica.com. No usa comando de compilación. El dominio y el contador de visitas están en la misma cuenta.
+3. **Cloudflare Pages** (dash.cloudflare.com, cuenta de Pía): el proyecto `bitacora-onirica` está conectado a este repositorio y publica solo cada cambio en www.bitacoraonirica.com. No usa comando de compilación. El dominio y el contador de visitas están en la misma cuenta. Si se cambia el código (carpetas `js` o `css`), hay que subir el número `?v=` en `index.html`, `tema.html`, `panel.html` y `404.html`; si no, los navegadores siguen usando la versión anterior por unas 4 horas.
 4. **Panel** (app.pagescms.org): entrar con GitHub, instalar la aplicación en el repositorio y abrirlo.
 5. Hacer un cambio de prueba en el panel, guardar y comprobar que aparece en la web.
 
