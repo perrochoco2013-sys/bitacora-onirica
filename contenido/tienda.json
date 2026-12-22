@@ -28,7 +28,7 @@
           "descripcion": "Extracto hidroalcoglicerinado de Achillea millefolium / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Talca, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-1.png",
-          "disponible": true
+          "disponible": false
         },
         {
           "nombre": "TM de mapacho",
