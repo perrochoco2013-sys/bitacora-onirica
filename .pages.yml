@@ -208,6 +208,22 @@ content:
           - { name: es, label: Texto en español (idéntico al de la página), type: text, required: true }
           - { name: en, label: Texto en inglés, type: text, required: true }
 
+  - name: portugues
+    label: Versión en portugués
+    type: file
+    path: contenido/portugues.json
+    format: json
+    fields:
+      - { name: activo, label: Ofrecer la página en portugués, type: boolean }
+      - name: textos
+        label: Traducciones
+        type: object
+        description: 'Si cambias un texto en español, cópialo igual aquí y escribe su traducción. Mientras no esté, en portugués se verá el texto en español.'
+        list: { collapsible: { collapsed: true, summary: '{index}. {es}' } }
+        fields:
+          - { name: es, label: Texto en español (idéntico al de la página), type: text, required: true }
+          - { name: pt, label: Texto en portugués, type: text, required: true }
+
   - name: ajustes
     label: WhatsApp, redes, música y colores
     type: file
