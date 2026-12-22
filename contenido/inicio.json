@@ -2,28 +2,68 @@
   "entrada": {
     "activa": true,
     "titulo": "Cierra los ojos un instante",
-    "boton": "Entrar al sueño"
+    "boton": "Entrar al sueño",
+    "ingles": {
+      "titulo": "Close your eyes for a moment",
+      "boton": "Enter the dream"
+    },
+    "portugues": {
+      "titulo": "Feche os olhos por um instante",
+      "boton": "Entrar no sonho"
+    }
   },
   "portada": {
     "titulo": "El mundo de los sueños",
     "imagen": "/imagenes/portada.jpg",
-    "boton": "Ver la tienda"
+    "boton": "Ver la tienda",
+    "ingles": {
+      "titulo": "The world of dreams",
+      "boton": "Visit the shop"
+    },
+    "portugues": {
+      "titulo": "O mundo dos sonhos",
+      "boton": "Ver a loja"
+    }
   },
   "carrusel": [
     {
       "titulo": "Relacionarnos con el mundo onírico",
       "texto": "Este espacio fue creado para ayudar a desarrollar la relación que entablamos con nuestro propio mundo onírico.\n\nLos sueños están en la vida de todos, tanto de humanos como de animales, y pueden llegar a ser una herramienta por demás útil si nos proponemos trabajar en ella.",
-      "imagen": "/imagenes/habitacion.jpg"
+      "imagen": "/imagenes/habitacion.jpg",
+      "ingles": {
+        "titulo": "Connecting with the dream world",
+        "texto": "This space was created to help develop the relationship we build with our own dream world.\n\nDreams are part of every life, human and animal alike, and they can become a remarkably useful tool if we set out to work with them."
+      },
+      "portugues": {
+        "titulo": "Conectar-se com o mundo onírico",
+        "texto": "Este espaço foi criado para ajudar a desenvolver a relação que construímos com o nosso próprio mundo onírico.\n\nOs sonhos estão na vida de todos, tanto de humanos quanto de animais, e podem se tornar uma ferramenta muito útil se nos propusermos a trabalhar com eles."
+      }
     },
     {
       "titulo": "Abre la puerta",
       "texto": "El mundo onírico es una visita que espera cada noche a que dejemos nuestra puerta abierta o, al menos, entreabierta, para colarse en nuestra mente y mostrarnos la realidad inmaterial que nos envuelve.",
-      "imagen": "/imagenes/puerta.jpg"
+      "imagen": "/imagenes/puerta.jpg",
+      "ingles": {
+        "titulo": "Open the door",
+        "texto": "The dream world is a visitor that waits each night for us to leave our door open, or at least ajar, so it can slip into our mind and show us the immaterial reality that surrounds us."
+      },
+      "portugues": {
+        "titulo": "Abra a porta",
+        "texto": "O mundo onírico é uma visita que espera, a cada noite, que deixemos a nossa porta aberta ou, ao menos, entreaberta, para entrar na nossa mente e nos mostrar a realidade imaterial que nos envolve."
+      }
     },
     {
       "titulo": "Escribir un diario de sueños",
       "texto": "Llevar un diario de nuestros sueños es uno de los primeros pasos a seguir para comenzar a profundizar en ellos.\n\n¿Por qué? El hecho de dedicar un cuaderno exclusivo para anotar nuestros sueños los pone inmediatamente en un lugar prioritario y gracias al cual no serán olvidados.",
-      "imagen": "/imagenes/diario.jpg"
+      "imagen": "/imagenes/diario.jpg",
+      "ingles": {
+        "titulo": "Keeping a dream journal",
+        "texto": "Keeping a journal of our dreams is one of the first steps towards exploring them more deeply.\n\nWhy? Setting aside a notebook just for our dreams immediately gives them a place of priority, and keeps them from being forgotten."
+      },
+      "portugues": {
+        "titulo": "Escrever um diário de sonhos",
+        "texto": "Manter um diário dos nossos sonhos é um dos primeiros passos para começar a nos aprofundar neles.\n\nPor quê? Dedicar um caderno só para anotar os nossos sonhos os coloca imediatamente em um lugar de prioridade e evita que sejam esquecidos."
+      }
     }
   ],
   "titulo_temas": "Sumérgete en nuestro contenido",
@@ -34,13 +74,45 @@
       "Identificar eventos importantes",
       "Saber recibir mensajes",
       "Desarrollar tu mundo interior"
-    ]
+    ],
+    "ingles": {
+      "titulo": "The value of knowing your dreams",
+      "frases": [
+        "Identify important events",
+        "Learn to receive messages",
+        "Develop your inner world"
+      ]
+    },
+    "portugues": {
+      "titulo": "O valor de conhecer os seus sonhos",
+      "frases": [
+        "Identificar acontecimentos importantes",
+        "Saber receber mensagens",
+        "Desenvolver o seu mundo interior"
+      ]
+    }
   },
   "creadora": {
     "menu": "Sobre mí",
     "titulo": "La creadora del blog",
     "nombre": "Pía Cumsille",
     "imagen": "/imagenes/pia.jpg",
-    "texto": "Soy chilena, traductora de profesión, pagana hermetista, aficionada a las plantas, los aromas y la escritura. Desde pequeña tengo un mundo onírico muy activo, pero fue sólo a los veintitantos que comencé a tomarlos realmente en serio, a escribirlos, observarlos, analizarlos y a extraer información de mis propios sueños y de los ajenos.\n\nLos invito a aprender y compartir en este espacio dedicado al Mundo de los Sueños."
+    "texto": "Soy chilena, traductora de profesión, pagana hermetista, aficionada a las plantas, los aromas y la escritura. Desde pequeña tengo un mundo onírico muy activo, pero fue sólo a los veintitantos que comencé a tomarlos realmente en serio, a escribirlos, observarlos, analizarlos y a extraer información de mis propios sueños y de los ajenos.\n\nLos invito a aprender y compartir en este espacio dedicado al Mundo de los Sueños.",
+    "ingles": {
+      "menu": "About me",
+      "titulo": "The creator of the blog",
+      "texto": "I am Chilean, a translator by profession, a Hermetic pagan, and fond of plants, scents and writing. I have had a very active dream world since I was little, but it was only in my twenties that I began to take my dreams really seriously: writing them down, observing them, analysing them and drawing information from my own dreams and from those of others.\n\nI invite you to learn and share in this space dedicated to the World of Dreams."
+    },
+    "portugues": {
+      "menu": "Sobre mim",
+      "titulo": "A criadora do blog",
+      "texto": "Sou chilena, tradutora de profissão, pagã hermetista, apaixonada por plantas, aromas e escrita. Desde pequena tenho um mundo onírico muito ativo, mas foi só depois dos vinte e poucos anos que comecei a levar os sonhos realmente a sério, a escrevê-los, observá-los, analisá-los e a extrair informações dos meus próprios sonhos e dos sonhos de outras pessoas.\n\nConvido vocês a aprender e compartilhar neste espaço dedicado ao Mundo dos Sonhos."
+    }
+  },
+  "ingles": {
+    "titulo_temas": "Dive into our content"
+  },
+  "portugues": {
+    "titulo_temas": "Mergulhe no nosso conteúdo"
   }
 }

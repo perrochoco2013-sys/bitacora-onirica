@@ -12,5 +12,13 @@
       "de_google": true,
       "publicada": true
     }
-  ]
+  ],
+  "ingles": {
+    "titulo": "Reviews",
+    "texto": "Have you explored our content or products? Tell us about your experience."
+  },
+  "portugues": {
+    "titulo": "Avaliações",
+    "texto": "Você conheceu o nosso conteúdo ou os nossos produtos? Conte como foi a sua experiência."
+  }
 }

@@ -21,7 +21,33 @@
       "propiedades": "Apertura de canales de percepción.\nSueños proféticos.\nSueños lúcidos.\nAdivinación en general y amorosa (en sueños).\nAhuyentar malas energías o malos espíritus, mientras se duerme.\nProtección y sanación emocional, para quienes absorben emociones ajenas fácilmente.",
       "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas.",
       "uso_onirico": "Se bebe una infusión de milenrama antes de acostarse.\nSe toman unas 10-15 de su tintura madre, antes de dormir.\nSe pone un saquito bajo la almohada y se formulan preguntas que se desea sean respondidas.\nSe rellena una almohada con ella y se usa cuando se desea tener sueños reveladores.\nSe cuelga un ramo de sus varas, sobre la cabecera de la cama, también con intención de revelación.",
-      "precauciones": "Contraindicada principalmente en personas con alergia a las plantas de la familia de las asteráceas/compuestas (como manzanilla, caléndula o árnica) y en el embarazo o la lactancia, por falta de seguridad y posible efecto uterino."
+      "precauciones": "Contraindicada principalmente en personas con alergia a las plantas de la familia de las asteráceas/compuestas (como manzanilla, caléndula o árnica) y en el embarazo o la lactancia, por falta de seguridad y posible efecto uterino.",
+      "ingles": {
+        "nombre": "Yarrow",
+        "biotipo": "Herb.",
+        "origen": "Europe, western Asia, North America.",
+        "otros_nombres": "Milfoil, thousand-leaf, achillea, soldier's woundwort, carpenter's weed. In Spanish: milenrama, milhojas, cientoenrama, hierba de Aquiles.",
+        "otros_datos": "Its counterpart, Achillea lanulosa, is so similar that the two can only be told apart by analysing their chromosomes.\nFor the Yìjīng or I Ching, fifty dried yarrow stalks were the traditional divination tool used to form the hexagrams.",
+        "parte_empleada": "Flowers and tender leaves.",
+        "polaridad": "Feminine and masculine.",
+        "propiedades": "Opening the channels of perception.\nProphetic dreams.\nLucid dreams.\nDivination in general and in love (through dreams).\nWarding off bad energies or spirits during sleep.\nEmotional protection and healing for those who easily absorb other people's emotions.",
+        "formatos": "Infusion, decoction.\nMother tincture.\nSachet or full pillow.\nBundle of its stalks.",
+        "uso_onirico": "Traditionally drunk as an infusion before bed.\nA sachet is placed under the pillow while asking the questions you wish to have answered.\nA pillow is filled with it and used when seeking revealing dreams.\nA bundle of its stalks is hung above the head of the bed, also with the intention of revelation.",
+        "precauciones": "Mainly contraindicated for people allergic to plants of the Asteraceae/Compositae family (such as chamomile, calendula or arnica) and during pregnancy or breastfeeding, due to a lack of safety data and a possible effect on the uterus."
+      },
+      "portugues": {
+        "nombre": "Mil-folhas",
+        "biotipo": "Erva.",
+        "origen": "Europa, Ásia ocidental, América do Norte.",
+        "otros_nombres": "Milefólio, mil-em-rama, aquileia, erva-de-aquiles, erva-do-soldado, erva-do-carpinteiro. Em espanhol: milenrama. Em inglês: yarrow.",
+        "otros_datos": "A sua contraparte, Achillea lanulosa, é tão parecida que as duas só podem ser distinguidas pela análise dos cromossomos.\nNo Yìjīng ou I Ching, usavam-se cinquenta varetas de mil-folhas seca, a ferramenta tradicional de adivinhação, para formar os desenhos dos hexagramas.",
+        "parte_empleada": "Flores e folhas tenras.",
+        "polaridad": "Feminina e masculina.",
+        "propiedades": "Abertura dos canais de percepção.\nSonhos proféticos.\nSonhos lúcidos.\nAdivinhação em geral e amorosa (em sonhos).\nAfastar más energias ou maus espíritos durante o sono.\nProteção e cura emocional para quem absorve com facilidade as emoções de outras pessoas.",
+        "formatos": "Infusão, decocção.\nTintura-mãe.\nSachê ou travesseiro inteiro.\nRamo das suas hastes.",
+        "uso_onirico": "Tradicionalmente é bebida em infusão antes de deitar.\nColoca-se um sachê debaixo do travesseiro e fazem-se as perguntas que se deseja ver respondidas.\nEnche-se um travesseiro com ela, usado quando se deseja ter sonhos reveladores.\nPendura-se um ramo das suas hastes sobre a cabeceira da cama, também com intenção de revelação.",
+        "precauciones": "Contraindicada principalmente para pessoas com alergia a plantas da família das asteráceas/compostas (como camomila, calêndula ou arnica) e na gravidez ou amamentação, por falta de dados de segurança e possível efeito uterino."
+      }
     },
     {
       "nombre": "Copa",
@@ -35,7 +61,13 @@
         "/imagenes/copaa.jpg"
       ],
       "origen": "Altiplano de Chile (entre Arica y Parinacota, Tarapacá, Antofagasta y Atacama, con menciones puntuales en Valparaíso), zonas andinas del noroeste de Argentina. Crece entre los 3.000 y 4.700 m. s. n. m.",
-      "otros_nombres": "Copa-copa, kopa, copa tola."
+      "otros_nombres": "Copa-copa, kopa, copa tola.",
+      "ingles": {
+        "origen": "Chilean Altiplano (across Arica y Parinacota, Tarapacá, Antofagasta and Atacama, with occasional records in Valparaíso) and Andean areas of north-western Argentina. It grows between 3,000 and 4,700 m above sea level."
+      },
+      "portugues": {
+        "origen": "Altiplano do Chile (entre Arica y Parinacota, Tarapacá, Antofagasta e Atacama, com menções pontuais em Valparaíso) e zonas andinas do noroeste da Argentina. Cresce entre 3.000 e 4.700 m acima do nível do mar."
+      }
     },
     {
       "nombre": "Artemisa",
@@ -50,7 +82,21 @@
       "otros_nombres": "Mugwort, artemisia, altamisa.",
       "parte_empleada": "Hojas y flores.",
       "polaridad": "Femenina.",
-      "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas."
+      "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas.",
+      "ingles": {
+        "nombre": "Mugwort",
+        "otros_nombres": "Artemisia. In Spanish: artemisa, altamisa.",
+        "parte_empleada": "Leaves and flowers.",
+        "polaridad": "Feminine.",
+        "formatos": "Infusion, decoction.\nMother tincture.\nSachet or full pillow.\nBundle of its stalks."
+      },
+      "portugues": {
+        "nombre": "Artemísia",
+        "otros_nombres": "Em espanhol: artemisa, altamisa. Em inglês: mugwort.",
+        "parte_empleada": "Folhas e flores.",
+        "polaridad": "Feminina.",
+        "formatos": "Infusão, decocção.\nTintura-mãe.\nSachê ou travesseiro inteiro.\nRamo das suas hastes."
+      }
     },
     {
       "nombre": "Hipérico",
@@ -67,7 +113,23 @@
       "parte_empleada": "Flores en etapa de posantesis. Si se recolecta durante la antesis, en vez de relajación, provocará excitación nerviosa; de ahí que también le llamen “hierba loca”, por la excitación que causa en los animales que la consumen en plena floración.",
       "polaridad": "Masculina y femenina.",
       "formatos": "Infusión, decocción.\nTintura madre.\nOleato.\nSaquito o almohada completa.\nRamo de sus varas.",
-      "precauciones": "Fototóxica si se usa en exceso."
+      "precauciones": "Fototóxica si se usa en exceso.",
+      "ingles": {
+        "nombre": "St. John's wort",
+        "otros_nombres": "St. John's wort, “crazy herb”.",
+        "parte_empleada": "Post-anthesis flowers. If gathered during anthesis, it is said to cause nervous excitement instead of relaxation; hence the name “crazy herb”, after the agitation it causes in animals that eat it in full bloom.",
+        "polaridad": "Masculine and feminine.",
+        "formatos": "Infusion, decoction.\nMother tincture.\nInfused oil.\nSachet or full pillow.\nBundle of its stalks.",
+        "precauciones": "Phototoxic if used in excess.\nIt can interact with many medicines, including antidepressants and contraceptives. Ask a health professional before using it."
+      },
+      "portugues": {
+        "nombre": "Hipérico",
+        "otros_nombres": "Erva-de-são-joão, “erva louca”.",
+        "parte_empleada": "Flores na fase de pós-antese. Diz-se que, se colhidas durante a antese, provocam excitação nervosa em vez de relaxamento; daí o nome “erva louca”, pela agitação que causa nos animais que a consomem em plena floração.",
+        "polaridad": "Masculina e feminina.",
+        "formatos": "Infusão, decocção.\nTintura-mãe.\nÓleo macerado.\nSachê ou travesseiro inteiro.\nRamo das suas hastes.",
+        "precauciones": "Fototóxico se usado em excesso.\nPode interagir com muitos medicamentos, incluindo antidepressivos e anticoncepcionais. Consulte um profissional de saúde antes de usar."
+      }
     },
     {
       "nombre": "Mapacho",
@@ -88,7 +150,31 @@
       "propiedades": "Enteógena. Estimulante.\nPropicia sueños densos, sueños vívidos, visiones profundas, sensación de “inmersión” o trance guiado.\nFacilita la enseñanza onírica, la conexión y guía espirituales.\nSu humo exhalado sobre el cuerpo o la coronilla, protege de pesadillas.\nSe reserva para trabajos donde se busca un maestro severo que «enseña» o diagnostica a través de sueños intensos o visiones.\nAbre el ojo para ver el plano espiritual.",
       "formatos": "Infusión, decocción, tintura madre; saquito para almohada.",
       "uso_onirico": "Beber una infusión o decocción muy suave antes de dormir.\nConsumir unas 10 gotitas de su TM diluida en agua, antes de dormir.\nColocar un saquito con la planta machacada, bajo o dentro de la almohada.",
-      "precauciones": "Contiene entre 3 y 9 veces más nicotina que la N. tabacum, por lo cual debe consumirse muy diluida y en bajas cantidades. Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso."
+      "precauciones": "Contiene entre 3 y 9 veces más nicotina que la N. tabacum, por lo cual debe consumirse muy diluida y en bajas cantidades. Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso.",
+      "ingles": {
+        "nombre": "Mapacho",
+        "origen": "South America.",
+        "otros_nombres": "Picietl (Nahuatl), yetl or quauhyetl (Nahuatl), k'uts (Maya), uskut or a'xcu't (Totonac); wild tobacco.",
+        "otros_datos": "Considered the foremost shamanic plant among South American peoples.\nRecreational or impulsive use is avoided.\nIt is approached with ceremonial respect, intention and restraint.\nUsed in Amazonian diets, deep traditional healing, purging and direct spiritual contact.",
+        "parte_empleada": "Leaves, which are usually cured and fermented.",
+        "polaridad": "Masculine.",
+        "propiedades": "Traditionally described as:\nEntheogenic. Stimulant.\nBringing dense and vivid dreams, deep visions, and a feeling of “immersion” or guided trance.\nHelping with dream teachings, spiritual connection and guidance.\nProtecting from nightmares when its smoke is blown over the body or crown of the head.\nReserved for work that seeks a stern master who “teaches” or diagnoses through intense dreams or visions.\nOpening the eye to the spiritual plane.",
+        "formatos": "Infusion, decoction, mother tincture; pillow sachet.",
+        "uso_onirico": "A sachet of the crushed plant is placed under or inside the pillow.",
+        "precauciones": "Contains between 3 and 9 times more nicotine than N. tabacum. Nicotine can cause poisoning, dizziness or severe discomfort."
+      },
+      "portugues": {
+        "nombre": "Mapacho",
+        "origen": "América do Sul.",
+        "otros_nombres": "Picietl (náuatle), yetl ou quauhyetl (náuatle), k'uts (maia), uskut ou a'xcu't (totonaca); tabaco silvestre.",
+        "otros_datos": "É considerada a principal planta xamânica entre os povos sul-americanos.\nEvita-se o seu uso recreativo ou impulsivo.\nÉ abordada com respeito cerimonial, intenção e moderação.\nUsada em dietas amazônicas, curandeirismo profundo, purga e contato espiritual direto.",
+        "parte_empleada": "Folhas, que costumam ser curadas e fermentadas.",
+        "polaridad": "Masculina.",
+        "propiedades": "Tradicionalmente descrita como:\nEnteógena. Estimulante.\nPropicia sonhos densos e vívidos, visões profundas e sensação de “imersão” ou transe guiado.\nFacilita o ensinamento onírico, a conexão e a orientação espirituais.\nA sua fumaça, soprada sobre o corpo ou o topo da cabeça, protege de pesadelos.\nReservada para trabalhos em que se busca um mestre severo que “ensina” ou diagnostica por meio de sonhos intensos ou visões.\nAbre o olho para ver o plano espiritual.",
+        "formatos": "Infusão, decocção, tintura-mãe; sachê para travesseiro.",
+        "uso_onirico": "Coloca-se um sachê com a planta macerada debaixo ou dentro do travesseiro.",
+        "precauciones": "Contém entre 3 e 9 vezes mais nicotina que a N. tabacum. A nicotina pode causar intoxicação, tontura ou mal-estar intenso."
+      }
     },
     {
       "nombre": "Tabaco común",
@@ -109,7 +195,31 @@
       "propiedades": "Desintoxicante y purgativa, en caso de adicción a tabaco, alcohol, drogas.\nEnteógena. Estimulante.\nAliada en activación espiritual.\nFacilitadora de sueños proféticos y sueños sanadores, contacto con ancestros, guía y diagnósticos médicos.\nProtectora contra interferencias espirituales y pesadillas.\nLimpiadora de energías pesadas.\nAbre el ojo para ver el plano espiritual.",
       "formatos": "Infusión, decocción, tintura madre; saquito para almohada.",
       "uso_onirico": "Beber una infusión o decocción suave antes de dormir.\nConsumir unas 10 gotitas de su TM antes de dormir.\nColocar un saquito con la planta machacada, bajo o dentro de la almohada.",
-      "precauciones": "Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso."
+      "precauciones": "Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso.",
+      "ingles": {
+        "nombre": "Common tobacco",
+        "origen": "South America (Bolivia, northern Argentina, southern Peru), a hybrid of N. sylvestris and a species close to N. tomentosiformis.",
+        "otros_nombres": "Sayri (Quechua), petÿ (Guarani), petum or petume (Tupi), yetl or quauhyetl (Nahuatl), k'uts (Maya), uskut or a'xcu't (Totonac); cultivated tobacco.",
+        "otros_datos": "Considered the foremost shamanic plant among South American peoples.\nRecreational or impulsive use is avoided.\nIt is approached with ceremonial respect, intention and restraint.\nUsed in offerings, prayers, gentle energy cleansing, smudging and everyday companionship.",
+        "parte_empleada": "Leaves, which are usually cured and fermented.",
+        "polaridad": "Masculine.",
+        "propiedades": "Traditionally described as:\nPurgative, used in cleansing rituals.\nEntheogenic. Stimulant.\nAn ally in spiritual awakening.\nBringing prophetic and healing dreams, contact with ancestors, and guidance.\nProtecting against spiritual interference and nightmares.\nCleansing heavy energies.\nOpening the eye to the spiritual plane.",
+        "formatos": "Infusion, decoction, mother tincture; pillow sachet.",
+        "uso_onirico": "A sachet of the crushed plant is placed under or inside the pillow.",
+        "precauciones": "Nicotine can cause poisoning, dizziness or severe discomfort."
+      },
+      "portugues": {
+        "nombre": "Tabaco comum",
+        "origen": "América do Sul (Bolívia, norte da Argentina, sul do Peru), híbrida de N. sylvestris e uma espécie próxima de N. tomentosiformis.",
+        "otros_nombres": "Sayri (quíchua), petÿ (guarani), petum ou petume (tupi), yetl ou quauhyetl (náuatle), k'uts (maia), uskut ou a'xcu't (totonaca); tabaco cultivado.",
+        "otros_datos": "É considerada a principal planta xamânica entre os povos sul-americanos.\nEvita-se o seu uso recreativo ou impulsivo.\nÉ abordada com respeito cerimonial, intenção e moderação.\nUsada em oferendas, rezas, limpeza energética suave, defumações e acompanhamento cotidiano.",
+        "parte_empleada": "Folhas, que costumam ser curadas e fermentadas.",
+        "polaridad": "Masculina.",
+        "propiedades": "Tradicionalmente descrita como:\nPurgativa, usada em rituais de limpeza.\nEnteógena. Estimulante.\nAliada no despertar espiritual.\nFacilitadora de sonhos proféticos e de cura, de contato com os ancestrais e de orientação.\nProtetora contra interferências espirituais e pesadelos.\nLimpadora de energias pesadas.\nAbre o olho para ver o plano espiritual.",
+        "formatos": "Infusão, decocção, tintura-mãe; sachê para travesseiro.",
+        "uso_onirico": "Coloca-se um sachê com a planta macerada debaixo ou dentro do travesseiro.",
+        "precauciones": "A nicotina pode causar intoxicação, tontura ou mal-estar intenso."
+      }
     },
     {
       "nombre": "Zacatechichi",
@@ -122,7 +232,23 @@
       ],
       "origen": "México, Costa Rica.",
       "otros_nombres": "Hierba de los sueños.",
-      "precauciones": "Posible nefrotoxicidad."
+      "precauciones": "Posible nefrotoxicidad.",
+      "ingles": {
+        "origen": "Mexico, Costa Rica.",
+        "otros_nombres": "Dream herb.",
+        "precauciones": "Possible kidney toxicity."
+      },
+      "portugues": {
+        "origen": "México, Costa Rica.",
+        "otros_nombres": "Erva dos sonhos.",
+        "precauciones": "Possível nefrotoxicidade."
+      }
     }
-  ]
+  ],
+  "ingles": {
+    "nota": "These profiles gather traditional uses and dream experiences. They do not replace advice from a health professional.\nWe will never suggest smoking the plants, even if it is one of the methods traditionally used to induce dream or visionary states. We leave this method exclusively to shamans or to people with reliable shamanic knowledge."
+  },
+  "portugues": {
+    "nota": "Estas fichas reúnem usos tradicionais e experiências oníricas. Não substituem a orientação de um profissional de saúde.\nNunca sugeriremos fumar as plantas, mesmo que seja um dos métodos empregados tradicionalmente para induzir estados oníricos ou visionários. Reservamos essa forma exclusivamente a xamãs ou a pessoas que tenham conhecimento xamânico confiável."
+  }
 }

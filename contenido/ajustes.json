@@ -5,7 +5,10 @@
   "nombre": "Bitácora Onírica",
   "subtitulo": "Onírica Médium",
   "logo": "/imagenes/logo.jpg",
-  "musica": { "activa": true, "volumen": 50 },
+  "musica": {
+    "activa": true,
+    "volumen": 50
+  },
   "colores": {
     "noche": "#4B4E63",
     "tinta": "#1B201E",

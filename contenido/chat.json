@@ -7,23 +7,71 @@
       "pregunta": "¿Cómo puedo adquirir un producto?",
       "respuesta": "Elige un producto en la tienda y aprieta «Pedir por WhatsApp». Se abre un chat conmigo, con tu mensaje ya escrito, y ahí mismo coordinamos los detalles.\nEsta página no cobra ni te pide datos de tarjetas.",
       "texto_enlace": "Ir a la tienda",
-      "enlace": "/#tienda"
+      "enlace": "/#tienda",
+      "ingles": {
+        "pregunta": "How can I get a product?",
+        "respuesta": "Choose a product in the shop and tap “Order on WhatsApp”. A chat with me opens with your message already written, and we arrange the details there.\nThis site does not take payments or ask for card details.",
+        "texto_enlace": "Go to the shop"
+      },
+      "portugues": {
+        "pregunta": "Como posso adquirir um produto?",
+        "respuesta": "Escolha um produto na loja e toque em “Pedir pelo WhatsApp”. Uma conversa comigo se abre com a sua mensagem já escrita, e ali mesmo combinamos os detalhes.\nEsta página não faz cobranças nem pede dados de cartão.",
+        "texto_enlace": "Ir para a loja"
+      }
     },
     {
       "pregunta": "¿Hacen envíos nacionales?",
-      "respuesta": "Sí, hago envíos nacionales, por Correos de Chile, Chilexpress o Bluexpress, lo que más te acomode. Debes comunicarte conmigo y darme todos los detalles requeridos para el despacho. Los envíos, plazos y costos dependen de dónde estés y de la empresa de encomiendas."
+      "respuesta": "Sí, hago envíos nacionales, por Correos de Chile, Chilexpress o Bluexpress, lo que más te acomode. Debes comunicarte conmigo y darme todos los detalles requeridos para el despacho. Los envíos, plazos y costos dependen de dónde estés y de la empresa de encomiendas.",
+      "ingles": {
+        "pregunta": "Do you ship within Chile?",
+        "respuesta": "Yes, I ship within Chile by Correos de Chile, Chilexpress or Bluexpress, whichever suits you best. Please contact me and give me all the details needed for delivery. Shipping, timing and costs depend on where you are and on the courier."
+      },
+      "portugues": {
+        "pregunta": "Vocês fazem envios dentro do Chile?",
+        "respuesta": "Sim, faço envios dentro do Chile pelos Correos de Chile, Chilexpress ou Bluexpress, o que for melhor para você. Entre em contato comigo e me passe todos os dados necessários para o envio. Os envios, prazos e custos dependem de onde você está e da transportadora."
+      }
     },
     {
       "pregunta": "¿Haces envíos internacionales?",
       "respuesta": "Sí, hago envíos internacionales. Debes comunicarte conmigo y darme todos los detalles requeridos para el despacho. Los envíos, plazos y costos dependen de dónde estés y de la empresa de encomiendas.",
       "texto_enlace": "Ver las fichas de plantas",
-      "enlace": "/tema?t=plantas-onirogenas"
+      "enlace": "/tema?t=plantas-onirogenas",
+      "ingles": {
+        "pregunta": "Do you ship internationally?",
+        "respuesta": "Yes, I ship internationally. Please contact me and give me all the details needed for delivery. Shipping, timing and costs depend on where you are and on the courier.",
+        "texto_enlace": "See the plant profiles"
+      },
+      "portugues": {
+        "pregunta": "Você faz envios internacionais?",
+        "respuesta": "Sim, faço envios internacionais. Entre em contato comigo e me passe todos os dados necessários para o envio. Os envios, prazos e custos dependem de onde você está e da transportadora.",
+        "texto_enlace": "Ver as fichas das plantas"
+      }
     },
     {
       "pregunta": "¿Ofreces asesorías oníricas?",
-      "respuesta": "Aún no tengo un plan diseñado, pero es algo que espero poder ofrecer desde este año gregoriano 2027."
+      "respuesta": "Aún no tengo un plan diseñado, pero es algo que espero poder ofrecer desde este año gregoriano 2027.",
+      "ingles": {
+        "pregunta": "Do you offer dream consultations?",
+        "respuesta": "I do not have a plan in place yet, but it is something I hope to offer from the Gregorian year 2027."
+      },
+      "portugues": {
+        "pregunta": "Você oferece consultorias oníricas?",
+        "respuesta": "Ainda não tenho um plano definido, mas é algo que espero poder oferecer a partir do ano gregoriano de 2027."
+      }
     }
   ],
   "boton_whatsapp": "Hablar con Pía por WhatsApp",
-  "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud."
+  "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud.",
+  "ingles": {
+    "titulo": "Dream questions",
+    "saludo": "Pick a question and I will tell you more. We do not interpret dreams here.\n\nI am an automated assistant with pre-written answers.",
+    "boton_whatsapp": "Chat with Pía on WhatsApp",
+    "aviso": "For information only. These answers do not replace advice from a health professional."
+  },
+  "portugues": {
+    "titulo": "Consulta onírica",
+    "saludo": "Escolha a sua pergunta e eu conto mais. Aqui não interpretamos sonhos.\n\nSou um assistente automático com respostas já escritas.",
+    "boton_whatsapp": "Falar com a Pía pelo WhatsApp",
+    "aviso": "Respostas informativas. Não substituem a orientação de um profissional de saúde."
+  }
 }

@@ -6,7 +6,15 @@
       "descripcion": "Mensajes personales, premoniciones, otras vidas, enseñanzas...",
       "imagen": "/imagenes/mis-suenos.jpg",
       "en_barra": false,
-      "fichas_de_plantas": false
+      "fichas_de_plantas": false,
+      "ingles": {
+        "titulo": "My dreams",
+        "descripcion": "Personal messages, premonitions, other lives, teachings..."
+      },
+      "portugues": {
+        "titulo": "Meus sonhos",
+        "descripcion": "Mensagens pessoais, premonições, outras vidas, ensinamentos..."
+      }
     },
     {
       "titulo": "Sueños ajenos",
@@ -14,7 +22,15 @@
       "descripcion": "Premoniciones, otras vidas, espacios liminales, extraterrestres...",
       "imagen": "/imagenes/suenos-ajenos.jpg",
       "en_barra": false,
-      "fichas_de_plantas": false
+      "fichas_de_plantas": false,
+      "ingles": {
+        "titulo": "Other people's dreams",
+        "descripcion": "Premonitions, other lives, liminal spaces, extraterrestrials..."
+      },
+      "portugues": {
+        "titulo": "Sonhos de outras pessoas",
+        "descripcion": "Premonições, outras vidas, espaços liminares, extraterrestres..."
+      }
     },
     {
       "titulo": "Pon atención",
@@ -22,7 +38,15 @@
       "descripcion": "Detalles repetitivos a los que conviene poner atención.",
       "imagen": "/imagenes/pon-atencion.jpg",
       "en_barra": false,
-      "fichas_de_plantas": false
+      "fichas_de_plantas": false,
+      "ingles": {
+        "titulo": "Pay attention",
+        "descripcion": "Recurring details worth paying attention to."
+      },
+      "portugues": {
+        "titulo": "Preste atenção",
+        "descripcion": "Detalhes que se repetem e merecem atenção."
+      }
     },
     {
       "titulo": "Sueños en Abya Yala",
@@ -30,7 +54,15 @@
       "descripcion": "Cómo viven el mundo onírico distintas etnias de Abya Yala / América.",
       "imagen": "/imagenes/abya-yala.jpg",
       "en_barra": false,
-      "fichas_de_plantas": false
+      "fichas_de_plantas": false,
+      "ingles": {
+        "titulo": "Dreams in Abya Yala",
+        "descripcion": "How different peoples of Abya Yala / the Americas experience the dream world."
+      },
+      "portugues": {
+        "titulo": "Sonhos em Abya Yala",
+        "descripcion": "Como diferentes povos de Abya Yala / América vivem o mundo onírico."
+      }
     },
     {
       "titulo": "Sueños y chamanismo",
@@ -38,7 +70,15 @@
       "descripcion": "Cómo viven el mundo onírico chamanes de distintas etnias del mundo.",
       "imagen": "/imagenes/chamanismo.jpg",
       "en_barra": false,
-      "fichas_de_plantas": false
+      "fichas_de_plantas": false,
+      "ingles": {
+        "titulo": "Dreams and shamanism",
+        "descripcion": "How shamans from different peoples around the world experience the dream world."
+      },
+      "portugues": {
+        "titulo": "Sonhos e xamanismo",
+        "descripcion": "Como xamãs de diferentes povos do mundo vivem o mundo onírico."
+      }
     },
     {
       "titulo": "Plantas onirógenas",
@@ -46,7 +86,15 @@
       "descripcion": "Especies botánicas nativas y exóticas para despertar y potenciar tus sueños.\nNunca sugeriremos fumar las plantas. Reservamos esta forma exclusivamente a chamanes o a personas que manejen conocimiento chamánico confiable.",
       "imagen": "/imagenes/plantas.jpg",
       "en_barra": false,
-      "fichas_de_plantas": true
+      "fichas_de_plantas": true,
+      "ingles": {
+        "titulo": "Oneirogenic plants",
+        "descripcion": "Native and exotic plant species to awaken and enhance your dreams.\nWe will never suggest smoking the plants. We leave this method exclusively to shamans or to people with reliable shamanic knowledge."
+      },
+      "portugues": {
+        "titulo": "Plantas onirógenas",
+        "descripcion": "Espécies botânicas nativas e exóticas para despertar e potencializar os seus sonhos.\nNunca sugeriremos fumar as plantas. Reservamos essa forma exclusivamente a xamãs ou a pessoas que tenham conhecimento xamânico confiável."
+      }
     }
   ]
 }
