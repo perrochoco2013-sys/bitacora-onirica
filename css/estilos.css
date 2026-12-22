@@ -424,3 +424,83 @@ main > .resenas { width: min(100% - 2 * var(--costado), var(--columna)); margin:
   .producto .boton { padding: .7em 1em; font-size: .85rem; }
 }
 @media (max-width: 350px) { .rejilla { width: 100%; gap: 10px; } .tarjeta div:last-child { padding-inline: 5px; } .tarjeta h3 { font-size: .8rem; } .tarjeta p { font-size: .78rem; } .fila { gap: 5px; padding-inline: 8px; } }
+
+/* Escala general: todo lo que va bajo la portada usa la misma columna que las tarjetas de temas (30% menos que antes).
+   La portada, la bienvenida y la barra de arriba no cambian. */
+:root { --columna: 756px; --aire: clamp(26px, 3.4vw, 46px); --radio: clamp(18px, 1.8vw, 24px); }
+main > section:not(.portada) h2 { font-size: clamp(1.6rem, 2.6vw, 2.05rem); }
+main > section:not(.portada) .boton { padding: .75em 1.4em; font-size: .92rem; }
+.pie { padding-block: 28px; font-size: .92rem; }
+@media (min-width: 761px) {
+  :root { --alto: clamp(350px, 100svh - 146px, 390px); }
+  main > section:not(.portada), .ficha { font-size: .92rem; }
+  .rejilla { gap: 28px 36px; }
+  main > .temas { padding-block: 16px; }
+  .lamina:nth-child(even) { grid-template-columns: 1fr 1fr; }
+  .lamina > div { padding: 24px 34px 68px; font-size: .92rem; line-height: 1.55; }
+  .mandos { bottom: 14px; gap: 10px; }
+  .mandos button { width: 38px; height: 38px; font-size: 1rem; }
+  .mandos span { padding: 4px 12px; font-size: .85rem; }
+  .tienda { padding: 44px 40px; }
+  main > section.tienda .estante h3 { font-size: 1.55rem; margin-bottom: 12px; }
+  .estante { padding-top: 32px; }
+  .intro { margin-block: 14px 20px; }
+  .aviso { padding: 9px 16px; }
+  .estante ul { gap: 24px 36px; }
+  .producto { flex-basis: 228px; }
+  .producto h4 { font-size: 1rem; }
+  .valor { padding: 32px 40px 24px; }
+  .valor ul { margin-top: 26px; width: 44%; font-size: 1.08rem; }
+  .creadora > div { padding: 28px 34px; font-size: .92rem; line-height: 1.55; }
+  .creadora h3 { font-size: 1.05rem; }
+  .redes a { width: 42px; height: 42px; } .redes svg { width: 22px; height: 22px; }
+  main > .resenas { padding: 40px; }
+  .resenas ul { margin-block: 22px; }
+  .resenas li { max-width: 380px; padding: 18px 20px; }
+  .resenas .estrellas-resena { font-size: 1.05rem; }
+  .cabecera img { height: 250px; }
+  .cabecera > div { padding: 24px 34px; font-size: .98rem; }
+  .cabecera h1, .ficha h1 { font-size: clamp(2rem, 3.6vw, 2.7rem); }
+  .ficha { gap: 36px; }
+  .ficha dl > div { grid-template-columns: 112px 1fr; gap: 16px; padding: 12px 0; }
+  .ficha dl > .precauciones { padding: 14px 16px; }
+  .cientifico { margin-bottom: 1em; font-size: 1.15rem; }
+  .lectura { max-width: 680px; font-size: 1rem; padding-block: 44px; }
+  .lectura h1 { font-size: clamp(2rem, 3.6vw, 2.7rem); }
+  .lectura h2, .lectura h3 { font-size: 1.45rem; }
+}
+@media (max-width: 760px) {
+  :root { --columna: 480px; --costado: clamp(12px, (100vw - 296px) / 2, 12vw); }
+  .rejilla { width: 100%; max-width: none; }
+  .lamina { flex-basis: 96%; }
+  .lamina img { aspect-ratio: 5 / 4; }
+  .lamina > div { padding: 12px 14px; font-size: .86rem; }
+  main > section:not(.portada) .lamina h2 { font-size: 1.35rem; }
+  .mandos p { font-size: .85rem; }
+  .mandos button { width: 40px; height: 40px; }
+  .tienda { padding: 32px 14px; font-size: .9rem; }
+  main > section.tienda .estante h3 { font-size: 1.3rem; }
+  .aviso { padding: 9px 12px; }
+  .producto .boton, main > section.tienda .boton { padding: .65em .8em; font-size: .82rem; }
+  .valor { padding: 32px 22px 36px; }
+  .valor ul { margin-top: 28px; font-size: 1.05rem; }
+  .valor li { margin-bottom: 1.3em; }
+  .creadora > img { height: 240px; }
+  .creadora > div { padding: 26px 18px 28px; font-size: .88rem; line-height: 1.55; }
+  .creadora h3 { font-size: 1.05rem; }
+  .redes a { width: 44px; height: 44px; }
+  main > .resenas { padding: 32px 16px; font-size: .9rem; }
+  .resenas ul { margin-block: 20px; }
+  .resenas li { padding: 16px; }
+  .resenas .estrellas-resena { font-size: 1.05rem; }
+  main > section.resenas .con-google { padding-inline: 13px; gap: 8px; font-size: .86rem; }
+  .cabecera > div { padding: 20px 18px; font-size: .92rem; }
+  .cabecera h1, .ficha h1, .lectura h1 { font-size: 1.9rem; }
+  .ficha { font-size: .92rem; }
+  .cientifico { font-size: 1.15rem; margin-bottom: 1em; }
+  .lectura { padding-inline: var(--costado); font-size: .98rem; }
+  .lectura.volver { padding-inline: 0; }
+  .migas { font-size: .86rem; }
+}
+main > .lectura.volver { max-width: none; padding-inline: 0; }
+@media (max-width: 480px) { main > section.resenas .con-google { white-space: normal; line-height: 1.25; text-align: left; } }
