@@ -2,8 +2,6 @@
   "activo": true,
   "titulo": "Consulta onírica",
   "saludo": "Elige tu pregunta y te cuento. Aquí no interpretamos sueños.\n\nSoy un asistente automático con respuestas ya escritas.",
-  "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud.",
-  "boton_whatsapp": "Hablar con Pía por WhatsApp",
   "preguntas": [
     {
       "pregunta": "¿Cómo puedo adquirir un producto?",
@@ -12,45 +10,20 @@
       "enlace": "/#tienda"
     },
     {
-      "pregunta": "¿Hacen envíos?",
-      "respuesta": "Los envíos, plazos y costos dependen de dónde estés. Cuéntale a Pía tu comuna o ciudad por WhatsApp y te confirma.",
-      "texto_enlace": "",
-      "enlace": ""
+      "pregunta": "¿Hacen envíos nacionales?",
+      "respuesta": "Sí, hago envíos nacionales, por Correos de Chile, Chilexpress o Bluexpress, lo que más te acomode. Debes comunicarte conmigo y darme todos los detalles requeridos para el despacho. Los envíos, plazos y costos dependen de dónde estés y de la empresa de encomiendas."
     },
     {
-      "pregunta": "¿Qué son las plantas onirógenas?",
-      "respuesta": "Son plantas que distintas culturas han relacionado con los sueños. En la web hay fichas con su origen, su historia y sus precauciones.\n\nSe trata de usos tradicionales: el efecto puede variar mucho entre personas y no está garantizado.",
+      "pregunta": "¿Haces envíos internacionales?",
+      "respuesta": "Sí, hago envíos internacionales. Debes comunicarte conmigo y darme todos los detalles requeridos para el despacho. Los envíos, plazos y costos dependen de dónde estés y de la empresa de encomiendas.",
       "texto_enlace": "Ver las fichas de plantas",
       "enlace": "/tema?t=plantas-onirogenas"
     },
     {
-      "pregunta": "¿Hay estudios sobre estas plantas?",
-      "respuesta": "Sí, sobre algunas. El zacatechichi es de las más conocidas: un estudio de 1986 observó que sus extractos aumentaban el sueño ligero y los despertares durante siestas controladas.\n\nDe la artemisa y la milenrama hay revisiones que reúnen su historia, su composición y sus usos tradicionales.\n\nLa investigación en personas todavía es limitada. Que una planta esté estudiada no significa que su efecto esté comprobado ni que sea segura para todos.",
-      "texto_enlace": "",
-      "enlace": "",
-      "fuentes": [
-        { "texto": "Zacatechichi: Journal of Ethnopharmacology, 1986", "enlace": "https://pubmed.ncbi.nlm.nih.gov/3821139/" },
-        { "texto": "Artemisa: revisión en Molecules, 2020", "enlace": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7583039/" },
-        { "texto": "Milenrama y su género: Journal of Ethnopharmacology, 2017", "enlace": "https://pubmed.ncbi.nlm.nih.gov/28179115/" }
-      ]
-    },
-    {
-      "pregunta": "¿Todas las personas soñamos?",
-      "respuesta": "Casi todas, aunque muchas veces no lo recordemos. Los sueños más vívidos suelen aparecer en la fase REM, que se alarga hacia el final de la noche.\n\nPor eso es más fácil recordar lo que soñaste justo antes de despertar.",
-      "texto_enlace": "",
-      "enlace": ""
-    },
-    {
-      "pregunta": "¿Qué es un sueño lúcido?",
-      "respuesta": "Es un sueño en el que te das cuenta de que estás soñando. Algunas personas incluso logran decidir qué hacer dentro de él.\n\nPuede ocurrir de forma espontánea, y llevar un diario de sueños ayuda a reconocer las señales que se repiten.",
-      "texto_enlace": "Explorar los temas",
-      "enlace": "/#temas"
-    },
-    {
-      "pregunta": "¿Cómo recuerdo mejor mis sueños?",
-      "respuesta": "Puedes partir con hábitos simples:\n\n• Deja una libreta y un lápiz junto a la cama.\n• Al despertar, quédate un momento sin moverte y repasa lo que soñaste.\n• Anota lo que aparezca, aunque sea una imagen o una emoción.\n• Intenta dormir suficiente y con horarios parecidos.",
-      "texto_enlace": "",
-      "enlace": ""
+      "pregunta": "¿Ofreces asesorías oníricas?",
+      "respuesta": "Aún no tengo un plan diseñado, pero es algo que espero poder ofrecer desde este año gregoriano 2027."
     }
-  ]
+  ],
+  "boton_whatsapp": "Hablar con Pía por WhatsApp",
+  "aviso": "Respuestas informativas. No reemplazan la orientación de un profesional de la salud."
 }
