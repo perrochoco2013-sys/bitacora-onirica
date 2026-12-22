@@ -23,8 +23,8 @@ const INTERFAZ = { en: {
   'Entrar sin música': 'Enter without music', 'Los productos son de ejemplo.': 'Products shown are samples.', 'Falta agregar el número de WhatsApp en el panel.': 'The WhatsApp number is missing.', 'Prototipo:': 'Prototype:',
   'Agotado por ahora': 'Sold out for now', 'Pedir por WhatsApp': 'Order on WhatsApp',
   'Origen': 'Origin', 'Otros nombres': 'Other names', 'Otros datos': 'Other facts', 'Parte empleada': 'Part used', 'Polaridad': 'Polarity', 'Propiedades': 'Properties', 'Formatos': 'Formats', 'Uso onírico': 'Dream use', 'Precauciones': 'Precautions',
-  'Fichas de plantas': 'Plant profiles', 'En preparación': 'In progress', 'Esta ficha está en preparación.': 'This profile is in progress.', '← Ver todas las plantas': '← See all plants',
-  'No encontramos esta página': 'We could not find this page', 'Ver todos los temas': 'See all topics', '← Ver todos los temas': '← See all topics', 'Estás en': 'You are here', 'En este escrito': 'In this article',
+  'Fichas de plantas': 'Plant profiles', 'Biotipo': 'Plant type', 'Hierba.': 'Herb.', 'Ver foto en grande': 'View larger photo', 'Foto anterior': 'Previous photo', 'Foto siguiente': 'Next photo', 'En preparación': 'In progress', 'Esta ficha está en preparación.': 'This profile is in progress.', '← Ver todas las plantas': '← See all plants',
+  'No encontramos esta página': 'We could not find this page', 'Ver todos los temas': 'See all topics', '← Ver todos los temas': '← See all topics', 'Estás en': 'You are here', 'En este escrito': 'In this article', 'Divisiones de sueños': 'Types of dreams', '← Ver todas las divisiones': '← See all types of dreams', 'Muy pronto habrá sueños en esta división.': 'Dreams of this type are coming soon.',
   'Próximamente': 'Coming soon', 'Muy pronto habrá escritos sobre este tema.': 'Articles on this topic are coming soon.',
   'Preguntas frecuentes': 'Frequently asked questions', 'Cerrar': 'Close', 'Elige una pregunta': 'Pick a question', 'Hacer otra pregunta': 'Ask another question', 'Hablar por WhatsApp': 'Chat on WhatsApp', 'Fuentes:': 'Sources:',
   'Dejar mi reseña en Google': 'Leave a review on Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'No reviews yet. Yours could be the first!', 'Reseña de Google': 'Google review', 'Ver todas las reseñas en Google': 'See all reviews on Google', 'de 5 estrellas': 'out of 5 stars',
@@ -38,8 +38,8 @@ const INTERFAZ = { en: {
   'Entrar sin música': 'Entrar sem música', 'Los productos son de ejemplo.': 'Os produtos são exemplos.', 'Falta agregar el número de WhatsApp en el panel.': 'Falta o número de WhatsApp.', 'Prototipo:': 'Protótipo:',
   'Agotado por ahora': 'Esgotado no momento', 'Pedir por WhatsApp': 'Pedir pelo WhatsApp',
   'Origen': 'Origem', 'Otros nombres': 'Outros nomes', 'Otros datos': 'Outros dados', 'Parte empleada': 'Parte utilizada', 'Polaridad': 'Polaridade', 'Propiedades': 'Propriedades', 'Formatos': 'Formatos', 'Uso onírico': 'Uso onírico', 'Precauciones': 'Precauções',
-  'Fichas de plantas': 'Fichas de plantas', 'En preparación': 'Em preparação', 'Esta ficha está en preparación.': 'Esta ficha está em preparação.', '← Ver todas las plantas': '← Ver todas as plantas',
-  'No encontramos esta página': 'Não encontramos esta página', 'Ver todos los temas': 'Ver todos os temas', '← Ver todos los temas': '← Ver todos os temas', 'Estás en': 'Você está em', 'En este escrito': 'Neste texto',
+  'Fichas de plantas': 'Fichas de plantas', 'Biotipo': 'Biótipo', 'Hierba.': 'Erva.', 'Ver foto en grande': 'Ver foto ampliada', 'Foto anterior': 'Foto anterior', 'Foto siguiente': 'Próxima foto', 'En preparación': 'Em preparação', 'Esta ficha está en preparación.': 'Esta ficha está em preparação.', '← Ver todas las plantas': '← Ver todas as plantas',
+  'No encontramos esta página': 'Não encontramos esta página', 'Ver todos los temas': 'Ver todos os temas', '← Ver todos los temas': '← Ver todos os temas', 'Estás en': 'Você está em', 'En este escrito': 'Neste texto', 'Divisiones de sueños': 'Tipos de sonhos', '← Ver todas las divisiones': '← Ver todos os tipos de sonhos', 'Muy pronto habrá sueños en esta división.': 'Muito em breve haverá sonhos deste tipo.',
   'Próximamente': 'Em breve', 'Muy pronto habrá escritos sobre este tema.': 'Muito em breve haverá textos sobre este tema.',
   'Preguntas frecuentes': 'Perguntas frequentes', 'Cerrar': 'Fechar', 'Elige una pregunta': 'Escolha uma pergunta', 'Hacer otra pregunta': 'Fazer outra pergunta', 'Hablar por WhatsApp': 'Falar pelo WhatsApp', 'Fuentes:': 'Fontes:',
   'Dejar mi reseña en Google': 'Deixar minha avaliação no Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'Ainda não há avaliações. A sua pode ser a primeira!', 'Reseña de Google': 'Avaliação do Google', 'Ver todas las reseñas en Google': 'Ver todas as avaliações no Google', 'de 5 estrellas': 'de 5 estrelas',
@@ -261,7 +261,7 @@ function resenas(r) {
 }
 
 // ---------- Fichas de plantas ----------
-const FILAS = [['origen', 'Origen'], ['otros_nombres', 'Otros nombres'], ['otros_datos', 'Otros datos'], ['parte_empleada', 'Parte empleada'], ['polaridad', 'Polaridad'], ['propiedades', 'Propiedades'], ['formatos', 'Formatos'], ['uso_onirico', 'Uso onírico'], ['precauciones', 'Precauciones']];
+const FILAS = [['biotipo', 'Biotipo'], ['origen', 'Origen'], ['otros_nombres', 'Otros nombres'], ['otros_datos', 'Otros datos'], ['parte_empleada', 'Parte empleada'], ['polaridad', 'Polaridad'], ['propiedades', 'Propiedades'], ['formatos', 'Formatos'], ['uso_onirico', 'Uso onírico'], ['precauciones', 'Precauciones']];
 const HOJA = '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M60 140V52M60 52c-18-10-18-30 0-42 18 12 18 32 0 42zM60 86c-10-20-26-24-42-20 4 18 20 28 42 20zM60 86c10-20 26-24 42-20-4 18-20 28-42 20zM60 118c-8-14-20-18-32-16 4 14 16 22 32 16zM60 118c8-14 20-18 32-16-4 14-16 22-32 16z"/></svg>';
 const fotoPlanta = p => { const f = lista(p.fotos).filter(Boolean); return f.length ? `<img src="${enlace(f[0])}" alt="">` : `<div class="muestra">${HOJA}</div>`; };
 function rejillaPlantas(plantas, base) {
@@ -270,10 +270,28 @@ function rejillaPlantas(plantas, base) {
 function fichaPlanta(p, nota) {
   const lineas = t => String(t ?? '').split('\n').map(x => x.trim()).filter(Boolean);
   const valor = t => { const l = lineas(t); return l.length > 1 ? `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(l[0]); };
-  const extra = lista(p.fotos).filter(Boolean).slice(1);
-  return `<article class="ficha"><div class="fotos">${fotoPlanta(p)}${extra.length ? `<div class="mas">${extra.map(f => `<img src="${enlace(f)}" alt="">`).join('')}</div>` : ''}</div>
+  const fotos = lista(p.fotos).filter(Boolean), extra = fotos.slice(1);
+  const ampliar = n => `<button type="button" data-foto="${n}" aria-label="${tr('Ver foto en grande')} ${n + 1}"><img src="${enlace(fotos[n])}" alt=""></button>`;
+  return `<article class="ficha"><div class="fotos">${fotos.length ? ampliar(0) : fotoPlanta(p)}${extra.length ? `<div class="mas">${extra.map((f, n) => ampliar(n + 1)).join('')}</div>` : ''}</div>
     <div><h1>${esc(p.nombre)}</h1><p class="cientifico">${esc(p.nombre_cientifico)}</p>${p.en_preparacion ? `<p class="aviso">${tr('Esta ficha está en preparación.')}</p>` : ''}
     <dl>${FILAS.filter(([k]) => lineas(p[k]).length).map(([k, t]) => `<div class="${k}"><dt>${tr(t)}</dt><dd>${valor(p[k])}</dd></div>`).join('')}</dl>${nota ? `<p class="nota">${esc(nota)}</p>` : ''}</div></article>`;
+}
+
+// Visor: al tocar una foto de la ficha se abre en grande, con flechas para pasar a las demás
+function visor(caja, fotos, nombre) {
+  const d = document.createElement('dialog');
+  let n = 0;
+  d.className = 'visor';
+  d.setAttribute('aria-label', nombre);
+  d.innerHTML = `<img alt=""><button class="cerrar" type="button" aria-label="${tr('Cerrar')}">✕</button>${fotos.length > 1 ? `<div><button type="button" data-paso="-1" aria-label="${tr('Foto anterior')}">←</button><span aria-live="polite"></span><button type="button" data-paso="1" aria-label="${tr('Foto siguiente')}">→</button></div>` : ''}`;
+  document.body.append(d);
+  const ver = k => { n = (k + fotos.length) % fotos.length; const i = $('img', d); i.src = enlace(fotos[n]); i.alt = `${nombre} ${n + 1}`; if (fotos.length > 1) $('span', d).textContent = `${n + 1} / ${fotos.length}`; };
+  caja.querySelectorAll('[data-foto]').forEach(b => { b.onclick = () => { ver(+b.dataset.foto); d.showModal(); }; });
+  d.onclick = e => { const b = e.target.closest('[data-paso]'); if (b) ver(n + +b.dataset.paso); else if (e.target.tagName !== 'IMG' && e.target.tagName !== 'SPAN') d.close(); };
+  d.onkeydown = e => { if (fotos.length > 1 && /^Arrow(Left|Right)$/.test(e.key)) ver(n + (e.key === 'ArrowRight' ? 1 : -1)); };
+  let x0 = null;
+  d.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  d.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (fotos.length > 1 && Math.abs(dx) > 50) ver(n + (dx < 0 ? 1 : -1)); });
 }
 
 // ---------- Páginas de temas y escritos ----------
@@ -292,21 +310,29 @@ function paraBuscadores(ruta, descripcion) {
   if (d) $('meta[name=description]').content = d.length > 155 ? `${d.slice(0, 154).replace(/\s\S*$/, '')}…` : d;
 }
 
-function tema(a, t, f) {
+// «Mis sueños» y «Sueños ajenos» comparten las mismas divisiones (contenido/suenos.json); cada una guarda sus sueños por separado
+const CLASES = { 'mis-suenos': 'propios', 'suenos-ajenos': 'ajenos' };
+function rejillaDivisiones(divisiones, raiz) {
+  return `<section class="temas" aria-label="${tr('Divisiones de sueños')}"><div class="rejilla">${divisiones.map(k => `<a class="tarjeta" href="${raiz}&d=${k.ruta}"><div class="foto">${k.imagen ? `<img src="${enlace(k.imagen)}" alt="" loading="lazy">` : ''}</div><div><h3${/\S{14}/.test(k.nombre || k.titulo) ? ' class="larga"' : ''}>${esc(k.nombre || k.titulo)}</h3><p>${esc(k.descripcion)}</p></div></a>`).join('')}</div></section>`;
+}
+
+function tema(a, t, f, s) {
   const q = new URLSearchParams(location.search), x = lista(t.temas).find(k => k.direccion === q.get('t')), caja = $('#contenido');
   if (!x) { paraBuscadores(); caja.innerHTML = `<div class="lectura"><h1>${tr('No encontramos esta página')}</h1><p><a href="/#temas">${tr('Ver todos los temas')}</a></p></div>`; return; }
-  const escritos = lista(x.escritos).filter(e => e.publicado), base = `/tema?t=${encodeURIComponent(x.direccion)}`;
+  const raiz = `/tema?t=${encodeURIComponent(x.direccion)}`, clase = CLASES[x.direccion];
+  const divisiones = clase ? lista(s.divisiones).filter(k => k.publicada !== false && k.titulo) : [], division = q.has('d') && divisiones.find(k => k.ruta === q.get('d'));
+  const escritos = lista(division ? division[clase] : x.escritos).filter(e => e.publicado), base = division ? `${raiz}&d=${division.ruta}` : raiz;
   const e = q.has('e') && escritos.find(k => k.ruta === q.get('e'));
   const plantas = x.fichas_de_plantas ? lista(f.plantas).filter(p => p.publicado) : [], planta = q.has('p') && plantas.find(p => p.ruta === q.get('p'));
-  const hoja = e ? e.titulo : planta ? planta.nombre : '';
+  const hoja = e ? e.titulo : planta ? planta.nombre : division ? division.titulo : '';
   document.title = `${hoja || x.titulo} · ${a.nombre}`;
-  const perdida = (q.has('e') && !e) || (q.has('p') && !planta);
-  if (perdida || (!escritos.length && !plantas.length)) paraBuscadores();
+  const perdida = (q.has('e') && !e) || (q.has('p') && !planta) || (q.has('d') && !division);
+  if (perdida || (!escritos.length && !plantas.length && (division || !divisiones.length))) paraBuscadores();
   else if (e) paraBuscadores(`${base}&e=${e.ruta}`, e.texto);
   else if (planta) paraBuscadores(`${base}&p=${planta.ruta}`, `${planta.nombre}${planta.nombre_cientifico ? ` (${planta.nombre_cientifico})` : ''}: ${tr('origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.')}`);
-  else paraBuscadores(base, x.descripcion);
+  else paraBuscadores(base, division ? `${division.titulo}: ${division.descripcion}` : s[`texto_${clase}`] || x.descripcion);
   const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} ${idioma === 'en' ? '' : 'de '}${String(f).slice(0, 4)}</p>` : '';
-  const migas = `<nav class="migas" aria-label="${tr('Estás en')}"><ol><li><a href="/">${tr('Inicio')}</a></li><li><a href="/#temas">${tr('Temas')}</a></li>${hoja ? `<li><a href="${base}">${esc(x.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
+  const migas = `<nav class="migas" aria-label="${tr('Estás en')}"><ol><li><a href="/">${tr('Inicio')}</a></li><li><a href="/#temas">${tr('Temas')}</a></li>${hoja ? `<li><a href="${raiz}">${esc(x.titulo)}</a></li>` : ''}${e && division ? `<li><a href="${base}">${esc(division.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
   if (e) {
     caja.innerHTML = `${migas}<article class="lectura"><h1>${esc(e.titulo)}</h1>${dia(e.fecha)}${e.imagen ? `<img src="${enlace(e.imagen)}" alt="">` : ''}<div class="indice" hidden></div><div class="cuerpo">${limpio(e.texto)}</div></article>`;
     // Índice automático cuando el escrito tiene varios subtítulos
@@ -319,10 +345,11 @@ function tema(a, t, f) {
     }
     return;
   }
-  if (planta) { caja.innerHTML = `${migas}${fichaPlanta(planta, f.nota)}<div class="lectura volver"><p><a href="${base}">${tr('← Ver todas las plantas')}</a></p></div>`; return; }
+  if (planta) { caja.innerHTML = `${migas}${fichaPlanta(planta, f.nota)}<div class="lectura volver"><p><a href="${base}">${tr('← Ver todas las plantas')}</a></p></div>`; visor(caja, lista(planta.fotos).filter(Boolean), planta.nombre); return; }
+  const portada = division || { titulo: x.titulo, imagen: x.imagen, descripcion: (clase && s[`texto_${clase}`]) || x.descripcion }, conRejilla = plantas.length || (divisiones.length && !division);
   escritos.sort((m, n) => String(n.fecha || '').localeCompare(String(m.fecha || '')));
-  caja.innerHTML = `${migas}<section class="cabecera"><img src="${enlace(x.imagen)}" alt=""><div><h1>${esc(x.titulo)}</h1><p>${esc(x.descripcion)}</p></div></section>
-  ${plantas.length ? rejillaPlantas(plantas, base) : ''}<div class="lectura ${plantas.length ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${k.ruta}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : plantas.length ? '' : `<h2>${tr('Próximamente')}</h2><p>${tr('Muy pronto habrá escritos sobre este tema.')}</p>`}<p><a href="/#temas">${tr('← Ver todos los temas')}</a></p></div>`;
+  caja.innerHTML = `${migas}<section class="cabecera"><img src="${enlace(portada.imagen || x.imagen)}" alt=""><div><h1>${esc(portada.titulo)}</h1><p>${esc(portada.descripcion)}</p></div></section>
+  ${plantas.length ? rejillaPlantas(plantas, base) : ''}${divisiones.length && !division ? rejillaDivisiones(divisiones, raiz) : ''}<div class="lectura ${conRejilla ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${k.ruta}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : conRejilla ? '' : `<h2>${tr('Próximamente')}</h2><p>${tr(division ? 'Muy pronto habrá sueños en esta división.' : 'Muy pronto habrá escritos sobre este tema.')}</p>`}<p>${division ? `<a href="${raiz}">${tr('← Ver todas las divisiones')}</a>` : `<a href="/#temas">${tr('← Ver todos los temas')}</a>`}</p></div>`;
 }
 
 // ---------- Chat de preguntas frecuentes: las respuestas se escriben en el panel, no usa inteligencia artificial ----------
@@ -366,9 +393,10 @@ function chat(a, c) {
 (async () => {
   try {
     const datos = Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
-    const [en, pt, r0] = await Promise.all(['ingles', 'portugues', 'resenas'].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
+    const [en, pt, r0, s0] = await Promise.all(['ingles', 'portugues', 'resenas', 'suenos'].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
     // Las direcciones se arman siempre con el título en español, para que un enlace sirva en todos los idiomas
     lista(crudos[2].temas).forEach(x => lista(x.escritos).forEach(e => { e.ruta = slug(e.titulo); }));
+    lista(s0.divisiones).forEach(k => { k.ruta = slug(k.titulo); [...lista(k.propios), ...lista(k.ajenos)].forEach(e => { e.ruta = slug(e.titulo); }); });
     lista(crudos[4].plantas).forEach(p => { p.ruta = slug(p.nombre); });
     const traducciones = { en, pt }, idiomas = ['es', ...Object.keys(traducciones).filter(k => traducciones[k].activo)], elegido = idiomaElegido();
     disponibles = idiomas;
@@ -382,7 +410,7 @@ function chat(a, c) {
     }
     const [a, i, t, g, f] = crudos.map(traducir), r = traducir(r0);
     marco(a, i, lista(t.temas), g, r, idiomas);
-    if (document.body.dataset.pagina === 'tema') tema(a, t, f); else inicio(a, i, t, g, r);
+    if (document.body.dataset.pagina === 'tema') tema(a, t, f, traducir(s0)); else inicio(a, i, t, g, r);
     cargar('chat').then(c => chat(a, traducir(c))).catch(() => {}); // si falta el archivo, la página sigue igual
     if (location.hash.length > 1) {
       await Promise.allSettled([...document.images].map(f => f.decode()));
