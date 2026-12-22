@@ -51,7 +51,17 @@ let dic = null, idioma = 'es', disponibles = ['es'];
 const clave = t => t.replace(/\r/g, '').trim();
 // Si el texto completo no está traducido, se traduce línea por línea: así un cambio en una línea no deja todo en español
 const tr = t => dic && typeof t === 'string' ? dic.get(clave(t)) ?? (t.includes('\n') ? t.split('\n').map(l => dic.get(clave(l)) ?? l).join('\n') : t) : t;
-const traducir = x => typeof x === 'string' ? tr(x) : Array.isArray(x) ? x.map(traducir) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ['ruta', 'direccion', 'enlace'].includes(k) ? v : traducir(v)])) : x;
+// Cada texto puede llevar su traducción al lado, en los grupos «ingles» y «portugues» del mismo elemento. Si está vacía, se busca en la lista general
+const GRUPOS = { en: 'ingles', pt: 'portugues' };
+const conTexto = v => typeof v === 'string' && v.replace(/<[^>]*>|&nbsp;/g, '').trim() !== '';
+function traducir(x) {
+  if (typeof x === 'string') return tr(x);
+  if (Array.isArray(x)) return x.map(traducir);
+  if (!x || typeof x !== 'object') return x;
+  const propias = x[GRUPOS[idioma]] || {};
+  const una = (v, t) => conTexto(t) ? t : Array.isArray(v) && Array.isArray(t) ? v.map((y, n) => una(y, t[n])) : traducir(v);
+  return Object.fromEntries(Object.entries(x).filter(([k]) => !Object.values(GRUPOS).includes(k)).map(([k, v]) => [k, ['ruta', 'direccion', 'enlace'].includes(k) ? v : una(v, propias[k])]));
+}
 const idiomaElegido = () => {
   const pedido = new URLSearchParams(location.search).get('lang'), q = pedido && (Object.keys(IDIOMAS).find(k => k === pedido.slice(0, 2).toLowerCase()) || 'es');
   try { if (q) localStorage.setItem('idioma', q); return q || localStorage.getItem('idioma') || 'es'; } catch { return q || 'es'; }
