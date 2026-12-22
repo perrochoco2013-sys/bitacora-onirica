@@ -6,7 +6,7 @@ Conviene crear las cuentas a nombre de Pía, con su correo, para que la página 
 
 1. **GitHub** (github.com): crear una cuenta y un repositorio **público** llamado `bitacora-onirica`. Público significa que cualquiera puede ver los archivos del proyecto, incluidos los borradores. No hay que escribir ahí nombres ni datos de clientes.
 2. En el repositorio: *Add file → Upload files*. Arrastrar todo lo que hay en esta carpeta, incluido `.pages.yml` (la carpeta `.claude` no hace falta). Presionar *Commit changes*.
-3. **Vercel** (vercel.com): entrar con esa cuenta de GitHub, *Add New → Project*, importar el repositorio y presionar *Deploy* sin cambiar opciones. Vercel entrega la dirección de la web.
+3. **Cloudflare Pages** (dash.cloudflare.com, cuenta de Pía): el proyecto `bitacora-onirica` está conectado a este repositorio y publica solo cada cambio en www.bitacoraonirica.com. No usa comando de compilación. El dominio y el contador de visitas están en la misma cuenta.
 4. **Panel** (app.pagescms.org): entrar con GitHub, instalar la aplicación en el repositorio y abrirlo.
 5. Hacer un cambio de prueba en el panel, guardar y comprobar que aparece en la web.
 
@@ -31,8 +31,6 @@ La guía breve para Pía está en la propia web, en el enlace **Panel** del pie 
 
 ## Antes de abrirla al público
 
-- Quitar de `vercel.json` la línea que dice `noindex`. Mientras esté, Google no muestra la página.
 - Reemplazar los productos de ejemplo y apagar *Mostrar aviso de productos de ejemplo*.
 - Revisar qué permisos sanitarios piden los extractos según su uso (cosmético, alimento o medicinal) antes de venderlos, y no prometer efectos de salud sin respaldo.
 - Cambiar la foto de la habitación del carrusel: en el Canva es una captura de una publicación de Instagram de otra cuenta (mindvrchives), así que hace falta su permiso o usar otra foto.
-- Revisar en Vercel si el plan gratuito permite el uso que tendrá la página, ya que se venderán productos.
