@@ -52,6 +52,7 @@
     {
       "nombre": "Copa",
       "nombre_cientifico": "Artemisia copa",
+      "biotipo": "Arbusto.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
@@ -63,15 +64,18 @@
       "origen": "Altiplano de Chile (entre Arica y Parinacota, Tarapacá, Antofagasta y Atacama, con menciones puntuales en Valparaíso), zonas andinas del noroeste de Argentina. Crece entre los 3.000 y 4.700 m. s. n. m.",
       "otros_nombres": "Copa-copa, kopa, copa tola.",
       "ingles": {
+        "biotipo": "Shrub.",
         "origen": "Chilean Altiplano (across Arica y Parinacota, Tarapacá, Antofagasta and Atacama, with occasional records in Valparaíso) and Andean areas of north-western Argentina. It grows between 3,000 and 4,700 m above sea level."
       },
       "portugues": {
+        "biotipo": "Arbusto.",
         "origen": "Altiplano do Chile (entre Arica y Parinacota, Tarapacá, Antofagasta e Atacama, com menções pontuais em Valparaíso) e zonas andinas do noroeste da Argentina. Cresce entre 3.000 e 4.700 m acima do nível do mar."
       }
     },
     {
       "nombre": "Artemisa",
       "nombre_cientifico": "Artemisia vulgaris",
+      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
@@ -85,6 +89,7 @@
       "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas.",
       "ingles": {
         "nombre": "Mugwort",
+        "biotipo": "Herb.",
         "otros_nombres": "Artemisia. In Spanish: artemisa, altamisa.",
         "parte_empleada": "Leaves and flowers.",
         "polaridad": "Feminine.",
@@ -92,6 +97,7 @@
       },
       "portugues": {
         "nombre": "Artemísia",
+        "biotipo": "Erva.",
         "otros_nombres": "Em espanhol: artemisa, altamisa. Em inglês: mugwort.",
         "parte_empleada": "Folhas e flores.",
         "polaridad": "Feminina.",
@@ -101,6 +107,7 @@
     {
       "nombre": "Hipérico",
       "nombre_cientifico": "Hypericum perforatum",
+      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
@@ -116,6 +123,7 @@
       "precauciones": "Fototóxica si se usa en exceso.",
       "ingles": {
         "nombre": "St. John's wort",
+        "biotipo": "Herb.",
         "otros_nombres": "St. John's wort, “crazy herb”.",
         "parte_empleada": "Post-anthesis flowers. If gathered during anthesis, it is said to cause nervous excitement instead of relaxation; hence the name “crazy herb”, after the agitation it causes in animals that eat it in full bloom.",
         "polaridad": "Masculine and feminine.",
@@ -124,6 +132,7 @@
       },
       "portugues": {
         "nombre": "Hipérico",
+        "biotipo": "Erva.",
         "otros_nombres": "Erva-de-são-joão, “erva louca”.",
         "parte_empleada": "Flores na fase de pós-antese. Diz-se que, se colhidas durante a antese, provocam excitação nervosa em vez de relaxamento; daí o nome “erva louca”, pela agitação que causa nos animais que a consomem em plena floração.",
         "polaridad": "Masculina e feminina.",
@@ -134,6 +143,7 @@
     {
       "nombre": "Mapacho",
       "nombre_cientifico": "Nicotiana rustica",
+      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": false,
       "fotos": [
@@ -153,6 +163,7 @@
       "precauciones": "Contiene entre 3 y 9 veces más nicotina que la N. tabacum, por lo cual debe consumirse muy diluida y en bajas cantidades. Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso.",
       "ingles": {
         "nombre": "Mapacho",
+        "biotipo": "Herb.",
         "origen": "South America.",
         "otros_nombres": "Picietl (Nahuatl), yetl or quauhyetl (Nahuatl), k'uts (Maya), uskut or a'xcu't (Totonac); wild tobacco.",
         "otros_datos": "Considered the foremost shamanic plant among South American peoples.\nRecreational or impulsive use is avoided.\nIt is approached with ceremonial respect, intention and restraint.\nUsed in Amazonian diets, deep traditional healing, purging and direct spiritual contact.",
@@ -165,6 +176,7 @@
       },
       "portugues": {
         "nombre": "Mapacho",
+        "biotipo": "Erva.",
         "origen": "América do Sul.",
         "otros_nombres": "Picietl (náuatle), yetl ou quauhyetl (náuatle), k'uts (maia), uskut ou a'xcu't (totonaca); tabaco silvestre.",
         "otros_datos": "É considerada a principal planta xamânica entre os povos sul-americanos.\nEvita-se o seu uso recreativo ou impulsivo.\nÉ abordada com respeito cerimonial, intenção e moderação.\nUsada em dietas amazônicas, curandeirismo profundo, purga e contato espiritual direto.",
@@ -179,6 +191,7 @@
     {
       "nombre": "Tabaco común",
       "nombre_cientifico": "Nicotiana x tabacum",
+      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": false,
       "fotos": [
@@ -198,6 +211,7 @@
       "precauciones": "Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso.",
       "ingles": {
         "nombre": "Common tobacco",
+        "biotipo": "Herb.",
         "origen": "South America (Bolivia, northern Argentina, southern Peru), a hybrid of N. sylvestris and a species close to N. tomentosiformis.",
         "otros_nombres": "Sayri (Quechua), petÿ (Guarani), petum or petume (Tupi), yetl or quauhyetl (Nahuatl), k'uts (Maya), uskut or a'xcu't (Totonac); cultivated tobacco.",
         "otros_datos": "Considered the foremost shamanic plant among South American peoples.\nRecreational or impulsive use is avoided.\nIt is approached with ceremonial respect, intention and restraint.\nUsed in offerings, prayers, gentle energy cleansing, smudging and everyday companionship.",
@@ -210,6 +224,7 @@
       },
       "portugues": {
         "nombre": "Tabaco comum",
+        "biotipo": "Erva.",
         "origen": "América do Sul (Bolívia, norte da Argentina, sul do Peru), híbrida de N. sylvestris e uma espécie próxima de N. tomentosiformis.",
         "otros_nombres": "Sayri (quíchua), petÿ (guarani), petum ou petume (tupi), yetl ou quauhyetl (náuatle), k'uts (maia), uskut ou a'xcu't (totonaca); tabaco cultivado.",
         "otros_datos": "É considerada a principal planta xamânica entre os povos sul-americanos.\nEvita-se o seu uso recreativo ou impulsivo.\nÉ abordada com respeito cerimonial, intenção e moderação.\nUsada em oferendas, rezas, limpeza energética suave, defumações e acompanhamento cotidiano.",
@@ -224,6 +239,7 @@
     {
       "nombre": "Zacatechichi",
       "nombre_cientifico": "Calea zacatechichi",
+      "biotipo": "Arbusto.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
@@ -234,11 +250,13 @@
       "otros_nombres": "Hierba de los sueños.",
       "precauciones": "Posible nefrotoxicidad.",
       "ingles": {
+        "biotipo": "Shrub.",
         "origen": "Mexico, Costa Rica.",
         "otros_nombres": "Dream herb.",
         "precauciones": "Possible kidney toxicity."
       },
       "portugues": {
+        "biotipo": "Arbusto.",
         "origen": "México, Costa Rica.",
         "otros_nombres": "Erva dos sonhos.",
         "precauciones": "Possível nefrotoxicidade."
