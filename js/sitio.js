@@ -122,7 +122,7 @@ function marco(a, i, temas, g, r, idiomas) {
   if (marcada) marcada.parentNode.scrollLeft = marcada.offsetLeft - (marcada.parentNode.clientWidth - marcada.offsetWidth) / 2;
   document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.desplegable a')) menu.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
-  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="${tr('Redes')}">${a.instagram ? `<a href="${enlace(a.instagram)}">${ICONOS.instagram}Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">${ICONOS.youtube}YouTube</a>` : ''}<a href="/panel">${tr('Panel')}</a></nav>`;
+  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="${tr('Redes')}">${a.instagram ? `<a href="${enlace(a.instagram)}">${ICONOS.instagram}Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">${ICONOS.youtube}YouTube</a>` : ''}</nav>`;
 
   if (conMusica) {
     const boton = $('.sonido');
