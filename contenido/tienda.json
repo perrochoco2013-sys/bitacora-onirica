@@ -11,28 +11,35 @@
       "productos": [
         {
           "nombre": "Oleato de hipérico",
-          "descripcion": "Hypericum perforatum / 30 ml\nSolvente: aceite vegetal.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: cordillera de la Región del Maule.",
+          "descripcion": "Hypericum perforatum / 30 ml\nSolvente: aceite vegetal.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: Cordillera de los Andes, San Clemente, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/captura-de-pantalla-2026-12-18-200107.png",
           "disponible": true
         },
         {
           "nombre": "HAG de artemisa",
-          "descripcion": "Artemisia vulgaris / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Región del Maule.",
+          "descripcion": "Extracto hidroalcoglicerinado de Artemisia vulgaris / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Talca, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk.png",
           "disponible": true
         },
         {
           "nombre": "HAG de milenrama",
-          "descripcion": "Achillea millefolium / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Región del Maule.",
+          "descripcion": "Extracto hidroalcoglicerinado de Achillea millefolium / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica urbana, Talca, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-1.png",
-          "disponible": false
+          "disponible": true
+        },
+        {
+          "nombre": "TM de mapacho",
+          "descripcion": "Tintura madre de Nicotiana rustica / 30 ml\nSolventes: etanol.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: huerta doméstica en Cordillera de la Costa, Concepción, Región del Bío-Bio.",
+          "precio": "10.000 CLP",
+          "imagen": "/imagenes/bjhjhk-3.png",
+          "disponible": true
         },
         {
           "nombre": "HAG de tabaco",
-          "descripcion": "Nicotiana x tabacum / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: campo en precordillera de la Región del Maule.",
+          "descripcion": "Tintura madre de Nicotiana x tabacum / 30 ml\nSolventes: etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.\nCaducidad: 6 meses desde la elaboración.\nLugar de recolección: campo en precordillera de los Andes, San Clemente, Región del Maule.",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk-2.png",
           "disponible": false
