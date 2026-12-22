@@ -159,8 +159,54 @@ content:
           - { name: respuesta, label: Respuesta, type: text, required: true, description: 'No des dosis ni prometas efectos de salud. Deja una línea vacía para separar párrafos.' }
           - { name: texto_enlace, label: Texto del enlace (opcional), type: string }
           - { name: enlace, label: Enlace (opcional), type: string, description: 'Por ejemplo /#tienda o una dirección que empiece con https' }
+          - name: fuentes
+            label: Fuentes o estudios (opcional)
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{texto}' } }
+            fields:
+              - { name: texto, label: Nombre del estudio, type: string }
+              - { name: enlace, label: Enlace, type: string }
       - { name: boton_whatsapp, label: Texto del botón de WhatsApp, type: string }
       - { name: aviso, label: Aviso de salud al pie del chat, type: text }
+
+  - name: resenas
+    label: Reseñas
+    type: file
+    path: contenido/resenas.json
+    format: json
+    fields:
+      - { name: activa, label: Mostrar las reseñas en la web, type: boolean }
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: texto, label: Texto de invitación, type: text }
+      - { name: enlace_google, label: Enlace para dejar reseñas en Google (opcional), type: string, description: 'Lo entrega tu Perfil de Empresa en Google, en Pedir una reseña. Si está vacío, no aparece el botón.' }
+      - { name: enlace_perfil, label: Enlace a tu perfil en Google Maps (opcional), type: string }
+      - name: resenas
+        label: Reseñas que se leen en la web
+        type: object
+        description: 'Copia aquí solo reseñas reales y con permiso de quien las escribió. Evita las que digan que una planta cura algo.'
+        list: { collapsible: { collapsed: true, summary: '{index}. {nombre}' } }
+        fields:
+          - { name: nombre, label: Nombre de la persona, type: string, required: true }
+          - { name: texto, label: Reseña, type: text, required: true }
+          - { name: estrellas, label: Estrellas (1 a 5; vacío = no se muestran), type: number }
+          - { name: de_google, label: Viene de Google (muestra el logo de Google), type: boolean }
+          - { name: publicada, label: Publicada (apagado = escondida), type: boolean, default: true }
+
+  - name: ingles
+    label: Versión en inglés
+    type: file
+    path: contenido/ingles.json
+    format: json
+    fields:
+      - { name: activo, label: Ofrecer la página en inglés, type: boolean }
+      - name: textos
+        label: Traducciones
+        type: object
+        description: 'Si cambias un texto en español, cópialo igual aquí y escribe su traducción. Mientras no esté, en inglés se verá el texto en español.'
+        list: { collapsible: { collapsed: true, summary: '{index}. {es}' } }
+        fields:
+          - { name: es, label: Texto en español (idéntico al de la página), type: text, required: true }
+          - { name: en, label: Texto en inglés, type: text, required: true }
 
   - name: ajustes
     label: WhatsApp, redes, música y colores
