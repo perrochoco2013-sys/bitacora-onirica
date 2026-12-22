@@ -108,6 +108,14 @@
     { "es": "Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso.", "pt": "A nicotina pode causar intoxicação, tontura ou mal-estar intenso." },
     { "es": "México, Costa Rica.", "pt": "México, Costa Rica." },
     { "es": "Hierba de los sueños.", "pt": "Erva dos sonhos." },
-    { "es": "Posible nefrotoxicidad.", "pt": "Possível nefrotoxicidade." }
+    { "es": "Posible nefrotoxicidad.", "pt": "Possível nefrotoxicidade." },
+    { "es": "Oleato de hipérico", "pt": "Óleo macerado de hipérico" },
+    { "es": "Hidroalcoglicerinado de artemisa", "pt": "Extrato hidroalcoólico glicerinado de artemísia" },
+    { "es": "Hidroalcoglicerinado de milenrama", "pt": "Extrato hidroalcoólico glicerinado de mil-folhas" },
+    { "es": "Hidroalcoglicerinado de tabaco", "pt": "Extrato hidroalcoólico glicerinado de tabaco" },
+    { "es": "Extracto en aceite vegetal.", "pt": "Extrato em óleo vegetal." },
+    { "es": "Extracto en etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.", "pt": "Extrato em etanol, glicerina vegetal, água desmineralizada e conservantes alimentícios." },
+    { "es": "Extracto en etanol, glicerina vegetal y agua desmineralizada.", "pt": "Extrato em etanol, glicerina vegetal e água desmineralizada." },
+    { "es": "Caducidad: 6 meses desde la elaboración.", "pt": "Validade: 6 meses a partir da elaboração." }
   ]
 }

@@ -108,6 +108,14 @@
     { "es": "Dosis elevadas conllevan riesgo de intoxicación, mareos o malestar intenso.", "en": "Nicotine can cause poisoning, dizziness or severe discomfort." },
     { "es": "México, Costa Rica.", "en": "Mexico, Costa Rica." },
     { "es": "Hierba de los sueños.", "en": "Dream herb." },
-    { "es": "Posible nefrotoxicidad.", "en": "Possible kidney toxicity." }
+    { "es": "Posible nefrotoxicidad.", "en": "Possible kidney toxicity." },
+    { "es": "Oleato de hipérico", "en": "St. John's wort infused oil" },
+    { "es": "Hidroalcoglicerinado de artemisa", "en": "Mugwort hydroalcoholic glycerite" },
+    { "es": "Hidroalcoglicerinado de milenrama", "en": "Yarrow hydroalcoholic glycerite" },
+    { "es": "Hidroalcoglicerinado de tabaco", "en": "Tobacco hydroalcoholic glycerite" },
+    { "es": "Extracto en aceite vegetal.", "en": "Extract in vegetable oil." },
+    { "es": "Extracto en etanol, glicerina vegetal, agua desmineralizada, conservantes comestibles.", "en": "Extract in ethanol, vegetable glycerin, demineralized water and food-grade preservatives." },
+    { "es": "Extracto en etanol, glicerina vegetal y agua desmineralizada.", "en": "Extract in ethanol, vegetable glycerin and demineralized water." },
+    { "es": "Caducidad: 6 meses desde la elaboración.", "en": "Shelf life: 6 months from the date made." }
   ]
 }
