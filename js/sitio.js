@@ -49,7 +49,8 @@ const INTERFAZ = { en: {
 const IDIOMAS = { es: ['Español', 'Idioma: español'], en: ['English', 'Language: English'], pt: ['Português', 'Idioma: português'] };
 let dic = null, idioma = 'es', disponibles = ['es'];
 const clave = t => t.replace(/\r/g, '').trim();
-const tr = t => dic && typeof t === 'string' ? dic.get(clave(t)) ?? t : t;
+// Si el texto completo no está traducido, se traduce línea por línea: así un cambio en una línea no deja todo en español
+const tr = t => dic && typeof t === 'string' ? dic.get(clave(t)) ?? (t.includes('\n') ? t.split('\n').map(l => dic.get(clave(l)) ?? l).join('\n') : t) : t;
 const traducir = x => typeof x === 'string' ? tr(x) : Array.isArray(x) ? x.map(traducir) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ['ruta', 'direccion', 'enlace'].includes(k) ? v : traducir(v)])) : x;
 const idiomaElegido = () => {
   const pedido = new URLSearchParams(location.search).get('lang'), q = pedido && (Object.keys(IDIOMAS).find(k => k === pedido.slice(0, 2).toLowerCase()) || 'es');
