@@ -68,6 +68,46 @@ content:
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
 
+  - name: suenos
+    label: Sueños (propios y ajenos)
+    type: file
+    path: contenido/suenos.json
+    format: json
+    fields:
+      - { name: texto_propios, label: Texto al inicio de «Mis sueños», type: text }
+      - { name: texto_ajenos, label: Texto al inicio de «Sueños ajenos», type: text, description: 'Si está vacío, se muestra la descripción corta del tema.' }
+      - name: divisiones
+        label: Divisiones
+        type: object
+        description: 'Las divisiones son las mismas en «Mis sueños» y «Sueños ajenos». Abre una y agrega el sueño en la lista que corresponda.'
+        list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+        fields:
+          - { name: nombre, label: Nombre corto (en la tarjeta), type: string, required: true }
+          - { name: titulo, label: Título de la página, type: string, required: true }
+          - { name: descripcion, label: Descripción corta, type: text }
+          - { name: imagen, label: Foto, type: image }
+          - { name: publicada, label: Mostrar esta división, type: boolean, default: true }
+          - name: propios
+            label: Mis sueños de esta división
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+            fields:
+              - { name: titulo, label: Título del sueño, type: string, required: true }
+              - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
+              - { name: fecha, label: Fecha, type: date }
+              - { name: imagen, label: Foto (opcional), type: image }
+              - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+          - name: ajenos
+            label: Sueños ajenos de esta división
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+            fields:
+              - { name: titulo, label: Título del sueño, type: string, required: true }
+              - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
+              - { name: fecha, label: Fecha, type: date }
+              - { name: imagen, label: Foto (opcional), type: image }
+              - { name: texto, label: Texto, type: rich-text, options: { format: html } }
+
   - name: plantas
     label: Fichas de plantas
     type: file
@@ -85,6 +125,7 @@ content:
           - { name: publicado, label: Publicada (apagado = borrador), type: boolean }
           - { name: en_preparacion, label: Mostrar aviso de ficha en preparación, type: boolean }
           - { name: fotos, label: Fotos (la primera es la principal), type: image, list: true }
+          - { name: biotipo, label: 'Biotipo (hierba, arbusto, árbol...)', type: string }
           - { name: origen, label: Origen, type: text }
           - { name: otros_nombres, label: Otros nombres, type: text }
           - { name: otros_datos, label: Otros datos, type: text, description: 'En todos los campos, cada línea nueva se muestra como un punto. Los campos vacíos no aparecen.' }
