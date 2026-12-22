@@ -8,8 +8,8 @@
       "en_preparacion": false,
       "fotos": [
         "/imagenes/milenrama-1.jpg",
-        "/imagenes/milenrama-2.jpg",
         "/imagenes/milenrama-3.jpg",
+        "/imagenes/milenrama-2.jpg",
         "/imagenes/milenrama-4.jpg"
       ],
       "origen": "Europa, Asia occidental, Norteamérica.",
@@ -28,9 +28,9 @@
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
-        "/imagenes/artemisa-1.jpg",
-        "/imagenes/artemisa-2.jpg",
-        "/imagenes/artemisa-3.jpg"
+        "/imagenes/whatsapp-image-2024-03-16-at-9-34-37-pm.jpg",
+        "/imagenes/artem.jpg",
+        "/imagenes/artemisia-vulgaris.jpg"
       ],
       "otros_nombres": "Mugwort, artemisia, altamisa.",
       "parte_empleada": "Hojas y flores.",
@@ -43,9 +43,10 @@
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
+        "/imagenes/hierba-san-juan-hypericum-perforatum-flor-es-importante-planta-medicinal-332061-1074.jpg",
         "/imagenes/hiperico-1.jpg",
-        "/imagenes/hiperico-2.jpg",
-        "/imagenes/hiperico-3.jpg"
+        "/imagenes/hiperico-3.jpg",
+        "/imagenes/hiperico-2.jpg"
       ],
       "otros_nombres": "St. John’s wort, hierba de San Juan, hierba loca.",
       "parte_empleada": "Flores en etapa de posantesis. Si se recolecta durante la antesis, en vez de relajación, provocará excitación nerviosa; de ahí que también le llamen “hierba loca”, por la excitación que causa en los animales que la consumen en plena floración.",
@@ -81,6 +82,7 @@
       "en_preparacion": false,
       "fotos": [
         "/imagenes/tabaco-1.jpg",
+        "/imagenes/semillasntabacum.jpg",
         "/imagenes/tabaco-2.jpg",
         "/imagenes/tabaco-3.jpg"
       ],
