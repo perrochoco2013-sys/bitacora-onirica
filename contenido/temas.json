@@ -1,10 +1,52 @@
 {
   "temas": [
-    { "titulo": "Mis sueños", "direccion": "mis-suenos", "descripcion": "Mensajes personales, premoniciones, otras vidas, enseñanzas...", "imagen": "/imagenes/mis-suenos.jpg", "escritos": [] },
-    { "titulo": "Sueños ajenos", "direccion": "suenos-ajenos", "descripcion": "Premoniciones, otras vidas, espacios liminales, extraterrestres...", "imagen": "/imagenes/suenos-ajenos.jpg", "escritos": [] },
-    { "titulo": "Pon atención", "direccion": "pon-atencion", "descripcion": "Detalles repetitivos a los que conviene poner atención.", "imagen": "/imagenes/pon-atencion.jpg", "escritos": [] },
-    { "titulo": "Sueños en Abya Yala", "direccion": "suenos-en-abya-yala", "descripcion": "Cómo viven el mundo onírico distintas etnias de Abya Yala / América.", "imagen": "/imagenes/abya-yala.jpg", "escritos": [] },
-    { "titulo": "Sueños y chamanismo", "direccion": "suenos-y-chamanismo", "descripcion": "Cómo viven el mundo onírico chamanes de distintas etnias del mundo.", "imagen": "/imagenes/chamanismo.jpg", "escritos": [] },
-    { "titulo": "Plantas onirógenas", "direccion": "plantas-onirogenas", "descripcion": "Especies botánicas nativas y exóticas para despertar y potenciar tus sueños.", "imagen": "/imagenes/plantas.jpg", "en_barra": false, "fichas_de_plantas": true, "escritos": [] }
+    {
+      "titulo": "Mis sueños",
+      "direccion": "mis-suenos",
+      "descripcion": "Mensajes personales, premoniciones, otras vidas, enseñanzas...",
+      "imagen": "/imagenes/mis-suenos.jpg",
+      "en_barra": false,
+      "fichas_de_plantas": false
+    },
+    {
+      "titulo": "Sueños ajenos",
+      "direccion": "suenos-ajenos",
+      "descripcion": "Premoniciones, otras vidas, espacios liminales, extraterrestres...",
+      "imagen": "/imagenes/suenos-ajenos.jpg",
+      "en_barra": false,
+      "fichas_de_plantas": false
+    },
+    {
+      "titulo": "Pon atención",
+      "direccion": "pon-atencion",
+      "descripcion": "Detalles repetitivos a los que conviene poner atención.",
+      "imagen": "/imagenes/pon-atencion.jpg",
+      "en_barra": false,
+      "fichas_de_plantas": false
+    },
+    {
+      "titulo": "Sueños en Abya Yala",
+      "direccion": "suenos-en-abya-yala",
+      "descripcion": "Cómo viven el mundo onírico distintas etnias de Abya Yala / América.",
+      "imagen": "/imagenes/abya-yala.jpg",
+      "en_barra": false,
+      "fichas_de_plantas": false
+    },
+    {
+      "titulo": "Sueños y chamanismo",
+      "direccion": "suenos-y-chamanismo",
+      "descripcion": "Cómo viven el mundo onírico chamanes de distintas etnias del mundo.",
+      "imagen": "/imagenes/chamanismo.jpg",
+      "en_barra": false,
+      "fichas_de_plantas": false
+    },
+    {
+      "titulo": "Plantas onirógenas",
+      "direccion": "plantas-onirogenas",
+      "descripcion": "Especies botánicas nativas y exóticas para despertar y potenciar tus sueños.\nEstas fichas reúnen usos tradicionales y experiencias oníricas. No reemplazan la orientación de un profesional de la salud.\nNunca sugeriremos fumar las plantas, sin importar si es uno de los métodos empleados tradicionalmente para inducir estados oníricos o visionarios. Reservamos esta forma exclusivamente a chamanes o a personas que manejen conocimiento chamánico confiable.",
+      "imagen": "/imagenes/plantas.jpg",
+      "en_barra": false,
+      "fichas_de_plantas": true
+    }
   ]
 }
