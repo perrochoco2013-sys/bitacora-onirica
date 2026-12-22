@@ -10,17 +10,29 @@
       "dibujo": "frasco",
       "productos": [
         {
-          "nombre": "Tintura madre de hipérico",
+          "nombre": "Oleato de hipérico",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/captura-de-pantalla-2026-12-18-200107.png",
           "disponible": true
         },
         {
-          "nombre": "Tintura madre de Artemisa",
+          "nombre": "Hidroalcoglicerinado de artemisa",
           "descripcion": "Artemisia vulgaris / 30 ml.\n",
           "precio": "8.000 CLP",
           "imagen": "/imagenes/bjhjhk.png",
           "disponible": true
+        },
+        {
+          "nombre": "Hidroalcoglicerinado de milenrama",
+          "precio": "8.000 CLP",
+          "imagen": "/imagenes/bjhjhk-1.png",
+          "disponible": false
+        },
+        {
+          "nombre": "Hidroalcoglicerinado de tabaco",
+          "precio": "8.000 CLP",
+          "imagen": "/imagenes/bjhjhk-2.png",
+          "disponible": false
         }
       ]
     },
