@@ -523,3 +523,16 @@ main > .lectura.volver { max-width: none; padding-inline: 0; }
 .entrada .idioma[open] .flecha { transform: none; }
 .entrada .idioma div { top: auto; bottom: calc(100% + 6px); }
 .abriendo .idioma { opacity: 0; transition: opacity .6s; }
+/* Productos: todas las tarjetas miden lo mismo aunque el nombre tenga palabras muy largas */
+.producto { min-width: 0; }
+.producto h4 { max-width: 100%; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+.producto h4 + p { white-space: pre-line; }
+.producto .agotado { margin-top: auto; }
+@media (max-width: 760px) {
+  main > section.tienda { padding-inline: 10px; }
+  .estante ul { gap: 26px 8px; }
+  .producto { flex: 0 0 calc(50% - 4px); max-width: 220px; }
+  .producto h4 { max-width: none; margin-inline: -4px; font-size: .8rem; }
+  .producto p { font-size: .82rem; }
+}
+@media (min-width: 480px) and (max-width: 760px) { .producto h4 { font-size: .95rem; } .producto p { font-size: .88rem; } }
