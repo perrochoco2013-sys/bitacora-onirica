@@ -5,7 +5,7 @@
   "preguntas": [
     {
       "pregunta": "¿Cómo puedo adquirir un producto?",
-      "respuesta": "Elige un producto en la tienda y aprieta «Pedir por WhatsApp». Se abre un chat con Pía con tu mensaje ya escrito, y ahí mismo coordinan los detalles.\n\nEsta página no cobra ni te pide datos de tarjetas.",
+      "respuesta": "Elige un producto en la tienda y aprieta «Pedir por WhatsApp». Se abre un chat conmigo, con tu mensaje ya escrito, y ahí mismo coordinamos los detalles.\nEsta página no cobra ni te pide datos de tarjetas.",
       "texto_enlace": "Ir a la tienda",
       "enlace": "/#tienda"
     },
