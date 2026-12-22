@@ -84,8 +84,9 @@ function cambiarIdioma(nuevo) {
 const precio = v => idioma === 'en' ? String(v).replace(/(\d)\.(?=\d{3}\b)/g, '$1,') : v;
 
 const ICONOS = {
-  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".8" fill="currentColor"/></svg>'
+  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10.200 9.200v5.600l4.800-2.800z" fill="currentColor"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".8" fill="currentColor"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
 };
 const DIBUJOS = {
   frasco: '<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M51 14c0-8 18-8 18 0v16H51zM45 30h30v14H45zM50 44v12c-14 5-22 14-22 28v44c0 8 5 12 12 12h40c7 0 12-4 12-12V84c0-14-8-23-22-28V44"/><path d="M28 92c11-6 21 6 32 0s21-6 32 0"/><path d="M60 128v-26M60 116c-10 0-14-6-14-13 9 0 14 5 14 13zM60 110c10 0 14-6 14-13-9 0-14 5-14 13z"/></svg>',
@@ -121,7 +122,7 @@ function marco(a, i, temas, g, r, idiomas) {
   if (marcada) marcada.parentNode.scrollLeft = marcada.offsetLeft - (marcada.parentNode.clientWidth - marcada.offsetWidth) / 2;
   document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('.desplegable a')) menu.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
-  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="${tr('Redes')}">${a.instagram ? `<a href="${enlace(a.instagram)}">Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">YouTube</a>` : ''}<a href="/panel">${tr('Panel')}</a></nav>`;
+  $('#pie').innerHTML = `<p>${esc(a.nombre)} · ${esc(a.subtitulo)}</p><nav aria-label="${tr('Redes')}">${a.instagram ? `<a href="${enlace(a.instagram)}">${ICONOS.instagram}Instagram</a>` : ''}${a.youtube ? `<a href="${enlace(a.youtube)}">${ICONOS.youtube}YouTube</a>` : ''}<a href="/panel">${tr('Panel')}</a></nav>`;
 
   if (conMusica) {
     const boton = $('.sonido');
@@ -320,8 +321,8 @@ function paraBuscadores(ruta, descripcion) {
   if (d) $('meta[name=description]').content = d.length > 155 ? `${d.slice(0, 154).replace(/\s\S*$/, '')}…` : d;
 }
 
-// «Mis sueños» y «Sueños ajenos» comparten las mismas divisiones (contenido/suenos.json); cada una guarda sus sueños por separado
-const CLASES = { 'mis-suenos': 'propios', 'suenos-ajenos': 'ajenos' };
+// Temas ordenados en divisiones: cada uno tiene su propio archivo en /contenido y su propia sección en el panel
+const CON_DIVISIONES = ['mis-suenos', 'suenos-ajenos'];
 function rejillaDivisiones(divisiones, raiz) {
   return `<section class="temas" aria-label="${tr('Divisiones de sueños')}"><div class="rejilla">${divisiones.map(k => `<a class="tarjeta" href="${raiz}&d=${k.ruta}"><div class="foto">${k.imagen ? `<img src="${enlace(k.imagen)}" alt="" loading="lazy">` : ''}</div><div><h3${/\S{14}/.test(k.nombre || k.titulo) ? ' class="larga"' : ''}>${esc(k.nombre || k.titulo)}</h3><p>${esc(k.descripcion)}</p></div></a>`).join('')}</div></section>`;
 }
@@ -329,9 +330,9 @@ function rejillaDivisiones(divisiones, raiz) {
 function tema(a, t, f, s) {
   const q = new URLSearchParams(location.search), x = lista(t.temas).find(k => k.direccion === q.get('t')), caja = $('#contenido');
   if (!x) { paraBuscadores(); caja.innerHTML = `<div class="lectura"><h1>${tr('No encontramos esta página')}</h1><p><a href="/#temas">${tr('Ver todos los temas')}</a></p></div>`; return; }
-  const raiz = `/tema?t=${encodeURIComponent(x.direccion)}`, clase = CLASES[x.direccion];
-  const divisiones = clase ? lista(s.divisiones).filter(k => k.publicada !== false && k.titulo) : [], division = q.has('d') && divisiones.find(k => k.ruta === q.get('d'));
-  const escritos = lista(division ? division[clase] : x.escritos).filter(e => e.publicado), base = division ? `${raiz}&d=${division.ruta}` : raiz;
+  const raiz = `/tema?t=${encodeURIComponent(x.direccion)}`, suenos = s[x.direccion] || {};
+  const divisiones = lista(suenos.divisiones).filter(k => k.publicada !== false && k.titulo), division = q.has('d') && divisiones.find(k => k.ruta === q.get('d'));
+  const escritos = lista(division ? division.suenos : x.escritos).filter(e => e.publicado), base = division ? `${raiz}&d=${division.ruta}` : raiz;
   const e = q.has('e') && escritos.find(k => k.ruta === q.get('e'));
   const plantas = x.fichas_de_plantas ? lista(f.plantas).filter(p => p.publicado) : [], planta = q.has('p') && plantas.find(p => p.ruta === q.get('p'));
   const hoja = e ? e.titulo : planta ? planta.nombre : division ? division.titulo : '';
@@ -340,7 +341,7 @@ function tema(a, t, f, s) {
   if (perdida || (!escritos.length && !plantas.length && (division || !divisiones.length))) paraBuscadores();
   else if (e) paraBuscadores(`${base}&e=${e.ruta}`, e.texto);
   else if (planta) paraBuscadores(`${base}&p=${planta.ruta}`, `${planta.nombre}${planta.nombre_cientifico ? ` (${planta.nombre_cientifico})` : ''}: ${tr('origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.')}`);
-  else paraBuscadores(base, division ? `${division.titulo}: ${division.descripcion}` : s[`texto_${clase}`] || x.descripcion);
+  else paraBuscadores(base, division ? `${division.titulo}: ${division.descripcion}` : suenos.texto || x.descripcion);
   const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} ${idioma === 'en' ? '' : 'de '}${String(f).slice(0, 4)}</p>` : '';
   const migas = `<nav class="migas" aria-label="${tr('Estás en')}"><ol><li><a href="/">${tr('Inicio')}</a></li><li><a href="/#temas">${tr('Temas')}</a></li>${hoja ? `<li><a href="${raiz}">${esc(x.titulo)}</a></li>` : ''}${e && division ? `<li><a href="${base}">${esc(division.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
   if (e) {
@@ -356,7 +357,7 @@ function tema(a, t, f, s) {
     return;
   }
   if (planta) { caja.innerHTML = `${migas}${fichaPlanta(planta, f.nota)}<div class="lectura volver"><p><a href="${base}">${tr('← Ver todas las plantas')}</a></p></div>`; visor(caja, lista(planta.fotos).filter(Boolean), planta.nombre); return; }
-  const portada = division || { titulo: x.titulo, imagen: x.imagen, descripcion: (clase && s[`texto_${clase}`]) || x.descripcion }, conRejilla = plantas.length || (divisiones.length && !division);
+  const portada = division || { titulo: x.titulo, imagen: x.imagen, descripcion: suenos.texto || x.descripcion }, conRejilla = plantas.length || (divisiones.length && !division);
   escritos.sort((m, n) => String(n.fecha || '').localeCompare(String(m.fecha || '')));
   caja.innerHTML = `${migas}<section class="cabecera"><img src="${enlace(portada.imagen || x.imagen)}" alt=""><div><h1>${esc(portada.titulo)}</h1><p>${esc(portada.descripcion)}</p></div></section>
   ${plantas.length ? rejillaPlantas(plantas, base) : ''}${divisiones.length && !division ? rejillaDivisiones(divisiones, raiz) : ''}<div class="lectura ${conRejilla ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${k.ruta}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : conRejilla ? '' : `<h2>${tr('Próximamente')}</h2><p>${tr(division ? 'Muy pronto habrá sueños en esta división.' : 'Muy pronto habrá escritos sobre este tema.')}</p>`}<p>${division ? `<a href="${raiz}">${tr('← Ver todas las divisiones')}</a>` : `<a href="/#temas">${tr('← Ver todos los temas')}</a>`}</p></div>`;
@@ -374,7 +375,7 @@ function chat(a, c) {
       <div class="chat-hilo" role="log" tabindex="0"><div class="chat-globo">${parrafos(c.saludo)}</div></div>
       <div class="chat-preguntas" role="group" aria-label="${tr('Elige una pregunta')}">${preguntas.map((p, n) => `<button type="button" data-n="${n}">${esc(p.pregunta)}</button>`).join('')}</div>
       <button class="chat-otra" type="button" hidden>${tr('Hacer otra pregunta')}</button>
-      <footer>${numero ? `<a class="boton" target="_blank" rel="noopener">${esc(c.boton_whatsapp || tr('Hablar por WhatsApp'))}</a>` : ''}${c.aviso ? `<p>${esc(c.aviso)}</p>` : ''}</footer></section>
+      <footer>${numero ? `<a class="boton" target="_blank" rel="noopener">${ICONOS.whatsapp}${esc(c.boton_whatsapp || tr('Hablar por WhatsApp'))}</a>` : ''}${c.aviso ? `<p>${esc(c.aviso)}</p>` : ''}</footer></section>
     <button class="chat-abrir" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="${esc(c.titulo)}"><span class="luna" aria-hidden="true"></span><span>${esc(c.titulo)}</span></button>`;
   document.body.append(caja);
   const panel = $('.chat-panel', caja), abrir = $('.chat-abrir', caja), hilo = $('.chat-hilo', caja), wa = $('footer a', caja);
@@ -403,10 +404,10 @@ function chat(a, c) {
 (async () => {
   try {
     const datos = Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
-    const [en, pt, r0, s0] = await Promise.all(['ingles', 'portugues', 'resenas', 'suenos'].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
+    const [en, pt, r0, ...s0] = await Promise.all(['ingles', 'portugues', 'resenas', ...CON_DIVISIONES].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
     // Las direcciones se arman siempre con el título en español, para que un enlace sirva en todos los idiomas
     lista(crudos[2].temas).forEach(x => lista(x.escritos).forEach(e => { e.ruta = slug(e.titulo); }));
-    lista(s0.divisiones).forEach(k => { k.ruta = slug(k.titulo); [...lista(k.propios), ...lista(k.ajenos)].forEach(e => { e.ruta = slug(e.titulo); }); });
+    s0.forEach(s => lista(s.divisiones).forEach(k => { k.ruta = slug(k.titulo); lista(k.suenos).forEach(e => { e.ruta = slug(e.titulo); }); }));
     lista(crudos[4].plantas).forEach(p => { p.ruta = slug(p.nombre); });
     const traducciones = { en, pt }, idiomas = ['es', ...Object.keys(traducciones).filter(k => traducciones[k].activo)], elegido = idiomaElegido();
     disponibles = idiomas;
@@ -420,7 +421,7 @@ function chat(a, c) {
     }
     const [a, i, t, g, f] = crudos.map(traducir), r = traducir(r0);
     marco(a, i, lista(t.temas), g, r, idiomas);
-    if (document.body.dataset.pagina === 'tema') tema(a, t, f, traducir(s0)); else inicio(a, i, t, g, r);
+    if (document.body.dataset.pagina === 'tema') tema(a, t, f, Object.fromEntries(CON_DIVISIONES.map((n, k) => [n, traducir(s0[k])]))); else inicio(a, i, t, g, r);
     cargar('chat').then(c => chat(a, traducir(c))).catch(() => {}); // si falta el archivo, la página sigue igual
     if (location.hash.length > 1) {
       await Promise.allSettled([...document.images].map(f => f.decode()));
