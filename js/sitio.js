@@ -9,13 +9,13 @@ const cargar = n => fetch(`/contenido/${n}.json`, { cache: 'no-cache' }).then(r 
 const lista = x => Array.isArray(x) ? x : [];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const fechaLarga = f => { const d = new Date(f + 'T00:00:00Z'); if (dic) return d.toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
+const fechaLarga = f => { const d = new Date(f + 'T00:00:00Z'); if (dic) return d.toLocaleDateString(idioma === 'pt' ? 'pt-BR' : 'en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
 const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 const quieto = () => sinMovimiento.matches || document.documentElement.classList.contains('quieto');
 
-// ---------- Idioma: la base es español. El inglés sale de contenido/ingles.json (textos editables) y de INTERFAZ (botones y avisos) ----------
-// Lo que no tenga traducción se muestra en español. Un enlace con ?lang=en abre la página en inglés.
-const INTERFAZ = {
+// ---------- Idioma: la base es español. Los otros salen de contenido/ingles.json y contenido/portugues.json (textos editables) y de INTERFAZ (botones y avisos) ----------
+// Lo que no tenga traducción se muestra en español. Un enlace con ?lang=en o ?lang=pt abre la página en ese idioma.
+const INTERFAZ = { en: {
   'Temas': 'Topics', 'Menú': 'Menu', 'Inicio': 'Home', 'Contacto': 'Contact', 'Tienda': 'Shop', 'Música': 'Music', 'Principal': 'Main', 'Panel': 'Editor', 'Redes': 'Social media',
   'Contacto por WhatsApp': 'Contact on WhatsApp', 'inicio': 'home', 'Secciones de la página': 'Page sections', 'Encender la música': 'Turn music on', 'Apagar la música': 'Turn music off',
   'Hola, te escribo desde': 'Hi, I am writing from', 'Tengo una consulta.': 'I have a question.', 'Tengo una consulta sobre:': 'I have a question about:',
@@ -30,23 +30,39 @@ const INTERFAZ = {
   'Dejar mi reseña en Google': 'Leave a review on Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'No reviews yet. Yours could be the first!', 'Reseña de Google': 'Google review', 'Ver todas las reseñas en Google': 'See all reviews on Google', 'de 5 estrellas': 'out of 5 stars',
   'origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.': 'origin, traditional uses and precautions of this dream-related plant.',
   'Saltar al contenido': 'Skip to content', 'No pudimos cargar la página': 'We could not load the page', 'Vuelve a intentarlo en un momento.': 'Please try again in a moment.'
-};
-let dic = null;
+}, pt: {
+  'Temas': 'Temas', 'Menú': 'Menu', 'Inicio': 'Início', 'Contacto': 'Contato', 'Tienda': 'Loja', 'Música': 'Música', 'Principal': 'Principal', 'Panel': 'Painel', 'Redes': 'Redes sociais',
+  'Contacto por WhatsApp': 'Contato pelo WhatsApp', 'inicio': 'início', 'Secciones de la página': 'Seções da página', 'Encender la música': 'Ligar a música', 'Apagar la música': 'Desligar a música',
+  'Hola, te escribo desde': 'Olá, escrevo a partir do site', 'Tengo una consulta.': 'Tenho uma dúvida.', 'Tengo una consulta sobre:': 'Tenho uma dúvida sobre:',
+  'Explorar los sueños': 'Explorar os sonhos', 'Pausar movimiento': 'Pausar movimento', 'Reanudar movimiento': 'Retomar movimento', 'Presentación': 'Apresentação', 'Desliza para ver más': 'Deslize para ver mais', 'Anterior': 'Anterior', 'Siguiente': 'Próximo',
+  'Entrar sin música': 'Entrar sem música', 'Los productos son de ejemplo.': 'Os produtos são exemplos.', 'Falta agregar el número de WhatsApp en el panel.': 'Falta o número de WhatsApp.', 'Prototipo:': 'Protótipo:',
+  'Agotado por ahora': 'Esgotado no momento', 'Pedir por WhatsApp': 'Pedir pelo WhatsApp',
+  'Origen': 'Origem', 'Otros nombres': 'Outros nomes', 'Otros datos': 'Outros dados', 'Parte empleada': 'Parte utilizada', 'Polaridad': 'Polaridade', 'Propiedades': 'Propriedades', 'Formatos': 'Formatos', 'Uso onírico': 'Uso onírico', 'Precauciones': 'Precauções',
+  'Fichas de plantas': 'Fichas de plantas', 'En preparación': 'Em preparação', 'Esta ficha está en preparación.': 'Esta ficha está em preparação.', '← Ver todas las plantas': '← Ver todas as plantas',
+  'No encontramos esta página': 'Não encontramos esta página', 'Ver todos los temas': 'Ver todos os temas', '← Ver todos los temas': '← Ver todos os temas', 'Estás en': 'Você está em', 'En este escrito': 'Neste texto',
+  'Próximamente': 'Em breve', 'Muy pronto habrá escritos sobre este tema.': 'Muito em breve haverá textos sobre este tema.',
+  'Preguntas frecuentes': 'Perguntas frequentes', 'Cerrar': 'Fechar', 'Elige una pregunta': 'Escolha uma pergunta', 'Hacer otra pregunta': 'Fazer outra pergunta', 'Hablar por WhatsApp': 'Falar pelo WhatsApp', 'Fuentes:': 'Fontes:',
+  'Dejar mi reseña en Google': 'Deixar minha avaliação no Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'Ainda não há avaliações. A sua pode ser a primeira!', 'Reseña de Google': 'Avaliação do Google', 'Ver todas las reseñas en Google': 'Ver todas as avaliações no Google', 'de 5 estrellas': 'de 5 estrelas',
+  'origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.': 'origem, usos tradicionais e precauções desta planta relacionada com os sonhos.',
+  'Saltar al contenido': 'Ir para o conteúdo', 'No pudimos cargar la página': 'Não conseguimos carregar a página', 'Vuelve a intentarlo en un momento.': 'Tente novamente em um momento.'
+} };
+const IDIOMAS = { es: ['Español', 'Idioma: español'], en: ['English', 'Language: English'], pt: ['Português', 'Idioma: português'] };
+let dic = null, idioma = 'es';
 const clave = t => t.replace(/\r/g, '').trim();
 const tr = t => dic && typeof t === 'string' ? dic.get(clave(t)) ?? t : t;
 const traducir = x => typeof x === 'string' ? tr(x) : Array.isArray(x) ? x.map(traducir) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, ['ruta', 'direccion', 'enlace'].includes(k) ? v : traducir(v)])) : x;
-const quiereIngles = () => {
-  const q = new URLSearchParams(location.search).get('lang');
-  try { if (q) localStorage.setItem('idioma', q === 'en' ? 'en' : 'es'); return (q || localStorage.getItem('idioma')) === 'en'; } catch { return q === 'en'; }
+const idiomaElegido = () => {
+  const pedido = new URLSearchParams(location.search).get('lang'), q = pedido && (Object.keys(IDIOMAS).find(k => k === pedido.slice(0, 2).toLowerCase()) || 'es');
+  try { if (q) localStorage.setItem('idioma', q); return q || localStorage.getItem('idioma') || 'es'; } catch { return q || 'es'; }
 };
 const BANDERAS = {
   es: '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/><path fill="#aa151b" d="M7.5 7.5h4v3a2 2 0 0 1-4 0z"/><path fill="#c8b1ab" d="M5.700 7.500h1v5h-1zM12.300 7.500h1v5h-1z"/><path fill="#aa151b" d="M8 6h3v1H8z"/></svg>',
-  en: '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.540" d="M0 .77h30M0 3.850h30M0 6.920h30M0 10h30M0 13.080h30M0 16.150h30M0 19.230h30"/><path fill="#3c3b6e" d="M0 0h13v10.770H0z"/><path stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.600" d="M1.300 1.700h11M2.600 3.550h9M1.300 5.400h11M2.600 7.250h9M1.300 9.100h11"/></svg>'
+  en: '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.540" d="M0 .77h30M0 3.850h30M0 6.920h30M0 10h30M0 13.080h30M0 16.150h30M0 19.230h30"/><path fill="#3c3b6e" d="M0 0h13v10.770H0z"/><path stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.600" d="M1.300 1.700h11M2.600 3.550h9M1.300 5.400h11M2.600 7.250h9M1.300 9.100h11"/></svg>',
+  pt: '<svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><path fill="#009739" d="M0 0h30v20H0z"/><path fill="#fedd00" d="M15 2.200 27.400 10 15 17.800 2.600 10z"/><circle cx="15" cy="10" r="4.200" fill="#012169"/><path fill="none" stroke="#fff" stroke-width=".9" d="M11 9.200c2.900-.5 5.700.3 7.800 2.500"/></svg>'
 };
-const selectorIdioma = () => {
-  const actual = dic ? 'en' : 'es', nombres = { es: 'Español', en: 'English' };
-  return `<details class="idioma"><summary aria-label="${dic ? 'Language: English' : 'Idioma: español'}">${BANDERAS[actual]}<b>${actual.toUpperCase()}</b><svg class="flecha" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.500 1.500 4.500 4.500 4.500-4.500"/></svg></summary>
-    <div>${['es', 'en'].map(k => `<button type="button" lang="${k}" ${k === actual ? 'aria-current="true"' : ''}>${BANDERAS[k]}${nombres[k]}</button>`).join('')}</div></details>`;
+const selectorIdioma = idiomas => {
+  return `<details class="idioma"><summary aria-label="${IDIOMAS[idioma][1]}">${BANDERAS[idioma]}<b>${idioma.toUpperCase()}</b><svg class="flecha" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.500 1.500 4.500 4.500 4.500-4.500"/></svg></summary>
+    <div>${idiomas.map(k => `<button type="button" lang="${k}" ${k === idioma ? 'aria-current="true"' : ''}>${BANDERAS[k]}${IDIOMAS[k][0]}</button>`).join('')}</div></details>`;
 };
 function cambiarIdioma(nuevo) {
   const url = new URL(location.href);
@@ -54,7 +70,7 @@ function cambiarIdioma(nuevo) {
   try { localStorage.setItem('idioma', nuevo); } catch { url.searchParams.set('lang', nuevo); }
   if (url.href === location.href) location.reload(); else { history.replaceState(null, '', url); location.reload(); }
 }
-const precio = v => dic ? String(v).replace(/(\d)\.(?=\d{3}\b)/g, '$1,') : v;
+const precio = v => idioma === 'en' ? String(v).replace(/(\d)\.(?=\d{3}\b)/g, '$1,') : v;
 
 const ICONOS = {
   youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>',
@@ -65,7 +81,7 @@ const DIBUJOS = {
   libro: '<svg viewBox="0 0 150 150" aria-hidden="true"><path d="M75 62c-14-11-34-14-57-12v66c23-2 43 1 57 12 14-11 34-14 57-12V50c-23-2-43 1-57 12zM75 62v66"/><path d="M84 14a17 17 0 1 0 12 27 14 14 0 0 1-12-27z"/><path d="M32 68c11 0 20 2 29 6M32 84c11 0 20 2 29 6M118 68c-11 0-20 2-29 6M118 84c-11 0-20 2-29 6"/></svg>'
 };
 
-function marco(a, i, temas, g, r, conIngles) {
+function marco(a, i, temas, g, r, idiomas) {
   const actual = new URLSearchParams(location.search).get('t'), conMusica = a.musica?.activa, conTienda = g.activa;
   // La barra sigue el orden de la portada y usa los mismos títulos que se editan en el panel
   const pestanas = temas.filter(x => x.en_barra);
@@ -79,16 +95,16 @@ function marco(a, i, temas, g, r, conIngles) {
     <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="solo-pc">${tr('Temas')}</span><span class="solo-movil">${tr('Menú')}</span></summary>
       <nav class="desplegable" aria-label="${tr('Menú')}"><ul>${temas.map(x => `<li>${ir(x, `<img src="${enlace(x.imagen)}" alt=""><span>${esc(x.titulo)}</span>`)}</li>`).join('')}<li class="solo-movil"><a href="/">${tr('Inicio')}</a></li>${secciones.filter(([url]) => url.startsWith('/#') && url !== '/#temas').map(([url, titulo]) => `<li class="solo-movil"><a href="${url}">${esc(titulo)}</a></li>`).join('')}<li class="solo-movil">${contacto}</li></ul></nav></details>
     <nav class="enlaces" aria-label="${tr('Principal')}"><a href="/">${tr('Inicio')}</a>${contacto}</nav>
-    ${conIngles ? selectorIdioma() : ''}
+    ${idiomas.length > 1 ? selectorIdioma(idiomas) : ''}
     ${conMusica ? `<button class="sonido" type="button" aria-pressed="false" aria-label="${tr('Música')}"><i></i><i></i><i></i><i></i></button>` : ''}
     ${conTienda ? `<a class="boton" href="/#tienda">${tr('Tienda')}</a>` : ''}</div>
     <nav class="categorias" aria-label="${tr('Secciones de la página')}">${secciones.map(([url, titulo, activa]) => `<a href="${url}" ${activa ? 'aria-current="true"' : ''}>${esc(titulo)}</a>`).join('')}</nav>`;
   const menu = $('.menu');
-  if (conIngles) {
-    const idioma = $('.idioma');
-    idioma.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.lang === (dic ? 'en' : 'es')) idioma.open = false; else cambiarIdioma(b.lang); }; });
-    document.addEventListener('click', e => { if (!idioma.contains(e.target)) idioma.open = false; });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && idioma.open) { idioma.open = false; $('summary', idioma).focus(); } });
+  if (idiomas.length > 1) {
+    const selector = $('.idioma');
+    selector.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.lang === idioma) selector.open = false; else cambiarIdioma(b.lang); }; });
+    document.addEventListener('click', e => { if (!selector.contains(e.target)) selector.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && selector.open) { selector.open = false; $('summary', selector).focus(); } });
   }
   const marcada = $('.categorias [aria-current]');
   if (marcada) marcada.parentNode.scrollLeft = marcada.offsetLeft - (marcada.parentNode.clientWidth - marcada.offsetWidth) / 2;
@@ -222,7 +238,7 @@ function tienda(a, g) {
   const numero = String(a.whatsapp || '').replace(/\D/g, ''), avisos = [];
   if (g.datos_de_ejemplo) avisos.push(tr('Los productos son de ejemplo.'));
   if (!numero) avisos.push(tr('Falta agregar el número de WhatsApp en el panel.'));
-  const pedido = p => `https://wa.me/${numero}?text=${encodeURIComponent(dic ? `Hi, I saw "${p.nombre}" on ${a.nombre} and I would like to order it.\n\nIs it available?` : `Hola, vi "${p.nombre}" en ${a.nombre} y me gustaría pedirlo.\n\n¿Está disponible?`)}`;
+  const pedido = p => `https://wa.me/${numero}?text=${encodeURIComponent(idioma === 'en' ? `Hi, I saw "${p.nombre}" on ${a.nombre} and I would like to order it.\n\nIs it available?` : idioma === 'pt' ? `Olá, vi "${p.nombre}" no site ${a.nombre} e gostaria de pedir.\n\nEstá disponível?` : `Hola, vi "${p.nombre}" en ${a.nombre} y me gustaría pedirlo.\n\n¿Está disponible?`)}`;
   const ficha = (p, c) => `<li class="producto"><div class="muestra">${p.imagen ? `<img src="${enlace(p.imagen)}" alt="">` : DIBUJOS[c.dibujo] || DIBUJOS.frasco}</div>
     <h4>${esc(p.nombre)}</h4><p>${esc(p.descripcion)}</p>${p.precio ? `<p class="precio">${esc(precio(p.precio))}</p>` : ''}
     ${!p.disponible ? `<p class="agotado">${tr('Agotado por ahora')}</p>` : numero ? `<a class="boton" href="${esc(pedido(p))}" target="_blank" rel="noopener" aria-label="${tr('Pedir por WhatsApp')}: ${esc(p.nombre)}">${tr('Pedir por WhatsApp')}</a>` : ''}</li>`;
@@ -288,7 +304,7 @@ function tema(a, t, f) {
   else if (e) paraBuscadores(`${base}&e=${e.ruta}`, e.texto);
   else if (planta) paraBuscadores(`${base}&p=${planta.ruta}`, `${planta.nombre}${planta.nombre_cientifico ? ` (${planta.nombre_cientifico})` : ''}: ${tr('origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.')}`);
   else paraBuscadores(base, x.descripcion);
-  const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} ${dic ? '' : 'de '}${String(f).slice(0, 4)}</p>` : '';
+  const dia = f => f ? `<p>${fechaLarga(String(f).slice(0, 10))} ${idioma === 'en' ? '' : 'de '}${String(f).slice(0, 4)}</p>` : '';
   const migas = `<nav class="migas" aria-label="${tr('Estás en')}"><ol><li><a href="/">${tr('Inicio')}</a></li><li><a href="/#temas">${tr('Temas')}</a></li>${hoja ? `<li><a href="${base}">${esc(x.titulo)}</a></li>` : ''}<li aria-current="page">${esc(hoja || x.titulo)}</li></ol></nav>`;
   if (e) {
     caja.innerHTML = `${migas}<article class="lectura"><h1>${esc(e.titulo)}</h1>${dia(e.fecha)}${e.imagen ? `<img src="${enlace(e.imagen)}" alt="">` : ''}<div class="indice" hidden></div><div class="cuerpo">${limpio(e.texto)}</div></article>`;
@@ -349,19 +365,21 @@ function chat(a, c) {
 (async () => {
   try {
     const datos = Promise.all(['ajustes', 'inicio', 'temas', 'tienda', 'plantas'].map(cargar));
-    const [ingles, r0] = await Promise.all(['ingles', 'resenas'].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
-    // Las direcciones se arman siempre con el título en español, para que un enlace sirva en los dos idiomas
+    const [en, pt, r0] = await Promise.all(['ingles', 'portugues', 'resenas'].map(n => cargar(n).catch(() => ({})))), crudos = await datos;
+    // Las direcciones se arman siempre con el título en español, para que un enlace sirva en todos los idiomas
     lista(crudos[2].temas).forEach(x => lista(x.escritos).forEach(e => { e.ruta = slug(e.titulo); }));
     lista(crudos[4].plantas).forEach(p => { p.ruta = slug(p.nombre); });
-    if (ingles.activo && quiereIngles()) {
-      dic = new Map(Object.entries(INTERFAZ));
-      lista(ingles.textos).forEach(x => { if (x.es && x.en) dic.set(clave(x.es), x.en); });
-      document.documentElement.lang = 'en';
+    const traducciones = { en, pt }, idiomas = ['es', ...Object.keys(traducciones).filter(k => traducciones[k].activo)], elegido = idiomaElegido();
+    if (elegido !== 'es' && idiomas.includes(elegido)) {
+      idioma = elegido;
+      dic = new Map(Object.entries(INTERFAZ[idioma]));
+      lista(traducciones[idioma].textos).forEach(x => { if (x.es && x[idioma]) dic.set(clave(x.es), x[idioma]); });
+      document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma;
       document.title = `${crudos[0].nombre} · ${tr(crudos[1].portada.titulo)}`;
       $('.saltar').textContent = tr('Saltar al contenido');
     }
     const [a, i, t, g, f] = crudos.map(traducir), r = traducir(r0);
-    marco(a, i, lista(t.temas), g, r, ingles.activo);
+    marco(a, i, lista(t.temas), g, r, idiomas);
     if (document.body.dataset.pagina === 'tema') tema(a, t, f); else inicio(a, i, t, g, r);
     cargar('chat').then(c => chat(a, traducir(c))).catch(() => {}); // si falta el archivo, la página sigue igual
     if (location.hash.length > 1) {
