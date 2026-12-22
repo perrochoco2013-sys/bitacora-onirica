@@ -17,13 +17,37 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/imagenes/logo.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&family=Playfair+Display&display=swap">
-<link rel="stylesheet" href="/css/estilos.css?v=20261222l">
-</head>
+<link rel="stylesheet" href="/css/estilos.css?v=20261222m">
+<style>
+.panel section > :is(ol, ul) + :is(p, ul) { margin-top: 16px; } .panel section > p:last-child { margin-bottom: 0; }
+.panel .direcciones { display: none; }
+@media print {
+  @page { size: letter; margin: 16mm 17mm; }
+  html, body.panel { background: #fff; font-size: 10pt; line-height: 1.4; }
+  .panel main { max-width: none; padding: 0; }
+  .panel h1 { font-size: 27pt; }
+  .panel h2 { margin-bottom: .4em; font-size: 16pt; break-after: avoid; }
+  .panel section { margin: 12px 0; padding: 13px 20px; border: 1px solid #d9c9e2; }
+  .panel dl > div { grid-template-columns: 2fr 3fr; padding: 6px 0; break-inside: avoid; }
+  .panel li + li { margin-top: 5px; }
+  .panel .direcciones { display: block; }
+  .panel .solo-web { display: none; }
+}
+</style></head>
 <body class="panel">
 <main>
 <h1>Cómo editar tu página</h1>
 <p>Todo se cambia desde el panel, sin saber programar. Es más cómodo en el computador.</p>
-<p><a class="boton" href="https://app.pagescms.org">Entrar al panel</a></p>
+<p class="solo-web"><a class="boton" href="https://app.pagescms.org">Entrar al panel</a></p>
+
+<section class="direcciones">
+<h2>Tus direcciones</h2>
+<dl>
+<div><dt>Tu página</dt><dd><a href="https://www.bitacoraonirica.com">www.bitacoraonirica.com</a></dd></div>
+<div><dt>Tu panel</dt><dd><a href="https://app.pagescms.org">app.pagescms.org</a></dd></div>
+<div><dt>Esta guía en la web</dt><dd><a href="https://www.bitacoraonirica.com/panel">www.bitacoraonirica.com/panel</a></dd></div>
+</dl>
+</section>
 
 <section>
 <h2>Los 4 pasos de siempre</h2>
@@ -36,28 +60,69 @@
 </section>
 
 <section>
+<h2>Escribir un sueño</h2>
+<p>Los tuyos van en <b>Mis sueños</b> y los de otras personas en <b>Sueños ajenos</b>. Son dos secciones separadas y funcionan igual.</p>
+<ol>
+<li>Abre la sección y elige la división, por ejemplo <b>Sueños de naturaleza</b>.</li>
+<li>Baja hasta <b>Sueños de esta división</b>, presiona <b>Agregar elemento</b> y ábrelo.</li>
+<li>Completa el título, la fecha, el texto y, si quieres, una foto.</li>
+<li>Enciende <b>Publicado</b> y presiona <b>Save</b>.</li>
+</ol>
+<p>Las divisiones de cada sección son independientes: si cambias el nombre o la foto de una y la quieres igual en la otra, cámbiala en las dos.</p>
+</section>
+
+<section>
+<h2>Traducir al inglés y al portugués</h2>
+<ol>
+<li>Abre lo que quieras traducir: un sueño, una planta, un producto, una reseña…</li>
+<li>Baja hasta <b>Traducción al inglés</b> y <b>Traducción al portugués</b>.</li>
+<li>Escribe o pega la traducción y presiona <b>Save</b>.</li>
+</ol>
+<ul>
+<li>El panel no traduce solo: la traducción la pones tú.</li>
+<li>Lo que dejes vacío se ve en español.</li>
+<li>Si cambias un texto en español, cambia también su traducción.</li>
+</ul>
+</section>
+
+<section>
 <h2>Dónde está cada cosa</h2>
 <dl>
 <div><dt>Un producto, su precio o su foto</dt><dd>Tienda → abre la categoría → Productos</dd></div>
 <div><dt>Algo que se agotó</dt><dd>Tienda → abre el producto → apaga <b>Disponible</b></dd></div>
-<div><dt>Un escrito nuevo</dt><dd>Temas y escritos → abre el tema → Escritos → Agregar elemento</dd></div>
-<div><dt>Una planta</dt><dd>Fichas de plantas → abre la planta, o Agregar elemento para una nueva</dd></div>
+<div><dt>Un sueño tuyo</dt><dd>Mis sueños → abre la división → Sueños de esta división</dd></div>
+<div><dt>Un sueño de otra persona</dt><dd>Sueños ajenos → abre la división → Sueños de esta división</dd></div>
+<div><dt>Un escrito de otro tema</dt><dd>Temas y escritos → abre el tema → Escritos → Agregar elemento</dd></div>
+<div><dt>Una planta o su biotipo</dt><dd>Fichas de plantas → abre la planta, o Agregar elemento para una nueva</dd></div>
 <div><dt>Textos y fotos del inicio, y tu presentación</dt><dd>Textos y fotos de la portada</dd></div>
-<div><dt>Una reseña</dt><dd>Reseñas → Agregar elemento. Usa solo reseñas reales y con permiso</dd></div>
 <div><dt>Las preguntas del chat</dt><dd>Consulta onírica (chat de preguntas)</dd></div>
-<div><dt>Los textos en inglés o portugués</dt><dd>Versión en inglés o Versión en portugués → pega el texto en español tal como está en la página y escribe su traducción</dd></div>
-<div><dt>Cuántas personas visitan la página</dt><dd>No está en este panel: entra a <a href="https://dash.cloudflare.com/?to=/:account/web-analytics/sites">Cloudflare</a> con el correo de Bitácora → Web Analytics</dd></div>
+<div><dt>Una reseña</dt><dd>Reseñas → Agregar elemento. Usa solo reseñas reales y con permiso</dd></div>
+<div><dt>Agregar un tema o una división de sueños</dt><dd>Temas y escritos, Mis sueños o Sueños ajenos → <b>Agregar elemento</b> al final de la lista</dd></div>
+<div><dt>Mostrar u ocultar la tienda, el chat o las reseñas</dt><dd>Abre esa sección → enciende o apaga <b>Mostrar… en la web</b>, arriba</dd></div>
+<div><dt>Mostrar u ocultar un idioma</dt><dd>Inglés o Portugués → <b>Ofrecer la página</b> en ese idioma</dd></div>
 <div><dt>WhatsApp, Instagram, YouTube, música y colores</dt><dd>WhatsApp, redes, música y colores</dd></div>
+<div><dt>Cuántas personas visitan la página</dt><dd>No está en este panel: entra a <a href="https://dash.cloudflare.com/?to=/:account/web-analytics/sites">Cloudflare</a> con el correo de Bitácora → Web Analytics</dd></div>
 </dl>
 </section>
 
 <section>
 <h2>Para que se vea bien</h2>
 <ul>
-<li><b>Borrador o publicado:</b> los escritos y las plantas solo aparecen si activas <b>Publicado</b> o <b>Publicada</b>.</li>
+<li><b>Borrador o publicado:</b> los sueños, los escritos y las plantas solo aparecen si activas <b>Publicado</b> o <b>Publicada</b>.</li>
 <li><b>Plantas:</b> cada línea nueva se muestra como un punto de la lista, y lo que dejes vacío no aparece. Cuando completes una ficha, apaga <b>Mostrar aviso de ficha en preparación</b>.</li>
 <li><b>Fotos:</b> usa imágenes JPG o PNG, ojalá de menos de 1 MB, tuyas o con permiso de su autor.</li>
 <li><b>Productos reales:</b> cuando reemplaces los de ejemplo, apaga <b>Mostrar aviso de productos de ejemplo</b>.</li>
+</ul>
+</section>
+
+<section>
+<h2>Si algo sale mal</h2>
+<ul>
+<li><b>Me equivoqué y no he guardado:</b> presiona <b>Borrador</b>, al lado de Save, y luego <b>Descartar</b>.</li>
+<li><b>Ya guardé y quiero lo de antes:</b> el reloj que está junto a <b>Save</b> muestra el historial de cambios.</li>
+<li><b>Sale «El borrador necesita atención»:</b> quedó algo sin guardar de antes. Presiona <b>Descargar</b> si quieres conservarlo y después <b>Descartar</b>.</li>
+<li><b>No veo mi cambio:</b> revisa que esté encendido <b>Publicado</b>, espera un par de minutos y recarga la página.</li>
+<li><b>Save no funciona:</b> revisa que no haya quedado vacío ningún campo que diga <b>Requerido</b>.</li>
 </ul>
 </section>
 
@@ -65,15 +130,14 @@
 <h2>Ten cuidado con esto</h2>
 <ul>
 <li>No toques lo que está bajo <b>Administración</b>.</li>
-<li>No cambies la <b>Dirección web</b> de un tema: los enlaces que ya compartiste dejarían de funcionar.</li>
-<li>El basurero borra. Para esconder un escrito o una planta, mejor apaga <b>Publicado</b> o <b>Publicada</b>.</li>
-<li>Los borradores no salen en la página, pero sus archivos son públicos. No escribas datos privados ni de clientes.</li>
-<li>¿Te equivocaste? El reloj que está junto a <b>Save</b> muestra el historial de cambios.</li>
+<li>No cambies la <b>Dirección web</b> de un tema ni el título de una división o de un sueño ya publicado: los enlaces que compartiste dejarían de funcionar.</li>
+<li>El basurero borra. Para esconder algo, mejor apaga <b>Publicado</b>, <b>Publicada</b> o <b>Mostrar esta división</b>.</li>
+<li>Los borradores no salen en la página, pero sus archivos son públicos. No escribas datos privados ni de clientes, ni sueños ajenos sin permiso.</li>
 </ul>
 </section>
 
 <p>La página no cobra ni lleva el stock: cada pedido te llega por WhatsApp y ahí coordinas el pago y la entrega.</p>
-<p><a href="/">← Volver a la página</a></p>
+<p class="solo-web"><a href="/">← Volver a la página</a></p>
 </main>
 </body>
 </html>
