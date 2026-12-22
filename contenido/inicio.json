@@ -30,13 +30,17 @@
   "valor": {
     "titulo": "El valor de conocer tus sueños",
     "imagen": "/imagenes/nubes.jpg",
-    "frases": ["Identificar eventos importantes", "Saber recibir mensajes", "Desarrollar tu mundo interior"]
+    "frases": [
+      "Identificar eventos importantes",
+      "Saber recibir mensajes",
+      "Desarrollar tu mundo interior"
+    ]
   },
   "creadora": {
-    "titulo": "La creadora del blog",
     "menu": "Sobre mí",
+    "titulo": "La creadora del blog",
     "nombre": "Pía Cumsille",
     "imagen": "/imagenes/pia.jpg",
-    "texto": "Soy chilena, traductora de profesión, pagana hermética, aficionada a las plantas, los aromas y la escritura. Desde pequeña tengo un mundo onírico muy activo, pero fue sólo a los veintitantos que comencé a tomarlos realmente en serio, a escribirlos, observarlos, analizarlos y a extraer información de mis propios sueños y de los ajenos.\n\nLos invito a aprender y compartir en este espacio dedicado al Mundo de los Sueños."
+    "texto": "Soy chilena, traductora de profesión, pagana hermetista, aficionada a las plantas, los aromas y la escritura. Desde pequeña tengo un mundo onírico muy activo, pero fue sólo a los veintitantos que comencé a tomarlos realmente en serio, a escribirlos, observarlos, analizarlos y a extraer información de mis propios sueños y de los ajenos.\n\nLos invito a aprender y compartir en este espacio dedicado al Mundo de los Sueños."
   }
 }
