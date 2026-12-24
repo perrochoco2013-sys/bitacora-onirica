@@ -64,12 +64,15 @@
       "origen": "Altiplano de Chile (entre Arica y Parinacota, Tarapacá, Antofagasta y Atacama, con menciones puntuales en Valparaíso), zonas andinas del noroeste de Argentina. Crece entre los 3.000 y 4.700 m. s. n. m.",
       "otros_nombres": "Copa-copa, kopa, copa tola.",
       "ingles": {
+        "nombre": "Copa",
         "biotipo": "Shrub.",
-        "origen": "Chilean Altiplano (across Arica y Parinacota, Tarapacá, Antofagasta and Atacama, with occasional records in Valparaíso) and Andean areas of north-western Argentina. It grows between 3,000 and 4,700 m above sea level."
+        "origen": "Chilean Altiplano (across Arica y Parinacota, Tarapacá, Antofagasta and Atacama, with occasional records in Valparaíso) and Andean areas of north-western Argentina. It grows between 3,000 and 4,700 m above sea level.",
+        "otros_nombres": "Copa-copa, kopa, copa tola."
       },
       "portugues": {
         "biotipo": "Arbusto.",
-        "origen": "Altiplano do Chile (entre Arica y Parinacota, Tarapacá, Antofagasta e Atacama, com menções pontuais em Valparaíso) e zonas andinas do noroeste da Argentina. Cresce entre 3.000 e 4.700 m acima do nível do mar."
+        "origen": "Altiplano do Chile (entre Arica y Parinacota, Tarapacá, Antofagasta e Atacama, com menções pontuais em Valparaíso) e zonas andinas do noroeste da Argentina. Cresce entre 3.000 e 4.700 m acima do nível do mar.",
+        "otros_nombres": "Copa-copa, kopa, copa tola."
       }
     },
     {
