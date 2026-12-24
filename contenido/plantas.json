@@ -52,7 +52,6 @@
     {
       "nombre": "Copa",
       "nombre_cientifico": "Artemisia copa",
-      "biotipo": "Arbusto.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
@@ -61,6 +60,7 @@
         "/imagenes/artemisia-copa-tudosobreplantas-1.jpg",
         "/imagenes/copaa.jpg"
       ],
+      "biotipo": "Arbusto.",
       "origen": "Altiplano de Chile (entre Arica y Parinacota, Tarapacá, Antofagasta y Atacama, con menciones puntuales en Valparaíso), zonas andinas del noroeste de Argentina. Crece entre los 3.000 y 4.700 m. s. n. m.",
       "otros_nombres": "Copa-copa, kopa, copa tola.",
       "ingles": {
@@ -75,18 +75,21 @@
     {
       "nombre": "Artemisa",
       "nombre_cientifico": "Artemisia vulgaris",
-      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
-        "/imagenes/whatsapp-image-2024-03-16-at-9-34-37-pm.jpg",
+        "/imagenes/img-7500.jpg",
         "/imagenes/artem.jpg",
-        "/imagenes/artemisia-vulgaris.jpg"
+        "/imagenes/img-7501.jpg"
       ],
+      "biotipo": "Hierba.",
+      "origen": "Zonas templadas de Europa y Asia (incluyendo Asia oriental y occidental/Siberia), norte de África.",
       "otros_nombres": "Mugwort, artemisia, altamisa.",
       "parte_empleada": "Hojas y flores.",
       "polaridad": "Femenina.",
+      "propiedades": "Estimular la mente.\nSueños vívidos.\nSueños lúcidos.\nFavorecer el recuerdo onírico.\nFacilitar estados meditativos o de trance ligero.\nProteger lugares de descanso.",
       "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas.",
+      "precauciones": "En caso de alergia a asteráceas.\nEn embarazo o si se desea quedar embarazada, por posible estimulación uterina.\nDosis altas o continuas pueden alterar el ciclo.",
       "ingles": {
         "nombre": "Mugwort",
         "biotipo": "Herb.",
@@ -107,7 +110,6 @@
     {
       "nombre": "Hipérico",
       "nombre_cientifico": "Hypericum perforatum",
-      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
@@ -116,6 +118,7 @@
         "/imagenes/hiperico-3.jpg",
         "/imagenes/hiperico-2.jpg"
       ],
+      "biotipo": "Hierba.",
       "otros_nombres": "Hierba de San Juan, hierba loca.",
       "parte_empleada": "Flores en etapa de posantesis. Si se recolecta durante la antesis, en vez de relajación, provocará excitación nerviosa; de ahí que también le llamen “hierba loca”, por la excitación que causa en los animales que la consumen en plena floración.",
       "polaridad": "Masculina y femenina.",
@@ -141,9 +144,25 @@
       }
     },
     {
+      "nombre": "Iindlela zimhlophe",
+      "nombre_cientifico": "Silene undulata / S. capensis",
+      "publicado": true,
+      "en_preparacion": true,
+      "fotos": [
+        "/imagenes/silene-undulata-subsp-undulata-1ds-ii-6003.jpg",
+        "/imagenes/undulata.jpg",
+        "/imagenes/silenecapensis.jpg",
+        "/imagenes/silene.jpg"
+      ],
+      "biotipo": "Hierba",
+      "origen": "Sur de África, principalmente de la provincia del Cabo Oriental de Sudáfrica, y con referencias que también la sitúan en valles fluviales del Cabo Occidental.",
+      "otros_nombres": "Raíz africana de los sueños.",
+      "parte_empleada": "Raíz deshidratada.",
+      "propiedades": "Facilitar la adivinación.\nSueños vívidos.\nSueños lúcidos.\nSueños de comunicación con ancestros.\nSueños de apertura de “caminos blancos”, para recibir orientación o señales."
+    },
+    {
       "nombre": "Mapacho",
       "nombre_cientifico": "Nicotiana rustica",
-      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": false,
       "fotos": [
@@ -152,6 +171,7 @@
         "/imagenes/mapacho-3.jpg",
         "/imagenes/mapacho-4.jpg"
       ],
+      "biotipo": "Hierba.",
       "origen": "Sudamérica.",
       "otros_nombres": "Picietl (náhuatl), yetl o quauhyetl (náhuatl), k'uts (maya), uskut o a'xcu't (totonaco); tabaco silvestre.",
       "otros_datos": "Es considerada la planta chamánica número uno, entre las etnias sudamericanas.\nSe evita su uso recreativo o impulsivo.\nSe aborda con respeto ceremonial, intención, mesura.\nUsada en dietas amazónicas, curanderismo profundo, purga y contacto espiritual directo.",
@@ -191,7 +211,6 @@
     {
       "nombre": "Tabaco común",
       "nombre_cientifico": "Nicotiana x tabacum",
-      "biotipo": "Hierba.",
       "publicado": true,
       "en_preparacion": false,
       "fotos": [
@@ -200,6 +219,7 @@
         "/imagenes/tabaco-2.jpg",
         "/imagenes/tabaco-3.jpg"
       ],
+      "biotipo": "Hierba.",
       "origen": "Sudamérica (Bolivia, norte de Argentina, sur de Perú), híbrida de N. sylvestris y una especie cercana a N. tomentosiformis.",
       "otros_nombres": "Tobacco, sayri (quechua), petÿ (guaraní), petum o petume (tupí), yetl o quauhyetl (náhuatl), k'uts (maya), uskut o a'xcu't (totonaco); tabaco cultivado.",
       "otros_datos": "Es considerada la planta chamánica número uno, entre las etnias sudamericanas.\nSe evita su uso recreativo o impulsivo.\nSe aborda con respeto ceremonial, intención, mesura.\nUsada en ofrendas, rezos, limpieza energética suave, sahumos y acompañamiento cotidiano.",
@@ -239,13 +259,13 @@
     {
       "nombre": "Zacatechichi",
       "nombre_cientifico": "Calea zacatechichi",
-      "biotipo": "Arbusto.",
       "publicado": true,
       "en_preparacion": true,
       "fotos": [
         "/imagenes/zacatechichi-1.jpg",
         "/imagenes/zacatechichi-2.jpg"
       ],
+      "biotipo": "Arbusto.",
       "origen": "México, Costa Rica.",
       "otros_nombres": "Hierba de los sueños.",
       "precauciones": "Posible nefrotoxicidad.",
