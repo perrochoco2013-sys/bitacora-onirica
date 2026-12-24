@@ -602,4 +602,25 @@ main > .ficha { padding-top: 0; }
 .tarjeta .nuevo { position: absolute; top: 10px; right: 10px; }
 @media (max-width: 760px) { .novedades summary { width: 42px; padding: 0; justify-content: center; } .novedades summary span { display: none; } .novedades .desplegable ul { grid-template-columns: 1fr; } }
 @media (max-width: 350px) { .logo { flex: none; } .logo img { width: 36px; height: 36px; } .fila .idioma b, .fila .idioma .flecha { display: none; } .fila .menu summary { padding: 0 9px; } .fila .boton { padding-inline: .7em; } .novedades summary { width: 38px; height: 38px; } }
-@media (min-width: 761px) and (max-width: 1000px) { .logo { flex: none; } .logo span { display: none; } .fila { gap: 10px; } .fila .boton { padding-inline: 1em; } .novedades summary { padding: 0 12px 0 10px; } }
+@media (min-width: 761px) and (max-width: 1080px) { .logo { flex: none; } .logo span { display: none; } .fila { gap: 10px; } .fila .boton { padding-inline: 1em; } .novedades summary { padding: 0 12px 0 10px; } }
+
+/* NOVEDADES y NUEVO: rojo, mayúsculas blancas y más grandes. En el celular va como franja bajo la barra, para que se lea la palabra */
+.novedades summary, .novedades[open] summary, .nuevo { background: #C8102E; color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.novedades[open] summary, .novedades summary:hover { background: #A30D25; }
+.novedades summary { height: 46px; padding: 0 20px 0 15px; font-size: 1.08rem; }
+.novedades svg { width: 25px; height: 25px; }
+.nuevo { padding: .4em .9em; font-size: 1rem; }
+.lista .nuevo { margin-left: 10px; }
+@media (min-width: 761px) and (max-width: 1080px) { .enlaces a:first-child { display: none; } .novedades summary { padding: 0 14px 0 11px; font-size: 1rem; } }
+@media (max-width: 760px) {
+  .fila { flex-wrap: wrap; padding-bottom: 0; }
+  .novedades { flex: 0 0 calc(100% + 2 * clamp(14px, 3vw, 32px)); margin-inline: calc(-1 * clamp(14px, 3vw, 32px)); }
+  .novedades summary, .novedades[open] summary { width: 100%; height: 42px; padding: 0; border-radius: 0; font-size: 1.05rem; }
+  .novedades summary span { display: inline; }
+  .barra:has(.novedades) .desplegable { max-height: calc(100dvh - 104px); }
+  html:has(.novedades) { scroll-padding-top: 112px; }
+  .nuevo { font-size: .88rem; }
+  .fila:not(:has(.novedades)) { padding-bottom: 8px; }
+}
+@media (max-width: 400px) { .novedades { flex-basis: calc(100% + 20px); margin-inline: -10px; } }
+@media (max-width: 350px) { .novedades { flex-basis: calc(100% + 16px); margin-inline: -8px; } }
