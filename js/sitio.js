@@ -10,7 +10,20 @@ const lista = x => Array.isArray(x) ? x : [];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const fechaLarga = f => { const d = new Date(f + 'T00:00:00Z'); if (dic) return d.toLocaleDateString(idioma === 'pt' ? 'pt-BR' : 'en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
-const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+// Novedades: lo que tenga «Novedad desde» en el panel se anuncia durante 30 días y después se quita solo
+const DIAS_NUEVO = 30;
+const esNuevo = e => {
+  if (!e.publicado || !/^\d{4}-\d\d-\d\d/.test(e.novedad || '')) return false;
+  const h = new Date(), dias = (Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) - Date.parse(String(e.novedad).slice(0, 10) + 'T00:00:00Z')) / 864e5;
+  return dias >= 0 && dias < DIAS_NUEVO;
+};
+const nuevo = si => si ? ` <span class="nuevo">${tr('Nuevo')}</span>` : '';
+function novedades(temas, s) {
+  const de = (x, escritos, k) => lista(escritos).filter(esNuevo).map(e => ({ titulo: e.titulo, desde: String(e.novedad), lugar: [x.titulo, k && (k.nombre || k.titulo)].filter(Boolean).join(' · '), imagen: e.imagen || k?.imagen || x.imagen, url: `/tema?t=${encodeURIComponent(x.direccion)}${k ? `&d=${k.ruta}` : ''}&e=${e.ruta}` }));
+  return temas.flatMap(x => [...de(x, x.escritos), ...lista(s[x.direccion]?.divisiones).filter(k => k.publicada !== false && k.titulo).flatMap(k => de(x, k.suenos, k))])
+    .sort((m, n) => n.desde.localeCompare(m.desde)).slice(0, 9);
+}
+const sinMovimiento =matchMedia('(prefers-reduced-motion: reduce)');
 const quieto = () => sinMovimiento.matches || document.documentElement.classList.contains('quieto');
 
 // ---------- Idioma: la base es español. Los otros salen de contenido/ingles.json y contenido/portugues.json (textos editables) y de INTERFAZ (botones y avisos) ----------
@@ -29,6 +42,7 @@ const INTERFAZ = { en: {
   'Preguntas frecuentes': 'Frequently asked questions', 'Cerrar': 'Close', 'Elige una pregunta': 'Pick a question', 'Hacer otra pregunta': 'Ask another question', 'Hablar por WhatsApp': 'Chat on WhatsApp', 'Fuentes:': 'Sources:',
   'Dejar mi reseña en Google': 'Leave a review on Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'No reviews yet. Yours could be the first!', 'Reseña de Google': 'Google review', 'Ver todas las reseñas en Google': 'See all reviews on Google', 'de 5 estrellas': 'out of 5 stars',
   'origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.': 'origin, traditional uses and precautions of this dream-related plant.',
+  'Novedades': 'What’s new', 'Nuevo': 'New',
   'Saltar al contenido': 'Skip to content', 'No pudimos cargar la página': 'We could not load the page', 'Vuelve a intentarlo en un momento.': 'Please try again in a moment.'
 }, pt: {
   'Temas': 'Temas', 'Menú': 'Menu', 'Inicio': 'Início', 'Contacto': 'Contato', 'Tienda': 'Loja', 'Música': 'Música', 'Principal': 'Principal', 'Panel': 'Painel', 'Redes': 'Redes sociais',
@@ -44,6 +58,7 @@ const INTERFAZ = { en: {
   'Preguntas frecuentes': 'Perguntas frequentes', 'Cerrar': 'Fechar', 'Elige una pregunta': 'Escolha uma pergunta', 'Hacer otra pregunta': 'Fazer outra pergunta', 'Hablar por WhatsApp': 'Falar pelo WhatsApp', 'Fuentes:': 'Fontes:',
   'Dejar mi reseña en Google': 'Deixar minha avaliação no Google', 'Todavía no hay reseñas. ¡La tuya puede ser la primera!': 'Ainda não há avaliações. A sua pode ser a primeira!', 'Reseña de Google': 'Avaliação do Google', 'Ver todas las reseñas en Google': 'Ver todas as avaliações no Google', 'de 5 estrellas': 'de 5 estrelas',
   'origen, usos tradicionales y precauciones de esta planta relacionada con los sueños.': 'origem, usos tradicionais e precauções desta planta relacionada com os sonhos.',
+  'Novedades': 'Novidades', 'Nuevo': 'Novo',
   'Saltar al contenido': 'Ir para o conteúdo', 'No pudimos cargar la página': 'Não conseguimos carregar a página', 'Vuelve a intentarlo en un momento.': 'Tente novamente em um momento.'
 } };
 const IDIOMAS = { es: ['Español', 'Idioma: español'], en: ['English', 'Language: English'], pt: ['Português', 'Idioma: português'] };
@@ -84,6 +99,7 @@ function cambiarIdioma(nuevo) {
 const precio = v => idioma === 'en' ? String(v).replace(/(\d)\.(?=\d{3}\b)/g, '$1,') : v;
 
 const ICONOS = {
+  novedades: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.500 13 9l5.500 2-5.500 2-2 5.500L9 13l-5.500-2L9 9z" fill="currentColor"/><path d="M18.500 15.500l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z" fill="currentColor"/></svg>',
   youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10.200 9.200v5.600l4.800-2.800z" fill="currentColor"/></svg>',
   instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".8" fill="currentColor"/></svg>',
   whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
@@ -93,7 +109,7 @@ const DIBUJOS = {
   libro: '<svg viewBox="0 0 150 150" aria-hidden="true"><path d="M75 62c-14-11-34-14-57-12v66c23-2 43 1 57 12 14-11 34-14 57-12V50c-23-2-43 1-57 12zM75 62v66"/><path d="M84 14a17 17 0 1 0 12 27 14 14 0 0 1-12-27z"/><path d="M32 68c11 0 20 2 29 6M32 84c11 0 20 2 29 6M118 68c-11 0-20 2-29 6M118 84c-11 0-20 2-29 6"/></svg>'
 };
 
-function marco(a, i, temas, g, r, idiomas) {
+function marco(a, i, temas, g, r, idiomas, nuevos) {
   const actual = new URLSearchParams(location.search).get('t'), conMusica = a.musica?.activa, conTienda = g.activa;
   // La barra sigue el orden de la portada y usa los mismos títulos que se editan en el panel
   const pestanas = temas.filter(x => x.en_barra);
@@ -109,7 +125,9 @@ function marco(a, i, temas, g, r, idiomas) {
     <nav class="enlaces" aria-label="${tr('Principal')}"><a href="/">${tr('Inicio')}</a>${contacto}</nav>
     ${idiomas.length > 1 ? selectorIdioma(idiomas) : ''}
     ${conMusica ? `<button class="sonido" type="button" aria-pressed="false" aria-label="${tr('Música')}"><i></i><i></i><i></i><i></i></button>` : ''}
-    ${conTienda ? `<a class="boton" href="/#tienda">${tr('Tienda')}</a>` : ''}</div>
+    ${conTienda ? `<a class="boton" href="/#tienda">${tr('Tienda')}</a>` : ''}
+    ${nuevos.length ? `<details class="novedades"><summary aria-label="${tr('Novedades')}">${ICONOS.novedades}<span>${tr('Novedades')}</span></summary>
+      <nav class="desplegable" aria-label="${tr('Novedades')}"><ul>${nuevos.map(e => `<li><a href="${enlace(e.url)}"><img src="${enlace(e.imagen)}" alt=""><span><b>${esc(e.titulo)}</b><small>${esc(e.lugar)}</small></span></a></li>`).join('')}</ul></nav></details>` : ''}</div>
     <nav class="categorias" aria-label="${tr('Secciones de la página')}">${secciones.map(([url, titulo, activa]) => `<a href="${url}" ${activa ? 'aria-current="true"' : ''}>${esc(titulo)}</a>`).join('')}</nav>`;
   const menu = $('.menu');
   if (idiomas.length > 1) {
@@ -117,6 +135,11 @@ function marco(a, i, temas, g, r, idiomas) {
     selector.querySelectorAll('button').forEach(b => { b.onclick = () => { if (b.lang === idioma) selector.open = false; else cambiarIdioma(b.lang); }; });
     document.addEventListener('click', e => { if (!selector.contains(e.target)) selector.open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && selector.open) { selector.open = false; $('summary', selector).focus(); } });
+  }
+  if (nuevos.length) {
+    const caja = $('.novedades');
+    document.addEventListener('click', e => { if (!caja.contains(e.target) || e.target.closest('.desplegable a')) caja.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && caja.open) { caja.open = false; $('summary', caja).focus(); } });
   }
   const marcada = $('.categorias [aria-current]');
   if (marcada) marcada.parentNode.scrollLeft = marcada.offsetLeft - (marcada.parentNode.clientWidth - marcada.offsetWidth) / 2;
@@ -324,7 +347,7 @@ function paraBuscadores(ruta, descripcion) {
 // Temas ordenados en divisiones: cada uno tiene su propio archivo en /contenido y su propia sección en el panel
 const CON_DIVISIONES = ['mis-suenos', 'suenos-ajenos'];
 function rejillaDivisiones(divisiones, raiz) {
-  return `<section class="temas" aria-label="${tr('Divisiones de sueños')}"><div class="rejilla">${divisiones.map(k => `<a class="tarjeta" href="${raiz}&d=${k.ruta}"><div class="foto">${k.imagen ? `<img src="${enlace(k.imagen)}" alt="" loading="lazy">` : ''}</div><div><h3${/\S{14}/.test(k.nombre || k.titulo) ? ' class="larga"' : ''}>${esc(k.nombre || k.titulo)}</h3><p>${esc(k.descripcion)}</p></div></a>`).join('')}</div></section>`;
+  return `<section class="temas" aria-label="${tr('Divisiones de sueños')}"><div class="rejilla">${divisiones.map(k => `<a class="tarjeta" href="${raiz}&d=${k.ruta}"><div class="foto">${k.imagen ? `<img src="${enlace(k.imagen)}" alt="" loading="lazy">` : ''}${nuevo(lista(k.suenos).some(esNuevo))}</div><div><h3${/\S{14}/.test(k.nombre || k.titulo) ? ' class="larga"' : ''}>${esc(k.nombre || k.titulo)}</h3><p>${esc(k.descripcion)}</p></div></a>`).join('')}</div></section>`;
 }
 
 function tema(a, t, f, s) {
@@ -360,7 +383,7 @@ function tema(a, t, f, s) {
   const portada = division || { titulo: x.titulo, imagen: x.imagen, descripcion: suenos.texto || x.descripcion }, conRejilla = plantas.length || (divisiones.length && !division);
   escritos.sort((m, n) => String(n.fecha || '').localeCompare(String(m.fecha || '')));
   caja.innerHTML = `${migas}<section class="cabecera"><img src="${enlace(portada.imagen || x.imagen)}" alt=""><div><h1>${esc(portada.titulo)}</h1><p>${esc(portada.descripcion)}</p></div></section>
-  ${plantas.length ? rejillaPlantas(plantas, base) : ''}${divisiones.length && !division ? rejillaDivisiones(divisiones, raiz) : ''}<div class="lectura ${conRejilla ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${k.ruta}"><h2>${esc(k.titulo)}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : conRejilla ? '' : `<h2>${tr('Próximamente')}</h2><p>${tr(division ? 'Muy pronto habrá sueños en esta división.' : 'Muy pronto habrá escritos sobre este tema.')}</p>`}<p>${division ? `<a href="${raiz}">${tr('← Ver todas las divisiones')}</a>` : `<a href="/#temas">${tr('← Ver todos los temas')}</a>`}</p></div>`;
+  ${plantas.length ? rejillaPlantas(plantas, base) : ''}${divisiones.length && !division ? rejillaDivisiones(divisiones, raiz) : ''}<div class="lectura ${conRejilla ? 'volver' : ''}">${escritos.length ? `<ul class="lista">${escritos.map(k => `<li><a href="${base}&e=${k.ruta}"><h2>${esc(k.titulo)}${nuevo(esNuevo(k))}</h2>${dia(k.fecha)}</a></li>`).join('')}</ul>` : conRejilla ? '' : `<h2>${tr('Próximamente')}</h2><p>${tr(division ? 'Muy pronto habrá sueños en esta división.' : 'Muy pronto habrá escritos sobre este tema.')}</p>`}<p>${division ? `<a href="${raiz}">${tr('← Ver todas las divisiones')}</a>` : `<a href="/#temas">${tr('← Ver todos los temas')}</a>`}</p></div>`;
 }
 
 // ---------- Chat de preguntas frecuentes: las respuestas se escriben en el panel, no usa inteligencia artificial ----------
@@ -420,8 +443,9 @@ function chat(a, c) {
       $('.saltar').textContent = tr('Saltar al contenido');
     }
     const [a, i, t, g, f] = crudos.map(traducir), r = traducir(r0);
-    marco(a, i, lista(t.temas), g, r, idiomas);
-    if (document.body.dataset.pagina === 'tema') tema(a, t, f, Object.fromEntries(CON_DIVISIONES.map((n, k) => [n, traducir(s0[k])]))); else inicio(a, i, t, g, r);
+    const s = Object.fromEntries(CON_DIVISIONES.map((n, k) => [n, traducir(s0[k])]));
+    marco(a, i, lista(t.temas), g, r, idiomas, novedades(lista(t.temas), s));
+    if (document.body.dataset.pagina === 'tema') tema(a, t, f, s); else inicio(a, i, t, g, r);
     cargar('chat').then(c => chat(a, traducir(c))).catch(() => {}); // si falta el archivo, la página sigue igual
     if (location.hash.length > 1) {
       await Promise.allSettled([...document.images].map(f => f.decode()));
