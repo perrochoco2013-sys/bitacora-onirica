@@ -107,6 +107,7 @@ content:
               - { name: titulo, label: Título, type: string, required: true }
               - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
               - { name: fecha, label: Fecha, type: date }
+              - { name: novedad, label: Novedad desde, type: date, description: 'Pon el día en que lo subes: sale en «Novedades» y con la etiqueta «Nuevo» durante 30 días, y después se quita solo. Vacío = sin etiqueta.' }
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
               - name: ingles
@@ -164,6 +165,7 @@ content:
               - { name: titulo, label: Título del sueño, type: string, required: true }
               - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
               - { name: fecha, label: Fecha, type: date }
+              - { name: novedad, label: Novedad desde, type: date, description: 'Pon el día en que lo subes: sale en «Novedades» y con la etiqueta «Nuevo» durante 30 días, y después se quita solo. Vacío = sin etiqueta.' }
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
               - name: ingles
@@ -235,6 +237,7 @@ content:
               - { name: titulo, label: Título del sueño, type: string, required: true }
               - { name: publicado, label: Publicado (apagado = borrador), type: boolean }
               - { name: fecha, label: Fecha, type: date }
+              - { name: novedad, label: Novedad desde, type: date, description: 'Pon el día en que lo subes: sale en «Novedades» y con la etiqueta «Nuevo» durante 30 días, y después se quita solo. Vacío = sin etiqueta.' }
               - { name: imagen, label: Foto (opcional), type: image }
               - { name: texto, label: Texto, type: rich-text, options: { format: html } }
               - name: ingles
