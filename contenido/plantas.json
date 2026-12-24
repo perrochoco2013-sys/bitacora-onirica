@@ -84,7 +84,7 @@
       ],
       "biotipo": "Hierba.",
       "origen": "Zonas templadas de Europa y Asia (incluyendo Asia oriental y occidental/Siberia), norte de África.",
-      "otros_nombres": "Mugwort, artemisia, altamisa.",
+      "otros_nombres": "Artemisia, altamisa.",
       "parte_empleada": "Hojas y flores.",
       "polaridad": "Femenina.",
       "propiedades": "Estimular la mente.\nSueños vívidos.\nSueños lúcidos.\nFavorecer el recuerdo onírico.\nFacilitar estados meditativos o de trance ligero.\nProteger lugares de descanso.",
@@ -93,18 +93,24 @@
       "ingles": {
         "nombre": "Mugwort",
         "biotipo": "Herb.",
+        "origen": "Temperate regions of Europe and Asia (including East and West Asia/Siberia), North Africa.",
         "otros_nombres": "Artemisia. In Spanish: artemisa, altamisa.",
         "parte_empleada": "Leaves and flowers.",
         "polaridad": "Feminine.",
-        "formatos": "Infusion, decoction.\nMother tincture.\nSachet or full pillow.\nBundle of its stalks."
+        "propiedades": "Stimulate the mind.\nVivid dreams.\nLucid dreams.\nEnhance dream recall.\nFacilitate meditative or light trance states.\nProtect resting places.",
+        "formatos": "Infusion, decoction.\nMother tincture.\nSachet or full pillow.\nBundle of its stalks.",
+        "precauciones": "In case of allergy to Asteraceae (daisy family).\nDuring pregnancy or if trying to conceive, due to possible uterine stimulation.\nHigh or continuous doses may alter the menstrual cycle."
       },
       "portugues": {
         "nombre": "Artemísia",
         "biotipo": "Erva.",
+        "origen": "Zonas temperadas da Europa e da Ásia (incluindo Ásia Oriental e Ocidental/Sibéria), norte da África.",
         "otros_nombres": "Em espanhol: artemisa, altamisa. Em inglês: mugwort.",
         "parte_empleada": "Folhas e flores.",
         "polaridad": "Feminina.",
-        "formatos": "Infusão, decocção.\nTintura-mãe.\nSachê ou travesseiro inteiro.\nRamo das suas hastes."
+        "propiedades": "Estimular a mente.\nSonhos vívidos.\nSonhos lúcidos.\nFavorecer a recordação onírica (ou lembrança dos sonhos).\nFacilitar estados meditativos ou de transe leve.\nProteger locais de descanso.",
+        "formatos": "Infusão, decocção.\nTintura-mãe.\nSachê ou travesseiro inteiro.\nRamo das suas hastes.",
+        "precauciones": "Em caso de alergia a asteráceas.\nNa gravidez ou se desejar engravidar, devido à possível estimulação uterina.\nDoses altas ou contínuas podem alterar o ciclo."
       }
     },
     {
