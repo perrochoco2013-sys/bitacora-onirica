@@ -1,5 +1,4 @@
 {
-  "texto": "",
   "divisiones": [
     {
       "nombre": "De naturaleza",
@@ -7,7 +6,6 @@
       "descripcion": "Plantas, espacios naturales, ecología...",
       "imagen": "/imagenes/sueno-de-naturaleza.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of nature",
         "titulo": "Dreams of nature",
@@ -23,9 +21,8 @@
       "nombre": "De animales",
       "titulo": "Sueños de animales",
       "descripcion": "Animales, tótems, ecología, ideas codificadas",
-      "imagen": "/imagenes/sueno-de-animales.jpg",
+      "imagen": "/imagenes/zorro-chilote-1.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of animals",
         "titulo": "Dreams of animals",
@@ -43,7 +40,6 @@
       "descripcion": "Ghobs, niksas, paraldas, djinnes, devas, elementos",
       "imagen": "/imagenes/sueno-de-elementales.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of elementals",
         "titulo": "Dreams of elementals",
@@ -61,7 +57,6 @@
       "descripcion": "Espacios de descanso, recuperación, nutrición",
       "imagen": "/imagenes/sueno-de-restauracion.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of restoration",
         "titulo": "Dreams of restoration",
@@ -74,30 +69,11 @@
       }
     },
     {
-      "nombre": "Sueños azules",
-      "titulo": "Sueños azules",
-      "descripcion": "Sueños cósmicos, divinos, de iluminación",
-      "imagen": "/imagenes/sueno-azules.jpg",
-      "publicada": true,
-      "suenos": [],
-      "ingles": {
-        "nombre": "Blue dreams",
-        "titulo": "Blue dreams",
-        "descripcion": "Cosmic, divine and enlightenment dreams"
-      },
-      "portugues": {
-        "nombre": "Sonhos azuis",
-        "titulo": "Sonhos azuis",
-        "descripcion": "Sonhos cósmicos, divinos, de iluminação"
-      }
-    },
-    {
       "nombre": "Sueños grises",
       "titulo": "Sueños grises",
       "descripcion": "Sueños de dimensiones inferiores",
       "imagen": "/imagenes/sueno-grises.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Grey dreams",
         "titulo": "Grey dreams",
@@ -113,9 +89,8 @@
       "nombre": "De seres superiores",
       "titulo": "Sueños de seres superiores",
       "descripcion": "Encuentros con seres luminosos, sabios, guías o bodhisattvas",
-      "imagen": "/imagenes/sueno-de-seres-superiores.jpg",
+      "imagen": "/imagenes/ai-art-aiart-digitalart-1.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of higher beings",
         "titulo": "Dreams of higher beings",
@@ -133,7 +108,6 @@
       "descripcion": "Sombras, demonios, encapuchados, defectos...",
       "imagen": "/imagenes/sueno-de-entidades-oscuras.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of dark entities",
         "titulo": "Dreams of dark entities",
@@ -151,7 +125,6 @@
       "descripcion": "OVNIs, extraterrestres, vida en otros planetas...",
       "imagen": "/imagenes/sueno-de-extraterrestres.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of extraterrestrials",
         "titulo": "Dreams of extraterrestrials",
@@ -169,7 +142,6 @@
       "descripcion": "Mensajes codificados en imágenes o en números, alegorías",
       "imagen": "/imagenes/sueno-metaforicos.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Metaphorical",
         "titulo": "Metaphorical dreams",
@@ -187,7 +159,6 @@
       "descripcion": "Avisos importantes para la vida personal",
       "imagen": "/imagenes/sueno-mensajes-personales.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Personal messages",
         "titulo": "Dreams with personal messages",
@@ -205,7 +176,6 @@
       "descripcion": "Avisos para personas cercanas o conocidos",
       "imagen": "/imagenes/sueno-mensajes-para-otros.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Messages for others",
         "titulo": "Dreams with messages for others",
@@ -223,7 +193,6 @@
       "descripcion": "Deidades étnicas, personajes del folclor",
       "imagen": "/imagenes/sueno-de-seres-mitologicos.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of mythological beings",
         "titulo": "Dreams of mythological beings",
@@ -241,7 +210,6 @@
       "descripcion": "Danza, escultura, escritura, pintura, dibujo, canto, manualidades",
       "imagen": "/imagenes/sueno-artisticos.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Artistic",
         "titulo": "Artistic dreams",
@@ -259,7 +227,6 @@
       "descripcion": "Sueños donde somos conscientes, en distintos niveles, de que estamos soñando",
       "imagen": "/imagenes/sueno-lucidos.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Lucid",
         "titulo": "Lucid dreams",
@@ -277,7 +244,6 @@
       "descripcion": "Muestran situaciones que no han sucedido y que posteriormente se confirman",
       "imagen": "/imagenes/sueno-precognitivos.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Precognitive",
         "titulo": "Precognitive dreams",
@@ -295,7 +261,6 @@
       "descripcion": "Contacto con personas o animales desencarnados",
       "imagen": "/imagenes/sueno-mediumnicos.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Mediumistic",
         "titulo": "Mediumistic dreams",
@@ -313,7 +278,6 @@
       "descripcion": "Espacios neutrales, que están entre dos espacios definidos",
       "imagen": "/imagenes/sueno-en-espacios-liminales.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "In liminal spaces",
         "titulo": "Dreams in liminal spaces",
@@ -331,7 +295,6 @@
       "descripcion": "Vidas pasadas, paralelas, cercanas, futuras, posibilidades",
       "imagen": "/imagenes/sueno-de-otras-vidas.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of other lives",
         "titulo": "Dreams of other lives",
@@ -349,7 +312,6 @@
       "descripcion": "Medicina natural o alópata, fórmulas medicinales, explicaciones de enfermedades",
       "imagen": "/imagenes/sueno-de-medicina.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of medicine",
         "titulo": "Dreams of medicine",
@@ -367,7 +329,6 @@
       "descripcion": "Rituales o ceremonias, individuales o grupales, uso de objetos o instrumentos",
       "imagen": "/imagenes/sueno-de-rituales.jpg",
       "publicada": true,
-      "suenos": [],
       "ingles": {
         "nombre": "Of rituals",
         "titulo": "Dreams of rituals",
@@ -377,24 +338,6 @@
         "nombre": "De rituais",
         "titulo": "Sonhos de rituais",
         "descripcion": "Rituais ou cerimônias, individuais ou em grupo, uso de objetos ou instrumentos"
-      }
-    },
-    {
-      "nombre": "Con triadas",
-      "titulo": "Sueños con triadas",
-      "descripcion": "Sueños con el número tres, triadas de objetos, personas, periodos, etc.",
-      "imagen": "/imagenes/sueno-con-triadas.jpg",
-      "publicada": true,
-      "suenos": [],
-      "ingles": {
-        "nombre": "With triads",
-        "titulo": "Dreams with triads",
-        "descripcion": "Dreams with the number three, triads of objects, people, periods, etc."
-      },
-      "portugues": {
-        "nombre": "Com tríades",
-        "titulo": "Sonhos com tríades",
-        "descripcion": "Sonhos com o número três, tríades de objetos, pessoas, períodos, etc."
       }
     }
   ]
