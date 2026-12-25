@@ -80,7 +80,7 @@
       "nombre": "Artemisa",
       "nombre_cientifico": "Artemisia vulgaris",
       "publicado": true,
-      "en_preparacion": true,
+      "en_preparacion": false,
       "fotos": [
         "/imagenes/img-7500.jpg",
         "/imagenes/img-7501.jpg"
@@ -88,20 +88,24 @@
       "biotipo": "Hierba.",
       "origen": "Zonas templadas de Europa y Asia (incluyendo Asia oriental y occidental/Siberia), norte de África.",
       "otros_nombres": "Artemisia, altamisa.",
+      "otros_datos": "Se la relaciona con \"brujería de cerco\" (\"hedge witchcraft\", en inglés), es decir, aquella que permite mayor cercanía entre el mundo de los visible y el invisible.",
       "parte_empleada": "Hojas y flores.",
       "polaridad": "Femenina.",
       "propiedades": "Estimular la mente.\nSueños vívidos.\nSueños lúcidos.\nFavorecer el recuerdo onírico.\nFacilitar estados meditativos o de trance ligero.\nProteger lugares de descanso.",
       "formatos": "Infusión, decocción.\nTintura madre.\nSaquito o almohada completa.\nRamo de sus varas.",
+      "uso_onirico": "Se bebe una infusión de milenrama antes de acostarse.\nSe toman unas 10-15 de su tintura madre, antes de dormir.\nSe pone un saquito bajo la almohada.\nAntes de dormir, se le pueden hacer preguntas que se desea sean respondidas.\nSe rellena una almohada con ella y se usa cuando se quiere tener sueños reveladores.\nSe cuelga en el umbral de los lugares de descanso, para proteger el sueño.\n",
       "precauciones": "En caso de alergia a asteráceas.\nEn embarazo o si se desea quedar embarazada, por posible estimulación uterina.\nDosis altas o continuas pueden alterar el ciclo.",
       "ingles": {
         "nombre": "Mugwort",
         "biotipo": "Herb.",
         "origen": "Temperate regions of Europe and Asia (including East and West Asia/Siberia), North Africa.",
         "otros_nombres": "Artemisia. In Spanish: artemisa, altamisa.",
+        "otros_datos": "It is associated with \"hedge witchcraft\"—that is, the practice that allows a closer connection between the visible and the invisible worlds.",
         "parte_empleada": "Leaves and flowers.",
         "polaridad": "Feminine.",
         "propiedades": "Stimulate the mind.\nVivid dreams.\nLucid dreams.\nEnhance dream recall.\nFacilitate meditative or light trance states.\nProtect resting places.",
         "formatos": "Infusion, decoction.\nMother tincture.\nSachet or full pillow.\nBundle of its stalks.",
+        "uso_onirico": "Drink an infusion of yarrow before going to bed.\nTake about 10–15 drops of its mother tincture before sleeping.\nPlace a small sachet under the pillow.\nBefore going to sleep, you can ask it questions you wish to have answered.\nStuff a pillow with it and use it when you want to have revelatory dreams.\nHang it on the threshold of resting places to protect sleep.",
         "precauciones": "In case of allergy to Asteraceae (daisy family).\nDuring pregnancy or if trying to conceive, due to possible uterine stimulation.\nHigh or continuous doses may alter the menstrual cycle."
       },
       "portugues": {
@@ -109,10 +113,12 @@
         "biotipo": "Erva.",
         "origen": "Zonas temperadas da Europa e da Ásia (incluindo Ásia Oriental e Ocidental/Sibéria), norte da África.",
         "otros_nombres": "Em espanhol: artemisa, altamisa. Em inglês: mugwort.",
+        "otros_datos": "Ela é associada à \"bruxaria de cerca\" (hedge witchcraft, em inglês), ou seja, aquela que permite maior proximidade entre o mundo do visível e o do invisível.",
         "parte_empleada": "Folhas e flores.",
         "polaridad": "Feminina.",
         "propiedades": "Estimular a mente.\nSonhos vívidos.\nSonhos lúcidos.\nFavorecer a recordação onírica (ou lembrança dos sonhos).\nFacilitar estados meditativos ou de transe leve.\nProteger locais de descanso.",
         "formatos": "Infusão, decocção.\nTintura-mãe.\nSachê ou travesseiro inteiro.\nRamo das suas hastes.",
+        "uso_onirico": "Bebe-se uma infusão de milefólio antes de deitar.\nTomam-se cerca de 10 a 15 gotas de sua tintura-mãe antes de dormir.\nColoca-se um saquinho debaixo do travesseiro.\nAntes de dormir, podem-se fazer a ela perguntas que se deseja ver respondidas.\nEnche-se um travesseiro com ela e usa-se quando se quer ter sonhos reveladores.\nPendura-se na soleira dos locais de descanso para proteger o sono.",
         "precauciones": "Em caso de alergia a asteráceas.\nNa gravidez ou se desejar engravidar, devido à possível estimulação uterina.\nDoses altas ou contínuas podem alterar o ciclo."
       }
     },
