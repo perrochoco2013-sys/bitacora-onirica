@@ -71,6 +71,16 @@
       "imagen": "/imagenes/chamanismo.jpg",
       "en_barra": false,
       "fichas_de_plantas": false,
+      "escritos": [
+        {
+          "titulo": "Los sueños azules y los machis",
+          "publicado": false,
+          "fecha": "2026-12-25",
+          "novedad": "2026-12-25",
+          "imagen": "/imagenes/puente-de-gloria-1923-nikolai-roerich.jpg",
+          "texto": "<p>Se dice que las/los machis, antes de revelárseles su misión, los visita un sueño azul. Azul como su bandera con la estrella de ocho puntas, azul como el cielo que veneran, azul como sus atavíos para el llellipun, nguillatun, machitun. Este color sería el más importante en su cosmovisión.</p>"
+        }
+      ],
       "ingles": {
         "titulo": "Dreams and shamanism",
         "descripcion": "How shamans from different peoples around the world experience the dream world."
