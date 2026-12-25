@@ -120,7 +120,7 @@
       "nombre": "Hipérico",
       "nombre_cientifico": "Hypericum perforatum",
       "publicado": true,
-      "en_preparacion": true,
+      "en_preparacion": false,
       "fotos": [
         "/imagenes/hierba-san-juan-hypericum-perforatum-flor-es-importante-planta-medicinal-332061-1074.jpg",
         "/imagenes/hiperico-1.jpg",
