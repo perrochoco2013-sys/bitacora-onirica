@@ -145,8 +145,9 @@
         "otros_datos": "Its fat-soluble compound that most influences dream activity and lucidity is hyperforin (in synergy with hypericin).",
         "parte_empleada": "Post-anthesis flowers. If gathered during anthesis, it is said to cause nervous excitement instead of relaxation; hence the name “crazy herb”, after the agitation it causes in animals that eat it in full bloom.",
         "polaridad": "Masculine and feminine.",
-        "propiedades": "Visionary dreams.\nVivid dreams.\n",
-        "formatos": "Infusion, decoction.\nMother tincture.\nInfused oil.\nSachet or full pillow.\nBundle of its stalks.",
+        "propiedades": "Revelation dreams.\nVivid dreams.\n",
+        "formatos": "Mother tincture.\nInfused oil.",
+        "uso_onirico": "Dilute drops of mother tincture in warm water before bedtime.\nTake drops of infused oil before bedtime.",
         "precauciones": "Phototoxic if used in excess.\nIt can interact with many medicines, including antidepressants and contraceptives. Ask a health professional before using it."
       },
       "portugues": {
@@ -157,8 +158,9 @@
         "otros_datos": "Seu composto lipossolúvel que mais influencia a atividade onírica e a lucidez é a hiperforina (em sinergia com a hipericina).",
         "parte_empleada": "Flores na fase de pós-antese. Diz-se que, se colhidas durante a antese, provocam excitação nervosa em vez de relaxamento; daí o nome “erva louca”, pela agitação que causa nos animais que a consomem em plena floração.",
         "polaridad": "Masculina e feminina.",
-        "propiedades": "Sonhos visionários.\nSonhos vívidos.\n",
-        "formatos": "Infusão, decocção.\nTintura-mãe.\nÓleo macerado.\nSachê ou travesseiro inteiro.\nRamo das suas hastes.",
+        "propiedades": "Sonhos de revelação.\nSonhos vívidos.\n",
+        "formatos": "Tintura-mãe.\nÓleo macerado.",
+        "uso_onirico": "Diluir em água morna gotas de tintura-mãe, antes de dormir.\nConsumir gotas de oleato, antes de dormir.",
         "precauciones": "Fototóxico se usado em excesso.\nPode interagir com muitos medicamentos, incluindo antidepressivos e anticoncepcionais. Consulte um profissional de saúde antes de usar."
       }
     },
