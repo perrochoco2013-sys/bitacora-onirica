@@ -211,6 +211,24 @@
       "descripcion": "Avisos importantes para la vida personal",
       "imagen": "/imagenes/sueno-mensajes-personales.jpg",
       "publicada": true,
+      "suenos": [
+        {
+          "titulo": "Vocación",
+          "publicado": true,
+          "fecha": "2017-04-18",
+          "novedad": "2026-12-26",
+          "imagen": "/imagenes/suenio.jpeg",
+          "texto": "<p>Una noche, antes de acostarme y por sugerencia de mi amiga Simona, pedí al mapacho que ella me había regalado un sueño donde me revelara mi vocación, mi misión en la vida. Mi amiga me enseñó un cantito que se le debe decir al elemental de la planta, de modo que la petición funcione mejor, y era el siguiente: \"Sinchi, sinchi, tabaquito. Sinchi, sinchi, negrito\", completando con la solicitud \"dame un sueño donde me muestres mi vocación, mi camino de vida\". Me fui a dormir.<br>     En el sueño que tuve vi un marco de madera simple, rectangular, en vertical, de interior blanco, en cuya mitad superior estaba la bandera de Palestina, y en inferior había un semicírculo negro con la curva a la derecha, como si fuera una media luna creciente. Realmente no entendí el mensaje.<br><br>Otra noche, unos días después, hice el mismo canto al mapacho. El sueño de esa noche me mostró un bolígrafo grueso, en cuya parte superior había un accesorio, una plaquita redonda con exactamente la misma figura como de media luna.<br><br>A la fecha, lo único que quizás puedo deducir de esas imágenes es que debo viajar a la tierra de mis antepasados (por lado paterno) y que haber iniciado este blog de sueños ha sido una excelente decisión.</p>",
+          "ingles": {
+            "titulo": "Vocation",
+            "texto": "<p>One night, before going to bed and at the suggestion of my friend Simona, I asked the mapacho she had gifted me for a dream that would reveal my vocation, my mission in life. My friend taught me a little chant to say to the plant's elemental so that the request would work better, and it went like this: <em>\"Sinchi, sinchi, tabaquito. Sinchi, sinchi, negrito\"</em> (Strong, strong little tobacco. Strong, strong little black one), completing it with the request: <em>\"give me a dream where you show me my vocation, my life path.\"</em> Then I went to sleep.</p><p>In the dream I had, I saw a simple, rectangular wooden frame positioned vertically, with a white interior. In its upper half was the flag of Palestine, and in the lower half was a black semicircle curving to the right, like a waxing crescent moon. I didn't really understand the message.</p><p>Another night, a few days later, I sang the same chant to the mapacho. That night's dream showed me a thick ballpoint pen, which had an accessory at the top—a small round plaque with that exact same crescent-like shape.</p><p>To date, the only thing I can perhaps deduce from these images is that I must travel to the land of my ancestors (on my paternal side) and that starting this dream blog has been an excellent decision.</p>"
+          },
+          "portugues": {
+            "titulo": "Vocação",
+            "texto": "<p>Certa noite, antes de me deitar e por sugestão da minha amiga Simona, pedi ao mapacho que ela havia me dado de presente um sonho no qual me revelasse a minha vocação, a minha missão na vida. Minha amiga me ensinou um cantinho que se deve dizer ao elemental da planta, para que o pedido funcione melhor, e era o seguinte: <em>\"Sinchi, sinchi, tabaquito. Sinchi, sinchi, negrito\"</em>, completando com o pedido <em>\"dá-me um sonho onde me mostres a minha vocação, o meu caminho de vida\"</em>. Fui dormir.</p><p>No sonho que tive, vi uma moldura de madeira simples, retangular, na vertical, com o interior branco, em cuja metade superior estava a bandeira da Palestina, e na inferior havia um semicírculo preto com a curva para a direita, como se fosse uma meia-lua crescente. Realmente não entendi a mensagem.</p><p>Outra noite, alguns dias depois, fiz o mesmo canto ao mapacho. O sonho daquela noite me mostrou uma caneta esferográfica grossa, em cuja parte superior havia um acessório, uma plaquinha redonda com exatamente a mesma figura de meia-lua.</p><p>Até hoje, a única coisa que talvez eu consiga deduzir dessas imagens é que devo viajar para a terra dos meus antepassados (pelo lado paterno) e que ter iniciado este blog de sonhos foi uma excelente decisão.</p>"
+          }
+        }
+      ],
       "ingles": {
         "nombre": "Personal messages",
         "titulo": "Dreams with personal messages",
