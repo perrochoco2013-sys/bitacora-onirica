@@ -276,18 +276,18 @@
     {
       "nombre": "En espacios liminales",
       "titulo": "Sueños en espacios liminales",
-      "descripcion": "Espacios neutrales, que están entre dos espacios definidos",
+      "descripcion": "Escenarios neutrales que están entre dos lugares definidos",
       "imagen": "/imagenes/sueno-en-espacios-liminales.jpg",
       "publicada": true,
       "ingles": {
         "nombre": "In liminal spaces",
         "titulo": "Dreams in liminal spaces",
-        "descripcion": "Neutral spaces that lie between two defined spaces"
+        "descripcion": "Neutral settings that lie between two defined places"
       },
       "portugues": {
         "nombre": "Em espaços liminares",
         "titulo": "Sonhos em espaços liminares",
-        "descripcion": "Espaços neutros, que ficam entre dois espaços definidos"
+        "descripcion": "Cenários neutros situados entre dois lugares definidos"
       }
     },
     {
