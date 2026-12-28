@@ -1,5 +1,5 @@
 {
-  "nota": "Estas fichas reúnen usos tradicionales y experiencias oníricas. No reemplazan la orientación de un profesional de la salud.\nNunca sugeriremos fumar las plantas, sin importar si es uno de los métodos empleados tradicionalmente para inducir estados oníricos o visionarios. Reservamos esta forma exclusivamente a chamanes o a personas que manejen conocimiento chamánico confiable.",
+  "nota": "Estas fichas reúnen usos tradicionales y experiencias oníricos. No incluimos plantas que mejoran el descanso o ayudan al buen dormir.\nNunca sugeriremos fumar las plantas, sin importar si es uno de los métodos empleados tradicionalmente para inducir estados oníricos o visionarios. Reservamos esta forma exclusivamente a chamanes o a personas que manejen conocimiento chamánico confiable.\nEsta información no reemplaza la orientación de un profesional de la salud.",
   "plantas": [
     {
       "nombre": "Milenrama",
@@ -183,16 +183,16 @@
       ],
       "biotipo": "Hierba",
       "origen": "Sur de África, principalmente de la provincia del Cabo Oriental de Sudáfrica, y con referencias que también la sitúan en valles fluviales del Cabo Occidental.",
-      "otros_nombres": "Raíz africana de los sueños.",
-      "parte_empleada": "Raíz deshidratada.",
-      "propiedades": "Facilitar la adivinación.\nSueños vívidos.\nSueños lúcidos.\nSueños de comunicación con ancestros.\nSueños de apertura de “caminos blancos”, para recibir orientación o señales.",
+      "otros_nombres": "Su nombre nativo significa 'caminos blancos'.\nRaíz africana de los sueños, hierba xhosa de los sueños.\n",
+      "parte_empleada": "Raíz.",
+      "propiedades": "Facilitar la adivinación.\nSueños vívidos.\nSueños lúcidos.\nSueños de comunicación con ancestros (mediúmnicos).\nSueños de apertura de “caminos blancos”, para recibir orientación o señales.",
       "ingles": {
         "nombre": "Iindlela zimhlophe",
         "biotipo": "Herb.",
         "origen": "Southern Africa, primarily from the Eastern Cape province of South Africa, with references also placing it in river valleys of the Western Cape.",
         "otros_nombres": "African dream root.",
         "parte_empleada": "Root.",
-        "propiedades": "Facilitate divination.\nVivid dreams.\nLucid dreams.\nDreams of communication with ancestors.\nDreams of opening “white paths” (indlela emhlophe), to receive guidance or signs."
+        "propiedades": "Facilitate divination.\nVivid dreams.\nLucid dreams.\nDreams of communication with ancestors (mediumship).\nDreams of opening “white paths” (indlela emhlophe), to receive guidance or signs."
       },
       "portugues": {
         "nombre": "Iindlela zimhlophe",
@@ -200,7 +200,7 @@
         "origen": "Sul da África, principalmente da província do Cabo Oriental da África do Sul, e com referências que também a situam em vales fluviais do Cabo Ocidental.",
         "otros_nombres": "Raiz africana dos sonhos.",
         "parte_empleada": "Raiz.",
-        "propiedades": "Facilitar a adivinhação.\nSonhos vívidos.\nSonhos lúcidos.\nSonhos de comunicação com ancestrais.\nSonhos de abertura de “caminhos brancos”, para receber orientação ou sinais."
+        "propiedades": "Facilitar a adivinhação.\nSonhos vívidos.\nSonhos lúcidos.\nSonhos de comunicação com ancestrais (mediunidade).\nSonhos de abertura de “caminhos brancos”, para receber orientação ou sinais."
       }
     },
     {
